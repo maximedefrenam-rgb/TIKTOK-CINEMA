@@ -2,17 +2,21 @@
 import numpy as np,json,math
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
-CARTE=json.load(open('carte.json'))  # v2 : temps des plans d'origine -> plans acceleres
-def MF(t):
-    for c in CARTE:
-        if t<c['b0'] or c is CARTE[-1]:return c['a1']+(t-c['a0'])*(c['b1']-c['a1'])/(c['b0']-c['a0'])
+CARTE=json.load(open('carte.json'))  # temps des plans d'origine (v1) -> montage actuel
+def MF(t):  # None = bruit d'une partie de plan coupee au montage
+    for c,d in zip(CARTE,CARTE[1:]+[None]):
+        if d is None or t<d['a0']:
+            if t>c['b0']+.05 and d is not None:return d['a1']-(d['a0']-t) if d['a0']-t<=.5 else None  # souffle juste avant une coupe : reste colle a la coupe
+            return c['a1']+(t-c['a0'])*c.get('k',(c['b1']-c['a1'])/(c['b0']-c['a0']))
 sr=48000;D=CARTE[-1]['b1'];N=int(sr*D);rng=np.random.default_rng(7)
 dry=np.zeros((N+sr*3,2));wet=np.zeros((N+sr*3,2))
 def f(x,lo=None,hi=None,o=2):
     s=butter(o,[lo,hi],'band',fs=sr,output='sos') if lo and hi else butter(o,lo,'high',fs=sr,output='sos') if lo else butter(o,hi,'low',fs=sr,output='sos')
     return sosfilt(s,x)
 def put(t,x,g=1,pan=0,w=.25):
-    i=int(MF(t)*sr);x=x[:len(dry)-i];q=np.stack([x*(1-pan)**.5,x*(1+pan)**.5],1)*g;dry[i:i+len(x)]+=q;wet[i:i+len(x)]+=q*w
+    t=MF(t)
+    if t is None or t<0:return
+    i=int(t*sr);x=x[:len(dry)-i];q=np.stack([x*(1-pan)**.5,x*(1+pan)**.5],1)*g;dry[i:i+len(x)]+=q;wet[i:i+len(x)]+=q*w
 T=lambda d:np.arange(int(sr*d))/sr
 nz=lambda d:rng.normal(0,1,int(sr*d))
 def boom(d=1.2,a=95,b=34,k=4):

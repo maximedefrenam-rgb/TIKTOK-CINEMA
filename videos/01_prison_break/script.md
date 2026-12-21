@@ -55,3 +55,13 @@ Deux coups de feu, sirène, marteau du juge, grille qui claque, grésillement qu
 ## Commentaire à épingler
 
 T'avais trouvé à quelle seconde ?
+
+## Version 4 (validée par toi le 21/12/2026) : phrases ajoutées pour supprimer les blancs
+
+Le texte lu est dans `son/texte.txt`. Phrases ajoutées :
+- après « …un casier vierge. » : « Tout le monde te prend pour un fou. »
+- après « …qu'il n'a tué personne. » : « Toi, tu le crois. T'es le seul. »
+- après « Tu bronches pas. » : « T'as choisi cette prison. Pas une autre. »
+- après « …de plus près. » : « Parce que sous l'encre, il y a autre chose. »
+- après « …sauf eux. » : « Ici, chaque secret a un prix. »
+- après « …soit personne ne sort. » : « Le compte à rebours a commencé. Et t'as pas le droit à l'erreur. »

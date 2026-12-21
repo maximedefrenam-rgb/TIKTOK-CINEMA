@@ -56,3 +56,5 @@ Matières : 1 sol brillant avec reflets, 2 mur, 3 vêtement, 4 métal, 6 peau et
 Environ 2 secondes par image en 720x1280 sur 2 cœurs, donc 13 minutes pour 13 secondes de vidéo. En 1080x1920, compter environ 2,25 fois plus. C'est du calcul machine : le lancer en arrière-plan, un fichier par plan, et ne refaire que les plans modifiés. Il faut assembler avec `ffmpeg -f concat -c copy`.
 
 Testé sous Linux. Les commandes Mac de `construire.sh` n'ont pas encore été testées.
+
+- Ralenti / accéléré en mode plan : `TSCALE=0.7 python3 rendu.py ... "" DECOR VARIANTE` (le temps du plan avance à 0,7x).

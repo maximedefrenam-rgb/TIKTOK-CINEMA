@@ -214,8 +214,9 @@ static void arms(int s,v3 e,v3 w){F.e[s]=e;F.w[s]=w;}
 static v3 GUN;static float FL;
 static void setup_parloir(float),setup_tribunal(float),setup_coursives(float),setup_sc0b(float),setup_sc1b(float),setup_sc2b(float),setup_sc3b(float),setup_sc4b(float);
 static void fx_plan(float*im,float*dp,int f);
+static float TSC=1;  // vitesse du temps en mode plan (variable TSCALE : 0.7 = ralenti)
 static void setup(float t){
- if(PLAN){SC=PSC;T=t;}else{SC=0;while(SC<5&&t>=ST[SC+1]-1e-4f)SC++;T=t-ST[SC];}nL=0;EXPO=1;INK=0;RVM=0;GON=0;amb=.02f;fogD=.09f;phg=.55f;bgG=0;TM=26;cop[0]=cop[1]=0;
+ if(PLAN){SC=PSC;T=t*TSC;}else{SC=0;while(SC<5&&t>=ST[SC+1]-1e-4f)SC++;T=t-ST[SC];}nL=0;EXPO=1;INK=0;RVM=0;GON=0;amb=.02f;fogD=.09f;phg=.55f;bgG=0;TM=26;cop[0]=cop[1]=0;
  memset(&F,0,sizeof F);F.cy=1;memset(&F2,0,sizeof F2);F2.cy=1;
  arms(0,V(-.25f,1.13f,-.02f),V(-.26f,.88f,.06f));arms(1,V(.25f,1.13f,-.02f),V(.26f,.88f,.06f));
  float hx=.012f*sinf(t*7.3f)+.008f*sinf(t*13.1f),hy=.010f*sinf(t*8.9f+1)+.007f*sinf(t*15.7f);
@@ -299,5 +300,5 @@ static void frame(int f,float*im,float*dp){
 #include "decors/d12_coursives.c"
 
 static float*ld(const char*n,int*c){FILE*f=fopen(n,"rb");if(!f){fprintf(stderr,"fichier manquant : %s\n",n);exit(1);}fseek(f,0,2);long s=ftell(f);rewind(f);float*b=malloc(s);fread(b,1,s,f);fclose(f);if(c)*c=s/4;return b;}
-int main(int c,char**v){W=atoi(v[1]);H=atoi(v[2]);int a=atoi(v[3]),b=atoi(v[4]),s=atoi(v[5]);plan=ld("plan.f32",0);rd2=ld("rd.f32",0);rp2=ld("rp.f32",0);title=ld("title.f32",0);route=ld("route.f32",0);nroute=route[0];if(c>7){PLAN=1;PSC=atoi(v[6]);VAR=atoi(v[7]);}
+int main(int c,char**v){W=atoi(v[1]);H=atoi(v[2]);int a=atoi(v[3]),b=atoi(v[4]),s=atoi(v[5]);plan=ld("plan.f32",0);rd2=ld("rd.f32",0);rp2=ld("rp.f32",0);title=ld("title.f32",0);route=ld("route.f32",0);nroute=route[0];if(c>7){PLAN=1;PSC=atoi(v[6]);VAR=atoi(v[7]);}if(getenv("TSCALE"))TSC=atof(getenv("TSCALE"));
  float*im=malloc(W*H*4),*dp=malloc(W*H*4);for(int f=a;f<b;f+=s){double t=omp_get_wtime();frame(f,im,dp);fwrite(im,4,W*H,stdout);fflush(stdout);fprintf(stderr,"%d %.2fs\n",f,omp_get_wtime()-t);}return 0;}

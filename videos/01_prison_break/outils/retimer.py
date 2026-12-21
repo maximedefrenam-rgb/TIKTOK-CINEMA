@@ -2,13 +2,17 @@
 import json,numpy as np
 o=json.load(open('son/phrases_v1.json'));n=json.load(open('son/phrases.json'))
 A=[0.0];B=[0.0]
-for p,q in zip(o,n):
+used=set()
+for p in o:  # on n'ancre que les phrases du script d'origine (les phrases ajoutees s'etalent entre deux ancres)
+    q=next((q for q in n if q['texte']==p['texte'] and q['n'] not in used),None)
+    if q is None:continue
+    used.add(q['n'])
     for (w,t0),(_,t1) in zip(p['mots'],q['mots']):A.append(t0);B.append(t1)
     A.append(p['fin']);B.append(q['fin'])
 M=lambda t:float(np.interp(t,A,B))
 L=[l.split() for l in open('plans_v1.txt') if l.strip() and not l.startswith('#')]
 from scipy.io import wavfile;_r,_w=wavfile.read('son/voix_calee.wav');END=round(len(_w)/_r*30)
-pr=[w for w in n[23]['mots'] if w[0].startswith('Prison')][0][1]
+pr=[w for q in n for w in q['mots'] if w[0]=='Prison'][0][1]
 p19=round((pr-(61.947-61.733))*30)
 nb=[0]
 for k,l in enumerate(L[:-1]):

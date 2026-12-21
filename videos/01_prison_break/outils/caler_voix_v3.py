@@ -2,7 +2,7 @@
 # -> voix_calee.wav + phrases.json      usage (dans son/) : python3 -I ../outils/caler_voix_v3.py [duree_cible]
 import json,re,subprocess,sys,numpy as np
 from scipy.io import wavfile
-SR=48000;CIBLE=float(sys.argv[1]) if len(sys.argv)>1 and sys.argv[1]!='serre' else 61.6
+SR=48000;CIBLE=float(sys.argv[1]) if len(sys.argv)>1 and sys.argv[1] not in('serre','v4') else 61.6
 a=json.load(open('alignement.json'));c=a['characters'];s=a['character_start_times_seconds'];e=a['character_end_times_seconds'];t=''.join(c)
 ph=[]
 for m in re.finditer(r'[^.…\n]+[.…]',t):
@@ -30,9 +30,10 @@ SANS_BLANC='serre' in sys.argv
 FORT={1:.9,4:.5,7:.4,8:.5,10:.6,11:.5,15:1.6,20:.8,22:1.3,23:.6,26:1.3}
 DEBUT=.9
 if SANS_BLANC:FORT={22:1.0,23:.35,26:.8};DEBUT=.3;SERRE=.12
+if "v4" in sys.argv:FORT=json.load(open("pauses_v4.json"));FORT={int(k):v for k,v in FORT.items()};DEBUT=.35;SERRE=.15
 parole=sum(f-d for d,f in zip(deb,fin))
 base=DEBUT+parole+sum(FORT.get(k,SERRE) for k in range(len(ph)))
-ext=0 if SANS_BLANC else CIBLE-base;fk=[k for k in FORT if k not in(22,23,26)];
+ext=0 if SANS_BLANC or 'v4' in sys.argv else CIBLE-base;fk=[k for k in FORT if k not in(22,23,26)];
 GAP=[FORT.get(k,SERRE)+(ext*FORT[k]/sum(FORT[q] for q in fk) if k in fk and ext else 0) for k in range(len(ph))]
 res=[np.zeros(int(DEBUT*SR),np.float32)];T=DEBUT;info=[]
 for k,(i,j) in enumerate(ph):
