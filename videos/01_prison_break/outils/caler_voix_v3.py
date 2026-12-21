@@ -2,7 +2,7 @@
 # -> voix_calee.wav + phrases.json      usage (dans son/) : python3 -I ../outils/caler_voix_v3.py [duree_cible]
 import json,re,subprocess,sys,numpy as np
 from scipy.io import wavfile
-SR=48000;CIBLE=float(sys.argv[1]) if len(sys.argv)>1 else 61.6
+SR=48000;CIBLE=float(sys.argv[1]) if len(sys.argv)>1 and sys.argv[1]!='serre' else 61.6
 a=json.load(open('alignement.json'));c=a['characters'];s=a['character_start_times_seconds'];e=a['character_end_times_seconds'];t=''.join(c)
 ph=[]
 for m in re.finditer(r'[^.…\n]+[.…]',t):
@@ -26,12 +26,14 @@ for k in range(len(ph)-1):
 deb=[max(0,s[ph[0][0]]-.05)]+[y-.04 for x,y in bords];fin=[x+.12 for x,y in bords]+[min(L,e[ph[-1][1]]+.3)]
 # pauses : serrees partout, sauf temps forts (index de la phrase apres laquelle la pause vient)
 SERRE=.1
+SANS_BLANC='serre' in sys.argv
 FORT={1:.9,4:.5,7:.4,8:.5,10:.6,11:.5,15:1.6,20:.8,22:1.3,23:.6,26:1.3}
 DEBUT=.9
+if SANS_BLANC:FORT={22:1.0,23:.35,26:.8};DEBUT=.3;SERRE=.12
 parole=sum(f-d for d,f in zip(deb,fin))
 base=DEBUT+parole+sum(FORT.get(k,SERRE) for k in range(len(ph)))
-ext=CIBLE-base;fk=[k for k in FORT if k not in(22,23,26)];
-GAP=[FORT.get(k,SERRE)+(ext*FORT[k]/sum(FORT[q] for q in fk) if k in fk else 0) for k in range(len(ph))]
+ext=0 if SANS_BLANC else CIBLE-base;fk=[k for k in FORT if k not in(22,23,26)];
+GAP=[FORT.get(k,SERRE)+(ext*FORT[k]/sum(FORT[q] for q in fk) if k in fk and ext else 0) for k in range(len(ph))]
 res=[np.zeros(int(DEBUT*SR),np.float32)];T=DEBUT;info=[]
 for k,(i,j) in enumerate(ph):
     seg=v[int(deb[k]*SR):int(fin[k]*SR)].copy();f=int(.01*SR);seg[:f]*=np.linspace(0,1,f);seg[-f:]*=np.linspace(1,0,f)
