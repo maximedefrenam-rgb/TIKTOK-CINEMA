@@ -7,7 +7,7 @@ for p,q in zip(o,n):
     A.append(p['fin']);B.append(q['fin'])
 M=lambda t:float(np.interp(t,A,B))
 L=[l.split() for l in open('plans_v1.txt') if l.strip() and not l.startswith('#')]
-END=round(json.load(open('son/phrases.json'))[-1]['fin']*30+1.3*30)
+from scipy.io import wavfile;_r,_w=wavfile.read('son/voix_calee.wav');END=round(len(_w)/_r*30)
 pr=[w for w in n[23]['mots'] if w[0].startswith('Prison')][0][1]
 p19=round((pr-(61.947-61.733))*30)
 nb=[0]
