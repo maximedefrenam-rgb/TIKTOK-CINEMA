@@ -5,3 +5,5 @@ moteur_3d/*.f32
 videos/*/plans/*.mp4
 videos/*/plans/*.log
 videos/*/fixes/
+videos/*/*.mp4
+videos/*/plans/liste.txt
