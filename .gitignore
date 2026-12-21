@@ -2,3 +2,6 @@ moteur_3d/moteur
 moteur_3d/test/
 moteur_3d/*.f32
 *.wav
+videos/*/plans/*.mp4
+videos/*/plans/*.log
+videos/*/fixes/
