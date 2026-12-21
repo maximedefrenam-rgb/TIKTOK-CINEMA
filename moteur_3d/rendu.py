@@ -1,4 +1,5 @@
-# python3 rendu.py LARGEUR HAUTEUR IMAGE_DEBUT IMAGE_FIN PAS SORTIE COULEUR [COUPES]
+# python3 rendu.py LARGEUR HAUTEUR IMAGE_DEBUT IMAGE_FIN PAS SORTIE COULEUR [COUPES] [DECOR VARIANTE]
+#   DECOR VARIANTE : mode plan (images comptees depuis le debut du plan), ex. "" 10 0
 #   SORTIE : fichier .mp4 (video d'un plan) ou dossier existant (images fixes .jpg)
 #   COULEUR : ex. "#e84a0a"      COUPES : numeros d'image des changements de plan, ex. "72,135,186"
 import sys, os, subprocess, numpy as np, cv2
@@ -21,7 +22,7 @@ def grade(L,f):
     x=x+GR[f%6]*(.009+.013*np.sqrt(np.clip(x,0,1)))
     i=np.clip(x*4095,0,4094).astype(np.int32)
     return np.clip(LUT[i],0,255).astype(np.uint8)
-p=subprocess.Popen(['./moteur']+[str(v) for v in(W,H,a,b,s)],stdout=subprocess.PIPE)
+p=subprocess.Popen(['./moteur']+[str(v) for v in(W,H,a,b,s)]+sys.argv[9:11],stdout=subprocess.PIPE)
 if out.endswith('.mp4'):
     e=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-c:v','libx264','-crf','17','-preset','veryfast','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
 for f in range(a,b,s):
