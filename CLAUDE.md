@@ -80,4 +80,4 @@ Un dossier par vidéo : `videos/01_nom_du_film/` avec le script, la couverture, 
 
 - Moteur prêt avec `bash moteur_3d/construire.sh` (à relancer à chaque nouvelle session : le binaire `moteur` n'est pas versionné).
 - Test validé le 21/12/2026 : 3 images de l'exemple en 360x640, environ 0,4 s par image sur 4 cœurs.
-- Voix : ElevenLabs passe par l'API `api.elevenlabs.io`, qui doit être autorisée dans le réseau de l'environnement, avec une clé enregistrée comme secret réseau (jamais dans le code).
+- Voix : ElevenLabs connecté le 21/12/2026 (abonnement Creator). Le site api.elevenlabs.io est autorisé et la clé est un secret réseau de l environnement : dans le code, envoyer `xi-api-key: proxy-injected`, le proxy met la vraie clé.
