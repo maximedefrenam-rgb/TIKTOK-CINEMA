@@ -25,9 +25,19 @@ def clap_crowd(d,dens=60):
 def murmur(d):
     x=sum(f(nz(d),180+i*90,260+i*110)*(.6+.4*np.sin(2*np.pi*(.3+.17*i)*T(d)+i)) for i in range(6));return x
 def creak(d=1.2,f0=180):
-    t=T(d);fr=f0*(1+.25*np.sin(2*np.pi*.8*t)+.08*rng.normal(0,1,len(t)).cumsum()/sr**.5*0);ph=np.cumsum(fr)/sr
-    pulse=(np.sin(2*np.pi*ph)>.96).astype(float);x=fftconvolve(pulse,np.exp(-T(.012)*500)*np.sin(2*np.pi*900*T(.012)))[:len(t)]
-    return f(x,300,3500)*np.sin(np.pi*t/d)
+    # vraie porte en bois : frottement de gond (impulsions irregulieres a 25-70 par s) qui fait resonner le bois du battant
+    t=T(d);u=t/d
+    rate=f0/4*(.55+.6*u+.25*np.sin(2*np.pi*1.3*t))*(1+.15*rng.normal(0,1,len(t)).cumsum()/len(t)**.5)
+    ph=np.cumsum(np.clip(rate,8,None))/sr
+    pk=np.diff(np.floor(ph),prepend=0)>0
+    pulse=pk*(.6+.4*rng.random(len(t)))
+    ir=sum(a*np.sin(2*np.pi*fr*T(.06))*np.exp(-T(.06)*dk) for fr,a,dk in ((210,1,55),(470,.7,70),(830,.45,90),(1350,.25,120)))
+    x=fftconvolve(pulse,ir)[:len(t)]+f(nz(d),600,2500)*.04
+    env=np.clip(u/.08,0,1)*np.clip((1-u)/.25,0,1)**.7
+    x=f(x,120,2600)*env
+    cl=f(nz(.05),1500,6000)*np.exp(-T(.05)*120)*.5   # petit clac du loquet au debut
+    x[:len(cl)]+=cl
+    return x/max(1e-9,abs(x).max())
 def tick(hi=1):
     t=T(.06);return f(nz(.06),2500 if hi else 1800,8000)*np.exp(-t*160)+np.sin(2*np.pi*(2300 if hi else 1900)*t)*np.exp(-t*90)*.4
 def thud(g=1): t=T(.6);return np.tanh((boom(.6,110,45,9)+f(nz(.6),100,1500)*np.exp(-t*30)*.8)*1.4)
@@ -62,7 +72,7 @@ put(6.88,engine(1.0,.45),.55);put(7.95,thud(),.55,.2);put(7.93,f(nz(.08),1500,60
 for k in range(4):put(8.5+k*.9,tick(k%2==0),.32,.35)
 put(8.35,whoosh(.5,.3,200,1800),.35)
 # 9,65 la porte grince ; 11,0 pas dans l'encadrement
-put(9.8,creak(1.15,160),.45,-.2)
+put(9.8,creak(1.15,160),.14,-.2)
 for k in range(2):put(11.15+k*.55,step(),.4,-.1)
 # 12,3 le smiley : silence total, puis choc sur "rouge"
 fx[int(12.3*sr):int(13.26*sr)]=0
@@ -103,7 +113,7 @@ for k in range(5):put(45.95+k*.5,step(),.35)
 put(47.73,boom(1.6,75,28,3),.75)                                          # quelqu'un meurt
 put(48.45,murmur(1.7),.18);put(50.15,murmur(1.9)*.5,.15)
 put(50.92,whoosh(.15,.85,400,4000),.3);put(51.0,boom(.5,110,50,10),.3)
-put(52.05,f(nz(2.7),150,900)*.6,.18,-.3);put(52.3,creak(.6,240),.25)
+put(52.05,f(nz(2.7),150,900)*.6,.18,-.3);put(52.3,creak(.6,240),.08)
 put(54.75,drone(3.4,46),.45)
 put(57.05,breath(1.1),.55,-.4);put(57.7,whoosh(.4,.8,200,1800),.3)
 fx[int(58.17*sr):int(58.72*sr)]=0                                           # noir et silence complet
