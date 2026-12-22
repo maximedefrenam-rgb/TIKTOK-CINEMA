@@ -9,7 +9,7 @@ W,H,a,b,s=map(int,sys.argv[1:6]);out=sys.argv[6]
 LUT=table(sys.argv[7])
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);vig=1-.42*np.clip(((xx/W-.5)**2*1.5+(yy/H-.5)**2*1.25)*1.9,0,1)
 rng=np.random.default_rng(3);GR=[cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),.7)*1.6 for _ in range(6)]
-BLOOM=float(os.environ.get('BLOOM','1'))   # 0.5 = moitie moins de halo
+BLOOM=float(os.environ.get('BLOOM','1'));GRAIN=float(os.environ.get('GRAIN','1'))   # 0.5 = moitie moins de halo
 CUT=[int(v) for v in sys.argv[8].split(',')] if len(sys.argv)>8 and sys.argv[8] else []
 def grade(L,f):
     L=np.nan_to_num(np.minimum(L,6.)).astype(np.float32)
@@ -21,7 +21,7 @@ def grade(L,f):
     for c in CUT:            # flash on each cut
         if 0<=f-c<4: L=L*(1+.9*(1-(f-c)/4))+.22*(1-(f-c)/4)**2
     x=1-np.exp(-L*1.55)
-    x=x+GR[f%6]*(.009+.013*np.sqrt(np.clip(x,0,1)))
+    x=x+GR[f%6]*(.009+.013*np.sqrt(np.clip(x,0,1)))*GRAIN
     i=np.clip(x*4095,0,4094).astype(np.int32)
     return np.clip(LUT[i],0,255).astype(np.uint8)
 p=subprocess.Popen(['./moteur']+[str(v) for v in(W,H,a,b,s)]+sys.argv[9:11],stdout=subprocess.PIPE)

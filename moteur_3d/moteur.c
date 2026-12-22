@@ -162,7 +162,7 @@ static float shade(v3 p,v3 r,float t,int refl){
  int m=0;map_(p,&m);float e=emis(p,r,m);if(m==5||m==6+0&&SC==1)return m==5?cop[0]*3:cop[1]*3;
  v3 n=normal(p,mx(.0007f,.0008f*t));
  float al=.35f,sp=.25f,gl=24;
- if(m==1){al=.10f;sp=.5f;gl=60;}if(m==2){al=.30f;sp=.08f;gl=10;}if(m==3){al=SC>=13?.004f:.05f;sp=SC>=13?.035f:.22f;gl=14;}if(m==4){al=.08f;sp=.9f;gl=50;}
+ if(m==1){al=SC==13?.16f:.10f;sp=SC==13?.1f:.5f;gl=SC==13?10:60;}if(m==2){al=.30f;sp=.08f;gl=10;}if(m==3){al=SC>=13?.004f:.05f;sp=SC>=13?.035f:.22f;gl=14;}if(m==4){al=.08f;sp=.9f;gl=50;}
  if(m==6){al=.16f;sp=.3f;gl=18;}if(m==6&&p.y<.96f){al=.05f;sp=.2f;gl=12;}if(m==6&&(p.y>1.7f||(p.z<.02f&&p.y>1.655f))&&fabsf(p.x)<.074f){al=.07f;sp=.07f;gl=8;}if(m==7){al=.16f;sp=.2f;gl=20;}if(m==11){al=.2f;sp=.25f;gl=30;}if(m==12){al=.3f;sp=.03f;gl=6;}if(m==13){al=.7f;sp=.1f;gl=10;}if(m==8){al=.42f;sp=.15f;gl=12;}if(m==9){al=.34f;sp=.8f;gl=30;}
  if(m==6&&INK>0&&p.z<-.01f){float X=(p.x+.17f)*2000,Y=(1.5f-p.y)*2000;if(X>4&&Y>4&&X<676&&Y<1036)al*=1-INK*ss(1.5f,-1.5f,tex(plan,680,1040,X,Y));}
  if(SC==13)al=alb_cellule(p,n,m,al);if(SC==14)al=alb_tribunal2(p,n,m,al);
@@ -192,7 +192,7 @@ static float TM=26;
 static float bg(v3 r){return bgG;}
 static float pixel(float x,float y,float*dz){v3 r=ray(x,y);float t=march(ro,r,TM,120);*dz=t;if(t>=TM)return bg(r);
  v3 p=add(ro,mul(r,t));float c=shade(p,r,t,0);int m=0;map_(p,&m);
- if(m==1||m==7&&0){v3 n=V(0,1,0);v3 rr=V(r.x,-r.y,r.z);rr.x+=.010f*sinf(p.z*31+2*sinf(p.x*9+p.z*5))+.006f*sinf(p.x*23-p.z*57);rr.y+=.008f*sinf(p.z*43+p.x*11);rr=nrm(rr);v3 q=V(p.x,.004f,p.z);float t2=march(q,rr,TM,50);
+ if((m==1&&SC!=13)||m==7&&0){v3 n=V(0,1,0);v3 rr=V(r.x,-r.y,r.z);rr.x+=.010f*sinf(p.z*31+2*sinf(p.x*9+p.z*5))+.006f*sinf(p.x*23-p.z*57);rr.y+=.008f*sinf(p.z*43+p.x*11);rr=nrm(rr);v3 q=V(p.x,.004f,p.z);float t2=march(q,rr,TM,50);
   float R=t2>=TM?bg(rr):shade(add(q,mul(rr,t2)),rr,t2,1);float gl=0;for(int i=0;i<nL;i++){v3 l=sub(L[i].p,q);float D=len(l);l=mul(l,1/D);gl+=L[i].fogI*spot(&L[i],l)*powf(mx(0,dot(l,rr)),70)*.35f/(1+D*D*.05f)*(D<t2+1);}
   float fr=.18f+.75f*powf(1-mx(0,-r.y),5);c+=fr*(mn(R,2)+gl*.12f);}
  return c*expf(-t*fogD*.45f);}
@@ -295,7 +295,7 @@ static void frame(int f,float*im,float*dp){
  if(SC==5)for(int i=0;i<160;i++){float a=T-.22f;if(a<0)break;float an=hash(i+50)*6.28f,s=1.2f+3*hash(i+51);float e=1-expf(-a*3);v3 p=V(hash(i+52)*2-1+cosf(an)*s*e*.5f,.3f+hash(i+53)*2+sinf(an)*s*e*.3f-.35f*a*a,-.2f-s*e*.55f);splat(im,dp,p,.006f+.007f*hash(i+54),2.2f*expf(-a*(1.0f+hash(i+55)))*hash(i+56),1);}
  fx_plan(im,dp,f);
  if(NEARZ>0){// flou du premier plan : image et masque floutes (3 passes de boite), puis melange
-  int R=H*.011f+1;float*b=malloc(W*H*4),*mk=malloc(W*H*4),*tmp=malloc(W*H*4);
+  int R=H*.0065f+1;float*b=malloc(W*H*4),*mk=malloc(W*H*4),*tmp=malloc(W*H*4);
   for(int i=0;i<W*H;i++){b[i]=im[i];mk[i]=ss(NEARZ,NEARZ*.45f,dp[i]);}
   for(int it=0;it<3;it++)for(int ch=0;ch<2;ch++){float*a=ch?mk:b;
    #pragma omp parallel for

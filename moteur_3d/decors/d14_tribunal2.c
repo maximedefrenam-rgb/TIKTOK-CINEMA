@@ -19,7 +19,6 @@ static float map_tribunal2(v3 p,int*mm){float d=1e9f;U(p.y,1);
  {float b=box(p,V(0,1.0f,3.6f),V(2.45f,1.0f,.08f),.01f);float g=fabsf(rep(p.x,.6f))-.012f;b=mx(b,-mx(mx(g,fabsf(p.y-1.0f)-.8f),3.52f-p.z));U(b,11);}
  U(box(p,V(0,2.02f,3.8f),V(2.55f,.035f,.33f),.01f),11);U(cap(p,V(-.32f,2.055f,3.75f),V(-.32f,2.1f,3.75f),.07f,.07f),11);
  U(cap(p,V(1.4f,2.05f,3.9f),V(1.4f,2.28f,3.9f),.012f,.012f),4);U(ell(p,V(1.34f,2.32f,3.87f),V(.14f,.05f,.07f)),4);
- {v3 q=sub(p,V(0,3.25f,5.55f));float r=sqrtf(q.x*q.x+q.y*q.y);U(mx(r-.4f,fabsf(q.z)-.04f),13);U(mx(fabsf(r-.29f)-.015f,fabsf(q.z+.03f)-.03f),11);U(mx(fabsf(r-.4f)-.025f,fabsf(q.z+.02f)-.05f),11);}
  // horloge
  {v3 q=sub(p,V(0,4.35f,5.55f));float r=sqrtf(q.x*q.x+q.y*q.y);U(mx(fabsf(r-.3f)-.03f,fabsf(q.z)-.06f),4);U(mx(r-.28f,fabsf(q.z)-.02f),13);
   for(int i=0;i<3;i++){float a=i==0?CLK*.0167f:i==1?CLK:CLK*60,L=i==0?.14f:i==1?.22f:.25f,w=i==2?.005f:.012f;a=-a*6.2832f;v3 e=V(sinf(a)*L,cosf(a)*L,-.04f);U(cap(q,V(0,0,-.04f),e,w,w),3);}}
@@ -31,9 +30,9 @@ static float map_tribunal2(v3 p,int*mm){float d=1e9f;U(p.y,1);
  for(int r=0;r<2;r++){float z=.3f-1.2f*r;for(int s=-1;s<=1;s+=2){float cx=s*2.85f;
   U(box(p,V(cx,.45f,z),V(1.95f,.03f,.22f),.01f),11);U(box(p,V(cx,.72f,z-.24f),V(1.95f,.27f,.025f),.01f),11);U(box(p,V(cx,.25f,z),V(1.95f,.22f,.03f),.01f),11);}}
  // personnages
- U(fig(p,&F),3);U(fig(p,&COP),3);U(kepi(p,&COP),3);U(fig(p,&F2),3);
- for(int i=0;i<6;i++)U(fig(p,&PUB[i]),3);
- U(cap(p,MW14,add(MW14,mul(MD14,.24f)),.011f,.011f),11);{v3 c=add(MW14,mul(MD14,.25f)),a=nrm(crs(MD14,V(1,0,0)));U(cap(p,sub(c,mul(a,.05f)),add(c,mul(a,.05f)),.026f,.026f),11);}
+ U(figX(p,&F,2),3);U(figX(p,&COP,1),3);U(kepiG(p,&COP),3);U(figX(p,&F2,0),3);
+ for(int i=0;i<6;i++)U(figX(p,&PUB[i],3),3);
+ U(cap(p,add(MW14,mul(MD14,.07f)),add(MW14,mul(MD14,.36f)),.011f,.012f),11);{v3 c=add(MW14,mul(MD14,.37f)),a=nrm(crs(MD14,V(1,0,0)));U(cap(p,sub(c,mul(a,.055f)),add(c,mul(a,.055f)),.03f,.03f),11);}
  return d;}
 static float alb_tribunal2(v3 p,v3 n,int m,float al){
  if(m==12&&p.x>1.3f){float s=fmodf((4.05f-p.y)/.077f+20,2);if(p.x>1.85f&&p.y>3.62f)al=.12f+.06f*(fmodf(floorf(p.x*30)+floorf(p.y*30),2));else al=s<1?.55f:.14f;}
@@ -44,8 +43,8 @@ static void setup_tribunal2(float T){shake(T);float H0=H14;CLK=(41+floorf(T))/60
  // juge (taille normale) derriere son bureau, sur l'estrade
  F.k=1.0f;F.pos=V(0,1.0f,4.15f);F.cy=-1;F.sy=0;F.bow=.04f;
  arms(0,V(-.3f,.95f,.22f),V(-.2f,1.05f,.42f));
- float up=ss(.6f,1.8f,T),dn=cl((T-(H0-.13f))/.13f,0,1);dn=dn*dn*dn;
- v3 e=mix3(V(.3f,.95f,.22f),V(.38f,1.62f,.12f),up),w=mix3(V(.26f,1.06f,.42f),V(.32f,2.0f,.3f),up);
+ float up=ss(1.45f,2.05f,T),dn=cl((T-(H0-.1f))/.1f,0,1);dn=dn*dn*dn;
+ v3 e=mix3(V(.3f,.95f,.22f),V(.33f,1.08f,.2f),up),w=mix3(V(.26f,1.06f,.42f),V(.29f,1.36f,.38f),up);
  e=mix3(e,V(.3f,.97f,.26f),dn);w=mix3(w,V(.33f,1.07f,.43f),dn);if(T>H0){float b=hit(T,H0,9)*.04f;w.y+=b;}arms(1,e,w);
  MW14=figW(&F,F.w[1]);MD14=nrm(sub(figW(&F,add(F.w[1],nrm(sub(F.w[1],F.e[1])))),MW14));
  float k=hit(T,H0,7);
@@ -55,7 +54,7 @@ static void setup_tribunal2(float T){shake(T);float H0=H14;CLK=(41+floorf(T))/60
  memset(&COP,0,sizeof COP);{float a=-.25f-.5f*ss(H0+.2f,H0+1.2f,T);COP.pos=V(-1.05f,0,2.6f);COP.cy=cosf(a);COP.sy=sinf(a);COP.k=1.04f;
   COP.e[0]=V(-.25f,1.12f,.0f);COP.w[0]=V(-.22f,.9f,.12f);COP.e[1]=V(.26f,1.12f,.05f);COP.w[1]=V(.16f,.98f,.2f);}
  // public assis (premier rang), tetes qui bougent
- {float px[6]={-4.1f,-2.95f,-1.6f,1.55f,2.75f,3.95f};for(int i=0;i<6;i++){Fig*G=&PUB[i];memset(G,0,sizeof *G);
+ {float px[6]={-4.1f,-2.95f,-1.72f,1.55f,2.75f,3.95f};for(int i=0;i<6;i++){Fig*G=&PUB[i];memset(G,0,sizeof *G);
   float a=(px[i]<0?-.25f:.25f)+.12f*sinf(T*.9f+i*1.7f)+(i==2?.3f*ss(H0,H0+.6f,T):0);G->pos=V(px[i],-.42f,.35f+.05f*hash(i+3));G->cy=cosf(a);G->sy=sinf(a);G->bow=.02f*sinf(T*1.3f+i);
   G->e[0]=V(-.23f,1.08f,.12f);G->w[0]=V(-.1f,.98f,.3f);G->e[1]=V(.23f,1.08f,.12f);G->w[1]=V(.1f,.98f,.3f);G->k=.97f+.06f*hash(i+9);}}
  // camera : basse dans le public, regarde le juge d'en bas ; apres le marteau, fonce vers l'accuse puis continue de tourner
@@ -63,13 +62,13 @@ static void setup_tribunal2(float T){shake(T);float H0=H14;CLK=(41+floorf(T))/60
  v3 o=mix3(V(-1.3f,1.0f,-.5f),V(-1.1f,1.08f,-.15f),ss(0,H0,T));o=mix3(o,V(-1.25f,1.5f,1.35f),r);o=add(o,V(.28f*m2,.05f*m2,.14f*m2));
  v3 ta=mix3(V(-.1f,2.25f,4.1f),V(.0f,2.35f,4.1f),ss(0,H0,T));ta=mix3(ta,V(.1f,2.35f,4.1f),r);
  cam(V(o.x+HX+k*.07f*sinf(T*90),o.y+HY+k*.06f*cosf(T*77),o.z),ta,-.04f+.03f*m2+k*.03f*sinf(T*55),mix(1.8f,2.0f,r)+.1f*ss(0,H0,T));
- NEARZ=mix(.95f,.62f,r);
- LI(V(-3.0f,7.5f,18),V(-.5f,1.6f,2.5f),.988f,.965f,2300,950,1);LI(V(3.0f,7.5f,18),V(.5f,1.6f,2.5f),.988f,.965f,2000,800,1);   // fenetres
- LI(V(-2.2f,4.4f,2.0f),V(-2.2f,0,2.0f),-2,-3,12,.25f,1);LI(V(2.2f,4.4f,2.0f),V(2.2f,0,2.0f),-2,-3,12,.25f,1);               // lampes suspendues
- LI(V(1.34f,2.26f,3.85f),V(1.0f,2.02f,3.75f),.3f,-.2f,1.2f,0,0);                                                                 // lampe de bureau
+ NEARZ=mix(.6f,.45f,r);
+ LI(V(-2.85f,4.67f,5.6f),V(-.5f,1.5f,2.5f),.97f,.92f,340,75,1);LI(V(0,.3f,4.0f),V(0,2,4.0f),-2,-3,1.2f,0,0);   // fenetre : seule lumiere principale
+ LI(V(2.2f,4.4f,2.0f),V(2.2f,0,2.0f),-2,-3,1.0f,0,0);               // lampes suspendues
+ LI(V(1.34f,2.26f,3.85f),V(1.0f,2.02f,3.75f),.3f,-.2f,.5f,0,0);                                                                 // lampe de bureau
  LI(MW14,V(MW14.x,MW14.y+1,MW14.z),-2,-3,2.0f*hit(T,H0,14),.5f*hit(T,H0,14),0);
- fogD=.045f;amb=.075f;bgG=1.25f;TM=30;}
+ fogD=.035f;amb=.42f;bgG=1.25f;TM=30;}
 static void fx_tribunal2(float*im,float*dp){
- for(int s=-1;s<=1;s+=2){v3 c=V(s*2.2f,4.32f,2.0f);splat(im,dp,c,.09f,1.6f,1);splat(im,dp,c,.35f,.12f,1);}
+ for(int s=-1;s<=1;s+=2){v3 c=V(s*2.2f,4.32f,2.0f);splat(im,dp,c,.07f,.6f,1);}
  splat(im,dp,V(1.34f,2.28f,3.83f),.05f,.8f,1);
  dust(im,dp,V(0,2.6f,2.6f),2.0f,300,.35f);}
