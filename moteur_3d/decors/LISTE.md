@@ -23,3 +23,20 @@ Mode plan : `python3 rendu.py W H début fin pas sortie couleur "" DECOR VARIANT
 | Variantes de l'exemple | `variantes_prison.c` | Hall : l'arme tombe et les billets pleuvent (SC0 V1). Route : marche vers les phares (SC1 V1). Cellule : grille qui claque plus tard (SC2 V2), silhouette derrière toi (SC2 V1). Dos : encre sombre (SC3 V1), lignes qui s'allument (V2), plongée raccord maquette (V3). Maquette : murs qui sortent (SC4 V1), chemin qui s'arrête (V2), ombre géante (V3) | | |
 
 Personnages : `fig(p,&Fig)` avec `k` (échelle), `wa`/`wp` (marche), deux figures `F` et `F2`.
+
+## Décors riches (règle des 3 couches)
+
+| Décor | Scène | Contenu | Réutilisable pour | Image |
+|---|---|---|---|---|
+| Cellule riche | SC 13 (`d13_cellule.c`) | Lit superposé défait, lavabo, tuyaux, jours gravés, cellule d'en face avec un détenu. VAR 2 porte qui se ferme, VAR 1 silhouette derrière toi | prison, cachot, chambre d'hôpital | ![](d13_cellule.jpg) |
+| Tribunal riche | SC 14 (`d14_tribunal2.c`) | Rayon d'une haute fenêtre sur le juge en robe, marteau, horloge, drapeau, public, policiers à casquette | procès, audience, conseil | ![](d14_tribunal2.jpg) |
+
+## Décors ajoutés (vidéo 02 Mentalist) — tous dans `d15_mentalist.c`
+Le rouge (smileys, fils) se calcule à part : `RED='#d1121b' python3 rendu.py ...` (calque de peinture colorié en rouge). Le smiley vient de `smiley.f32` (`python3 smiley.py modele.png`). L'écran du salon montre `ecran.f32` (image du plateau, `./moteur 288 162 10 11 1 15 4`).
+
+| Décor | Scène | Contenu | Réutilisable pour | Image |
+|---|---|---|---|---|
+| Plateau télé | SC 15 | Public en gradins, fauteuil, rampe de projecteurs, caméras de télé. VAR 0 foncer vers la scène, 1 contrechamp, 2 main sur la tempe, 3 carte dans la manche, 4 image télé | talk-show, conférence, théâtre, procès télévisé | ![](d15_plateau.jpg) |
+| Salon | SC 16 | Télé allumée seule lumière, fauteuil de dos, étagères, store. VAR 0 vue de la pièce, 1 derrière le fauteuil (main sur l'accoudoir) | appartement, planque, attente | ![](d16_salon.jpg) |
+| Maison la nuit | SC 17 | Façade, porche, porte entrouverte, boîte aux lettres, arbres, phares | arrivée, retour, banlieue | ![](d17_maison.jpg) |
+| Couloir et chambre | SC 18 | Couloir (escalier, horloge, portemanteau, photos), porte de chambre poussée, mur au smiley. VAR 0, 1, 2 | maison, hôtel, scène de crime | ![](d18_couloir.jpg) |
