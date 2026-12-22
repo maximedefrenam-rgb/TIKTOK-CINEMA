@@ -21,3 +21,5 @@ videos/*/plans_720/
 videos/*/son/*.mp3
 videos/*/test_blender/images/
 videos/*/test_blender/*.log
+videos/*/test_blender/moteur/
+videos/*/test_blender/*.mp4

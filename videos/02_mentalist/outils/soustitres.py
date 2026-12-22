@@ -68,7 +68,9 @@ while True:
         if a0<=t<b0:
             age=t-a0;sc=1 if age>=.1 else .86+.14*(age/.1);al=min(1,age/.07)
             key=(k,round(sc,3))
-            if key not in cache:cache[key]=render(ws,sc,.65 if (12.0<a0<14.5 or 44.5<a0<45.9) else .585)
+            if key not in cache:
+                if len(cache)>6:cache.clear()
+                cache[key]=render(ws,sc,.65 if (12.0<a0<14.5 or 44.5<a0<45.9) else .585)
             a,s=cache[key];aa=a[...,3:4]*al;ss=s[...,None]*al
             fr=fr*(1-ss*.85);rgb=a[...,2::-1][...,:3]*255
             fr=fr*(1-aa)+rgb*aa;break
