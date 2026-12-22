@@ -6,7 +6,7 @@ FIN=65.0;NOIR=(58.20,58.72)
 run=lambda c:subprocess.run(c,check=True)
 fr=lambda t:round(t*30)
 # arrets sur image + cercle lumineux : plan -> (temps local du gel, x, y, rayon) en fraction de l'image
-CERCLE={'s17a':(1.0,.57,.47,.11),'s17b':(.95,.40,.40,.16),'s17c':(.95,.5,.42,.14)}
+CERCLE={'s17a':(1.0,.57,.45,.10),'s17b':(.95,.44,.47,.14),'s17c':(.95,.49,.48,.11)}
 L=[l.split() for l in open(V+'/outils/plans_suite.txt') if l.strip() and not l.startswith('#')]
 liste=[l.strip() for l in open(P+'/liste_r.txt') if l.strip()]
 t_prev=13.97
