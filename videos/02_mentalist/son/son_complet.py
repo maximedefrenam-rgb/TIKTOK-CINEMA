@@ -10,8 +10,11 @@ def f(x,lo=None,hi=None,o=2):
     return sosfilt(s,x)
 T=lambda d:np.arange(int(sr*d))/sr
 nz=lambda d:rng.normal(0,1,int(sr*d))
+import json as _j,os as _o
+_C=_j.load(open('carte_v7.json')) if _o.path.exists('carte_v7.json') else [(0,0),(99,99)]
+Wt=lambda t:float(np.interp(t,[x for x,_ in _C],[y for _,y in _C]))   # temps du montage v6 -> temps de la voix v7
 def put(t,x,g=1,pan=0):
-    i=int(t*sr);x=x[:len(fx)-i];fx[i:i+len(x)]+=np.stack([x*(1-pan)**.5,x*(1+pan)**.5],1)*g
+    i=int(Wt(t)*sr);x=x[:len(fx)-i];fx[i:i+len(x)]+=np.stack([x*(1-pan)**.5,x*(1+pan)**.5],1)*g
 def boom(d=1.2,a=95,b=34,k=4):
     t=T(d);ph=2*np.pi*np.cumsum(b+(a-b)*np.exp(-t*18))/sr;return np.tanh(np.sin(ph)*np.exp(-t*k)*2.2)
 def whoosh(d=.5,p=.7,lo=300,hi=3500):
@@ -116,7 +119,7 @@ put(50.92,whoosh(.15,.85,400,4000),.3);put(51.0,boom(.5,110,50,10),.3)
 put(52.05,f(nz(2.7),150,900)*.6,.18,-.3);put(52.3,creak(.6,240),.08)
 put(54.75,drone(3.4,46),.45)
 put(57.05,breath(1.1),.55,-.4);put(57.7,whoosh(.4,.8,200,1800),.3)
-fx[int(58.17*sr):int(58.72*sr)]=0                                           # noir et silence complet
+fx[int(Wt(58.17)*sr):int(Wt(58.72)*sr)]=0                                           # noir et silence complet
 put(58.72,boom(3.0,70,24,1.6),1.2);put(58.72,f(nz(.6),400,6000)*np.exp(-T(.6)*8),.6);put(58.7,whoosh(.06,.9,800,6000),.5)
 # ---------- voix + mixage (les bruits baissent quand la voix parle)
 v=np.frombuffer(__import__('subprocess').run(['ffmpeg','-v','error','-i','voix.wav','-f','f32le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout,np.float32).astype(float)
@@ -126,6 +129,6 @@ duck=fftconvolve(duck,np.ones(int(sr*.08))/int(sr*.08),'same')
 vv=v*1.0;m=fx*duck[:,None]*.45+np.stack([vv,vv],1)
 m=m[:N]
 if D>58.8:
-    i0,i1=int(58.17*sr),int(58.71*sr);m[i0-480:i0]*=np.linspace(1,0,480)[:,None];m[i0:i1]=0
+    i0,i1=int(Wt(58.17)*sr),int(Wt(58.71)*sr);m[i0-480:i0]*=np.linspace(1,0,480)[:,None];m[i0:i1]=0
 m=m/max(1e-6,abs(m).max())*.93
 wavfile.write(sys.argv[2] if len(sys.argv)>2 else 'mix_debut.wav',sr,(m*32767).astype(np.int16));print('ok',D)
