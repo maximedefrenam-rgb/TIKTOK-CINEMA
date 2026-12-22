@@ -40,39 +40,38 @@ def leather(d=.8):
 def engine(d,stop):
     t=T(d);rpm=np.where(t<stop,32-8*t/stop,np.maximum(0,24*(1-(t-stop)/.35)));ph=2*np.pi*np.cumsum(rpm)/sr
     x=np.sin(ph)+.5*np.sin(2*ph+.3)+.3*np.sign(np.sin(3*ph));e=np.where(t<stop,1,np.maximum(0,1-(t-stop)/.4));return f(x,30,400)*e+f(nz(d),60,500)*e*.3
-# ---------- 0-1,40 plateau : public qui murmure, les projecteurs claquent un par un, la camera fonce
-put(0,murmur(5.05)*np.minimum(1,T(5.05)/.05),.22)
-for i in range(6):put(.07+.13*i,clac(),.6,(i-2.5)*.25)
-put(0,whoosh(1.0,.55,250,2500),.35)
-# 1,40 contrechamp : petit impact du zoom, applaudissements qui montent
-put(1.36,whoosh(.15,.8,400,4000),.4);put(1.40,boom(.7,120,50,8),.45)
-ap=clap_crowd(3.65,140);e=np.minimum(1,T(3.65)/.5);put(1.40,ap*e,.5)
-# 3,55 la carte glisse (ralenti) ; 5,05 coupure seche
-put(4.25,f(nz(.35),3000,9000)*np.sin(np.pi*T(.35)/.35),.18,.3)
-# 5,05 couverture floue : souffle
-fx[int(5.05*sr):int(5.07*sr)]*=np.linspace(1,0,int(.02*sr))[:,None];fx[int(5.07*sr):int(5.7*sr)]=0
-put(4.85,whoosh(.55,.45,200,2200),.55);put(5.07,boom(.9,70,30,5),.4)
-# 5,70 salon : la tele (le plateau, etouffe), zoom vers l'ecran
-tv=f(clap_crowd(4.05,60)*.6+murmur(4.05)*.5,250,1800)+f(nz(4.05),3000,6000)*.03;put(5.70,tv,.28,-.1)
-put(6.75,whoosh(.17,.85,300,3500),.45);put(6.92,boom(.6,100,45,9),.35)
-# 8,45 la main se crispe sur l'accoudoir (cuir)
-put(8.55,leather(1.0),.5,.3)
-# 9,75 la voiture arrive, le moteur s'arrete, portiere
-put(9.75,engine(1.2,.55),.55);put(10.85,thud(),.55,.2);put(10.83,f(nz(.08),1500,6000)*np.exp(-T(.08)*50),.25,.2)
-# 11,25 couloir : tic-tac de l'horloge
-for k in range(5):put(11.4+k*1.0,tick(k%2==0),.32,.35)
-put(11.25,whoosh(.6,.3,200,1800),.35)
-# 12,75 la porte grince ; 14,25 pas dans l'encadrement
-put(13.0,creak(1.3,160),.45,-.2)
-for k in range(2):put(14.45+k*.6,step(),.4,-.1)
-# 15,75 le smiley : silence total, puis choc sur "rouge"
-fx[int(15.75*sr):int(16.93*sr)]=0
-put(16.86,whoosh(.09,.9,500,5000),.5);put(16.95,boom(2.2,85,28,2.2),1.0);put(16.95,f(nz(.5),600,5000)*np.exp(-T(.5)*9),.45)
+# ---------- 0-0,95 plateau : public qui murmure, les projecteurs claquent un par un, la camera fonce
+put(0,murmur(3.55)*np.minimum(1,T(3.55)/.05),.22)
+for i in range(6):put(.05+.09*i,clac(),.6,(i-2.5)*.25)
+put(0,whoosh(.8,.55,250,2500),.35)
+# 0,95 contrechamp : petit impact du zoom, applaudissements qui montent
+put(.91,whoosh(.12,.8,400,4000),.4);put(.95,boom(.6,120,50,9),.4)
+ap=clap_crowd(2.6,140);e=np.minimum(1,T(2.6)/.4);put(.95,ap*e,.5)
+# 2,05 la carte glisse ; 3,55 coupure seche
+put(2.7,f(nz(.35),3000,9000)*np.sin(np.pi*T(.35)/.35),.18,.3)
+fx[int(3.55*sr):int(3.57*sr)]*=np.linspace(1,0,int(.02*sr))[:,None];fx[int(3.57*sr):int(4.15*sr)]=0
+put(3.4,whoosh(.5,.45,200,2200),.55);put(3.57,boom(.8,70,30,5),.4)
+# 4,15 salon : la tele (le plateau, etouffe), zoom vers l'ecran
+tv=f(clap_crowd(2.75,60)*.6+murmur(2.75)*.5,250,1800)+f(nz(2.75),3000,6000)*.03;put(4.15,tv,.28,-.1)
+put(4.95,whoosh(.16,.85,300,3500),.45);put(5.11,boom(.6,100,45,9),.35)
+# 6,30 la main se crispe (cuir)
+put(6.32,leather(.6),.5,.3)
+# 6,88 la voiture : moteur qui s'arrete, portiere
+put(6.88,engine(1.0,.45),.55);put(7.95,thud(),.55,.2);put(7.93,f(nz(.08),1500,6000)*np.exp(-T(.08)*50),.25,.2)
+# 8,35 couloir : tic-tac
+for k in range(4):put(8.5+k*.9,tick(k%2==0),.32,.35)
+put(8.35,whoosh(.5,.3,200,1800),.35)
+# 9,65 la porte grince ; 11,0 pas dans l'encadrement
+put(9.8,creak(1.15,160),.45,-.2)
+for k in range(2):put(11.15+k*.55,step(),.4,-.1)
+# 12,3 le smiley : silence total, puis choc sur "rouge"
+fx[int(12.3*sr):int(13.26*sr)]=0
+put(13.19,whoosh(.09,.9,500,5000),.5);put(13.28,boom(2.2,85,28,2.2),1.0);put(13.28,f(nz(.5),600,5000)*np.exp(-T(.5)*9),.45)
 # ---------- voix + mixage (les bruits baissent quand la voix parle)
 v=np.frombuffer(__import__('subprocess').run(['ffmpeg','-v','error','-i','voix.wav','-f','f32le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout,np.float32).astype(float)
 v=np.pad(v,(0,max(0,len(fx)-len(v))))[:len(fx)]
-env=np.sqrt(np.maximum(0,fftconvolve(v**2,np.ones(int(sr*.15))/int(sr*.15),'same')));duck=1-.55*np.clip(env/.05,0,1)
+env=np.sqrt(np.maximum(0,fftconvolve(v**2,np.ones(int(sr*.15))/int(sr*.15),'same')));duck=1-.7*np.clip(env/.05,0,1)
 duck=fftconvolve(duck,np.ones(int(sr*.08))/int(sr*.08),'same')
-vv=v*1.0;m=fx*duck[:,None]*.8+np.stack([vv,vv],1)
+vv=v*1.0;m=fx*duck[:,None]*.45+np.stack([vv,vv],1)
 m=m[:N];m=m/max(1e-6,abs(m).max())*.93
 wavfile.write('mix_debut.wav',sr,(m*32767).astype(np.int16));print('ok',D)

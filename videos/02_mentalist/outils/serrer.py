@@ -1,15 +1,17 @@
 # Resserre les pauses de la voix brute. Sortie : voix.wav + mots.json (temps de chaque mot dans la voix finale) + phrases.json
 import json,re,sys,numpy as np,subprocess
 G=float(sys.argv[1]) if len(sys.argv)>1 else .2   # pause standard entre phrases
-a=json.load(open('brut_v4.json'));c=a['characters'];s=a['character_start_times_seconds'];e=a['character_end_times_seconds'];t=''.join(c)
+B=sys.argv[2] if len(sys.argv)>2 else 'brut_v4';a=json.load(open(B+'.json'));c=a['characters'];s=a['character_start_times_seconds'];e=a['character_end_times_seconds'];t=''.join(c)
 ph=[]
 for m in re.finditer(r'[^.…:\n\]\[]+[.…:]',t):
     i,j=m.start(),m.end()-1
     while c[i] in ' \n.':i+=1
-    if i<=j: ph.append([s[i],e[j],t[i:j+1].strip(),i,j])
+    jj=j
+    while jj>i and not c[jj].isalnum():jj-=1
+    if i<=j: ph.append([s[i],e[jj],t[i:j+1].strip(),i,j])
 # pauses voulues (avant la phrase n)
-VOULU={'En rouge.':.5,'Toutes…':.7,'Un soir, en direct, tu te moques d\'un tueur en série.':.65,'Ta femme et ta fille ne se réveilleront plus.':.35,'Alors t\'arrêtes le spectacle.':.3,'Lui, il a toujours un coup d\'avance.':.35}
-sr=44100;x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','brut_v4.mp3','-f','f32le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout,np.float32)
+VOULU={'En rouge.':.38,'Toutes…':.45,'Un soir, en direct, tu te moques d\'un tueur en série.':.3,'Ta femme et ta fille ne se réveilleront plus.':.2,'Alors t\'arrêtes le spectacle.':.2,'Lui, il a toujours un coup d\'avance.':.2}
+sr=44100;x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',B+'.mp3','-f','f32le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout,np.float32)
 # decoupe : chaque phrase de (debut-0.06) a (fin+0.12), sauf la derniere avant Mentalist
 out=[];carte=[];T=.08;prev=None
 out.append(np.zeros(int(T*sr),np.float32))
@@ -17,7 +19,7 @@ for k,(a0,b0,txt,i,j) in enumerate(ph):
     if txt=='Mentalist.':break
     g=VOULU.get(txt,G) if k else 0
     if k: out.append(np.zeros(int(g*sr),np.float32));T+=g
-    A=max(0,a0-.06);B=b0+.12
+    A=max(0,a0-.05);B=b0+.09
     if k+1<len(ph):B=min(B,ph[k+1][0]-.03)
     seg=x[int(A*sr):int(B*sr)].copy();f=int(.008*sr);seg[:f]*=np.linspace(0,1,f);seg[-f:]*=np.linspace(1,0,f)
     out.append(seg);carte.append((A,B,T));T+=len(seg)/sr
