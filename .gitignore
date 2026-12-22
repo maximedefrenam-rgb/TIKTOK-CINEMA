@@ -14,3 +14,6 @@ videos/*/plans_v3/liste.txt
 videos/*/plans_v4/*.mp4
 videos/*/plans_v4/*.log
 videos/*/plans_v4/liste.txt
+videos/*/test_3couches/plans_720/
+videos/*/test_3couches/*.mp4
+videos/*/test_3couches/*.log
