@@ -46,3 +46,9 @@ Le rouge (smileys, fils) se calcule à part : `RED='#d1121b' python3 rendu.py ..
 - **SC 21, salle d'interrogatoire** : table, lampe suspendue, miroir sans tain, caméra, porte. Angles : alliance (0), main qui tremble (1), regard qui fuit (2), par-dessus l'épaule (3), caméra de surveillance (4), le suspect craque (5), toi calme (6). ![](images/d21_interrogatoire.jpg)
 - **SC 22, mur d'indices** : photos, punaises, fils rouges qui dessinent un smiley géant, ampoule qui se balance. Angles : recul depuis une photo (0), le mur entier avec ta silhouette (1), smiley sur une photo (2). ![](images/d22_mur_indices.jpg)
 - Nouveaux angles dans `d15` : studio vide (SC15 VAR5), inconnu dans le public (VAR6), fenêtre éclairée vue des buissons (SC17 VAR1), maison sous scellés (VAR2), boîte aux lettres au smiley (VAR3), assis sous le smiley (SC18 VAR4), tu marches vers nous (VAR5), insomnie au bord du lit (VAR6).
+
+## Test Blender (épisode 02, plan 2) : `moteur_3d/blender/plan02_blender.py`
+- Plateau télé refait dans Blender 5.3.1 (module Python `bpy`, rendu Cycles sur processeur, débruitage OpenImageDenoise).
+- **Modèle humain : MakeHuman** (maillage de base, cibles « homme jeune », squelette et poids par défaut), dépôt `github.com/makehumancommunity/makehuman`, dossier `makehuman/data`. **Licence CC0 1.0** (domaine public, usage commercial libre, sans attribution obligatoire), voir `LICENSE.ASSETS.md` de ce dépôt.
+- Le costume trois pièces (veste à épaulettes, gilet, col de chemise, pantalon, chaussures) et les cheveux sont modelés par nous sur le corps MakeHuman : pas d'autre licence.
+- Fauteuil, cameras de télé, portique, fond lumineux et fumée : faits par nous.
