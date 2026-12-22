@@ -40,3 +40,9 @@ Le rouge (smileys, fils) se calcule à part : `RED='#d1121b' python3 rendu.py ..
 | Salon | SC 16 | Télé allumée seule lumière, fauteuil de dos, étagères, store. VAR 0 vue de la pièce, 1 derrière le fauteuil (main sur l'accoudoir) | appartement, planque, attente | ![](d16_salon.jpg) |
 | Maison la nuit | SC 17 | Façade, porche, porte entrouverte, boîte aux lettres, arbres, phares | arrivée, retour, banlieue | ![](d17_maison.jpg) |
 | Couloir et chambre | SC 18 | Couloir (escalier, horloge, portemanteau, photos), porte de chambre poussée, mur au smiley. VAR 0, 1, 2 | maison, hôtel, scène de crime | ![](d18_couloir.jpg) |
+
+## Épisode 02 (suite) : `d20_mentalist2.c`
+- **SC 20, bureau de police la nuit** : fenêtres à stores (lumière principale), deux rangées de bureaux, écrans, lampes, classeurs, machine à café, canapé en cuir. Angles : insigne (0), toi allongé avec la tasse (1), dossiers et cuillère (2), inconnu parmi les flics (3), vu de loin (4), silhouette derrière toi + smiley sur la vitre (5). ![](images/d20_bureau.jpg)
+- **SC 21, salle d'interrogatoire** : table, lampe suspendue, miroir sans tain, caméra, porte. Angles : alliance (0), main qui tremble (1), regard qui fuit (2), par-dessus l'épaule (3), caméra de surveillance (4), le suspect craque (5), toi calme (6). ![](images/d21_interrogatoire.jpg)
+- **SC 22, mur d'indices** : photos, punaises, fils rouges qui dessinent un smiley géant, ampoule qui se balance. Angles : recul depuis une photo (0), le mur entier avec ta silhouette (1), smiley sur une photo (2). ![](images/d22_mur_indices.jpg)
+- Nouveaux angles dans `d15` : studio vide (SC15 VAR5), inconnu dans le public (VAR6), fenêtre éclairée vue des buissons (SC17 VAR1), maison sous scellés (VAR2), boîte aux lettres au smiley (VAR3), assis sous le smiley (SC18 VAR4), tu marches vers nous (VAR5), insomnie au bord du lit (VAR6).

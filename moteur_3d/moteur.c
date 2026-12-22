@@ -163,7 +163,7 @@ static float shade(v3 p,v3 r,float t,int refl){
  int m=0;map_(p,&m);float e=emis(p,r,m);if(m==5||m==6+0&&SC==1)return m==5?cop[0]*3:cop[1]*3;
  v3 n=normal(p,mx(.0007f,.0008f*t));
  float al=.35f,sp=.25f,gl=24;
- if(m==1){al=SC==13?.16f:.10f;sp=(SC==13||SC==16||SC==18)?.1f:SC==17?.02f:SC==15?.12f:.5f;gl=SC==13?10:60;}if(m==2){al=.30f;sp=.08f;gl=10;}if(m==3){al=SC>=13?.004f:.05f;sp=SC==14||SC>=15?.008f:SC>=13?.035f:.22f;gl=14;}if(m==4){al=.08f;sp=.9f;gl=50;}
+ if(m==1){al=SC==13?.16f:.10f;sp=(SC==13||SC==16||SC==18)?.1f:SC==17?.02f:SC>=15?.12f:.5f;gl=SC==13?10:60;}if(m==2){al=.30f;sp=.08f;gl=10;}if(m==3){al=SC>=13?.004f:.05f;sp=SC==14||SC>=15?.008f:SC>=13?.035f:.22f;gl=14;}if(m==4){al=.08f;sp=.9f;gl=50;}
  if(m==6){al=.16f;sp=.3f;gl=18;}if(m==6&&p.y<.96f){al=.05f;sp=.2f;gl=12;}if(m==6&&(p.y>1.7f||(p.z<.02f&&p.y>1.655f))&&fabsf(p.x)<.074f){al=.07f;sp=.07f;gl=8;}if(m==7){al=.16f;sp=.2f;gl=20;}if(m==11){al=.2f;sp=SC>=15?.05f:.25f;gl=30;}if(m==12){al=.3f;sp=.03f;gl=6;}if(m==13){al=.7f;sp=.1f;gl=10;}if(m==8){al=.42f;sp=.15f;gl=12;}if(m==9){al=.34f;sp=.8f;gl=30;}
  if(m==6&&INK>0&&p.z<-.01f){float X=(p.x+.17f)*2000,Y=(1.5f-p.y)*2000;if(X>4&&Y>4&&X<676&&Y<1036)al*=1-INK*ss(1.5f,-1.5f,tex(plan,680,1040,X,Y));}
  if(SC==13)al=alb_cellule(p,n,m,al);if(SC==14)al=alb_tribunal2(p,n,m,al);if(SC>=15)al=alb_m(p,n,m,al);
@@ -193,7 +193,7 @@ static float TM=26;
 static float bg(v3 r){return bgG;}
 static float pixel(float x,float y,float*dz){v3 r=ray(x,y);float t=march(ro,r,TM,120);*dz=t;int rk=RMK&&dz>=DPB&&dz<DPB+W*H;if(rk)RMK[dz-DPB]=0;if(t>=TM)return bg(r);
  v3 p=add(ro,mul(r,t));if(rk&&SC>=15)RMK[dz-DPB]=paint_m(p)*expf(-t*fogD*.45f);float c=shade(p,r,t,0);int m=0;map_(p,&m);
- if((m==1&&SC!=13&&SC!=16&&SC!=18&&SC!=15&&SC!=17)||m==7&&0){v3 n=V(0,1,0);v3 rr=V(r.x,-r.y,r.z);rr.x+=.010f*sinf(p.z*31+2*sinf(p.x*9+p.z*5))+.006f*sinf(p.x*23-p.z*57);rr.y+=.008f*sinf(p.z*43+p.x*11);rr=nrm(rr);v3 q=V(p.x,.004f,p.z);float t2=march(q,rr,TM,50);
+ if((m==1&&SC!=13&&SC!=16&&SC!=18&&SC!=15&&SC!=17&&SC<19)||m==7&&0){v3 n=V(0,1,0);v3 rr=V(r.x,-r.y,r.z);rr.x+=.010f*sinf(p.z*31+2*sinf(p.x*9+p.z*5))+.006f*sinf(p.x*23-p.z*57);rr.y+=.008f*sinf(p.z*43+p.x*11);rr=nrm(rr);v3 q=V(p.x,.004f,p.z);float t2=march(q,rr,TM,50);
   float R=t2>=TM?bg(rr):shade(add(q,mul(rr,t2)),rr,t2,1);float gl=0;for(int i=0;i<nL;i++){v3 l=sub(L[i].p,q);float D=len(l);l=mul(l,1/D);gl+=L[i].fogI*spot(&L[i],l)*powf(mx(0,dot(l,rr)),70)*.35f/(1+D*D*.05f)*(D<t2+1);}
   float fr=.18f+.75f*powf(1-mx(0,-r.y),5);c+=fr*(mn(R,2)+gl*.12f);}
  return c*expf(-t*fogD*.45f);}
@@ -315,6 +315,7 @@ static void frame(int f,float*im,float*dp){
 #include "decors/d13_cellule.c"
 #include "decors/d14_tribunal2.c"
 #include "decors/d15_mentalist.c"
+#include "decors/d20_mentalist2.c"
 
 static float*ld(const char*n,int*c){FILE*f=fopen(n,"rb");if(!f){fprintf(stderr,"fichier manquant : %s\n",n);exit(1);}fseek(f,0,2);long s=ftell(f);rewind(f);float*b=malloc(s);fread(b,1,s,f);fclose(f);if(c)*c=s/4;return b;}
 int main(int c,char**v){W=atoi(v[1]);H=atoi(v[2]);int a=atoi(v[3]),b=atoi(v[4]),s=atoi(v[5]);plan=ld("plan.f32",0);rd2=ld("rd.f32",0);rp2=ld("rp.f32",0);title=ld("title.f32",0);route=ld("route.f32",0);nroute=route[0];if(c>7){PLAN=1;PSC=atoi(v[6]);VAR=atoi(v[7]);}if(getenv("TSCALE"))TSC=atof(getenv("TSCALE"));if(getenv("TOFF"))TOFF=atof(getenv("TOFF"));
