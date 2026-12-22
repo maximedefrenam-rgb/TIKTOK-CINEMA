@@ -1,4 +1,5 @@
 // Variantes des decors de l'exemple, pour la video 01 Prison Break (mode plan : ./moteur W H a b s DECOR VARIANTE)
+static void fx_cellule(float*,float*),fx_tribunal2(float*,float*);
 static void fx_parloir(float*im,float*dp,int f);
 static v3 figL(const Fig*G,v3 w){float k=G->k>0?G->k:1;v3 p=mul(sub(w,G->pos),1/k);return V(p.x*G->cy+p.z*G->sy,p.y,-p.x*G->sy+p.z*G->cy);}
 static float HX,HY;
@@ -78,4 +79,4 @@ static void fx_plan(float*im,float*dp,int f){
    float sd=mn(hd*1.3f,sh*2.0f+.0f);float n=mn(hd*1.3f,sh*2.0f);n=mn(n,mx(fabsf(v)-.75f,fabsf(u-uh+2.0f)-.9f));
    float k=ss(.25f,-.25f,n);im[y*W+x]*=1-.86f*k;}}
  if(SC==0&&VAR==1)notes(im,dp);
- if(SC==10)fx_parloir(im,dp,f);if(SC==11)dust(im,dp,V(0,2,2),1.6f,320,.5f);if(SC==12)dust(im,dp,V(0,2.5f,0),2.2f,380,.45f);}
+ if(SC==10)fx_parloir(im,dp,f);if(SC==11)dust(im,dp,V(0,2,2),1.6f,320,.5f);if(SC==12)dust(im,dp,V(0,2.5f,0),2.2f,380,.45f);if(SC==13)fx_cellule(im,dp);if(SC==14)fx_tribunal2(im,dp);}

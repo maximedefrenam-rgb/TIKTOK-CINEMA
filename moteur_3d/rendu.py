@@ -9,12 +9,14 @@ W,H,a,b,s=map(int,sys.argv[1:6]);out=sys.argv[6]
 LUT=table(sys.argv[7])
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);vig=1-.42*np.clip(((xx/W-.5)**2*1.5+(yy/H-.5)**2*1.25)*1.9,0,1)
 rng=np.random.default_rng(3);GR=[cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),.7)*1.6 for _ in range(6)]
+BLOOM=float(os.environ.get('BLOOM','1'))   # 0.5 = moitie moins de halo
 CUT=[int(v) for v in sys.argv[8].split(',')] if len(sys.argv)>8 and sys.argv[8] else []
 def grade(L,f):
     L=np.nan_to_num(np.minimum(L,6.)).astype(np.float32)
     q=cv2.resize(L,(W//4,H//4),interpolation=cv2.INTER_AREA);k=W/720
     hi=np.maximum(q-.55,0)
     bl=cv2.GaussianBlur(hi,(0,0),3*k)*.30+cv2.GaussianBlur(hi,(0,0),11*k)*.20+cv2.GaussianBlur(q,(0,0),32*k)*.09
+    bl*=BLOOM
     L=(L+cv2.resize(bl,(W,H),interpolation=cv2.INTER_LINEAR))*vig
     for c in CUT:            # flash on each cut
         if 0<=f-c<4: L=L*(1+.9*(1-(f-c)/4))+.22*(1-(f-c)/4)**2
