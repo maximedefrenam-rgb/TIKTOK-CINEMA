@@ -15,7 +15,7 @@ Si tu ne trouves pas le dossier, dis-le-moi et arrête-toi là.
 - **Le seul moment en vraies couleurs, c'est la couverture nette à la fin.**
 - La caméra bouge toujours : elle avance, recule, tourne ou tremble sur les chocs.
 - Aucun visage détaillé, aucun acteur reconnaissable. On identifie un personnage par sa posture, ses vêtements et ses objets.
-- Pas de sous-titres incrustés, pas de logo, pas d'émoji, pas de texte à l'écran, sauf le titre à la fin ou un mot demandé dans le script.
+- Pas de logo, pas d'émoji, pas d'autre texte à l'écran que les sous-titres (voir « Règles mises à jour »).
 - La violence est suggérée, jamais montrée : pas de sang, pas de gore, pas de blessure.
 - Pas de flashs répétés : 3 par seconde au maximum.
 
@@ -27,10 +27,10 @@ Si tu ne trouves pas le dossier, dis-le-moi et arrête-toi là.
 |---|---|
 | 0 à 3 s | L'action a déjà commencé à la première image. Pas de fondu, pas de plan fixe, pas de logo. |
 | Vers 5 s | La couverture floue passe en moins d'une seconde, illisible, dans la couleur du film. |
-| Jusqu'à 55 s environ | L'histoire monte. Il se passe quelque chose de visible toutes les 2 secondes : une action, un mouvement de caméra fort ou un changement de plan. |
+| Jusqu'à 55 s environ | L'histoire monte. De 0 à 17 s, un plan toutes les 1 à 2 s ; ensuite aucun plan de plus de 3 s (voir « Règles mises à jour »). |
 | Au milieu | **Le plan à partager** : une idée visuelle forte, qui révèle quelque chose que la voix ne dit pas. |
 | Juste avant le titre | Une demi-seconde de noir et de silence complet. |
-| Fin | Le titre 3D s'écrase au moment où la voix le dit, puis la couverture nette reste jusqu'à la dernière phrase. |
+| Fin | Plus de titre 3D : l'affiche nette claque (zoom rapide, léger tremblement, gros impact) pile sur le nom, puis reste jusqu'à la dernière phrase. |
 
 **Format :** 1080x1920, 30 images par seconde, MP4, entre 65 et 75 secondes, et jamais moins de 61. Garde le sujet au centre : l'interface de TikTok cache le bas de l'image et le bord droit.
 
@@ -75,6 +75,43 @@ Un dossier par vidéo : `videos/01_nom_du_film/` avec le script, la couverture, 
 2. Prépare le moteur avec `construire.sh`, sors 3 images de l'exemple en petit format et montre-les-moi, pour prouver que tout marche.
 3. Dis-moi si ElevenLabs est bien connecté.
 4. Ne crée aucune vidéo pour l'instant. Termine par « Prêt, envoie le premier script et la couverture ».
+
+# Règles mises à jour (depuis l'épisode 02, elles remplacent les anciennes quand elles se contredisent)
+
+## Le rythme (le plus important : les premières secondes décident de tout)
+- De 0 à 17 s : un changement de plan toutes les 1 à 2 secondes, quelque chose de visible à chaque seconde.
+- Après 17 s : aucun plan de plus de 3 secondes. Seule exception : le silence avant l'affiche.
+- On coupe sur la voix : un changement de plan à chaque phrase et sur les mots forts.
+- Un même décor, plusieurs angles (plan large, gros plan sur un objet, contrechamp, plongée) : du rythme sans nouveaux décors.
+- Caméra nerveuse : zoom brutal de 10 à 15 % en 4 images sur les mots forts, tremblement sur les chocs, passage d'un plan à l'autre par un mouvement flou rapide. Plus de longues glissades lentes.
+- Variations de vitesse : un ralenti juste avant un choc, puis on repart d'un coup.
+- Dans chaque plan, quelque chose bouge (personnage, objet, lumière ou fumée). Jamais d'image figée.
+
+## Les images
+- Trois couches dans chaque plan : un élément au premier plan, flou et reconnaissable (barreaux, épaule, objet), l'action au milieu, un décor détaillé au fond. Au moins 5 objets qui racontent le lieu.
+- Une seule source de lumière principale par plan. Environ 60 % de l'image dans l'ombre, mais une ombre où on devine le décor. L'œil va tout de suite sur le personnage.
+- Personnages en contre-jour ou en demi-ombre, jamais éclairés à plat, avec des détails de vêtements (col, costume, uniforme, plis).
+- Pas de grosse forme floue incompréhensible, pas de tache de lumière blanche qui ressemble à un bug.
+
+## La fin
+- Plus de titre 3D. Après une demi-seconde de noir et de silence, l'affiche nette arrive directement, avec un zoom rapide, un léger tremblement et un gros impact sonore, pile quand la voix dit le nom. Elle reste jusqu'à la fin de la dernière phrase.
+
+## Les sous-titres (testés à partir de l'épisode 02)
+- 1 à 3 mots à la fois, calés au mot près sur la voix (temps des mots fournis par ElevenLabs ou par analyse de l'audio).
+- Police Anton, blanc légèrement teinté de la couleur du film. Un mot-clé par phrase dans la couleur du film, 20 % plus gros (sauf consigne contraire du script).
+- Petite apparition rapide pour chaque groupe de mots, sans effet gadget.
+- Juste sous le centre de l'image, jamais dans le tiers du bas ni sur le bord droit.
+- Ombre douce, pas de fond noir. Lisibles sur téléphone, même sur les plans lumineux.
+- Aucun sous-titre pendant le silence avant l'affiche ni sur l'affiche.
+- Ajoutés à la fin, sur la vidéo assemblée (on ne recalcule pas la 3D).
+
+## Le son et la voix
+- Musique et bruitages faits avec du code, jamais avec ElevenLabs.
+- Voix (depuis l'épisode 02) : homme de 30 à 40 ans, moins grave, claire et pleine d'émotion, épique, qui monte en intensité et appuie sur les mots forts, sans sonner faux ni trop théâtral. Voix expressive, stabilité basse. Pour choisir : 3 voix françaises de la bibliothèque, un court extrait chacune, puis attendre le choix et garder ensuite toujours cette voix.
+
+## Méthode
+- Planche d'images d'abord, puis arrêt et attente de l'accord. Puis un premier morceau calculé en 720p agrandi en 1080p, puis arrêt et attente de l'accord avant la suite.
+- Avant livraison : durée entre 65 et 75 s, son présent, chocs calés, couleur d'accent seulement là où le script la demande.
 
 # Notes techniques (ajoutées par Claude)
 
