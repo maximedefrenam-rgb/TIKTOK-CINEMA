@@ -127,6 +127,10 @@ v=np.pad(v,(0,max(0,len(fx)-len(v))))[:len(fx)]
 env=np.sqrt(np.maximum(0,fftconvolve(v**2,np.ones(int(sr*.15))/int(sr*.15),'same')));duck=1-.7*np.clip(env/.05,0,1)
 duck=fftconvolve(duck,np.ones(int(sr*.08))/int(sr*.08),'same')
 vv=v*1.0;m=fx*duck[:,None]*.45+np.stack([vv,vv],1)
+if len(sys.argv)>3:   # musique (musique.py) : baisse d'environ 9 dB sous la voix
+    r_,mu=wavfile.read(sys.argv[3]);mu=mu.astype(float)/32768;mu=np.pad(mu,((0,max(0,len(m)-len(mu))),(0,0)))[:len(m)]
+    md=1-.65*np.clip(env/.05,0,1);md=fftconvolve(md,np.ones(int(sr*.12))/int(sr*.12),'same')
+    m=m+mu*md[:,None]*float(sys.argv[4] if len(sys.argv)>4 else .3)
 m=m[:N]
 if D>58.8:
     i0,i1=int(Wt(58.17)*sr),int(Wt(58.71)*sr);m[i0-480:i0]*=np.linspace(1,0,480)[:,None];m[i0:i1]=0
