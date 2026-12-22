@@ -6,8 +6,10 @@ src,out,FIN=sys.argv[1],sys.argv[2],float(sys.argv[3])
 W,H=1080,1920;FONT='/home/user/TIKTOK-CINEMA/moteur_3d/police/anton.ttf';S=100
 BL=(235,241,246);RED=(209,18,27);KEY={'rouge','smiley'}
 mots=[m for m in json.load(open('son/mots.json')) if m[1]<FIN]
+for m in mots:
+    if m[0]=='Toutes' and abs(m[1]-41.11)<.05:m[1],m[2]=40.89,41.05
 # groupes : 3 mots max, coupe sur les pauses (> 0,22 s) et apres la ponctuation forte du texte
-txt=open('son/texte_v5.txt').read()
+txt=open('son/texte_v6.txt').read()
 import re
 fin_phrase=set()
 pos=0;clean=re.sub(r'\[[^\]]*\]','',txt)
@@ -66,7 +68,7 @@ while True:
         if a0<=t<b0:
             age=t-a0;sc=1 if age>=.1 else .86+.14*(age/.1);al=min(1,age/.07)
             key=(k,round(sc,3))
-            if key not in cache:cache[key]=render(ws,sc,.65 if a0>12.0 and a0<14.5 else .585)
+            if key not in cache:cache[key]=render(ws,sc,.65 if (12.0<a0<14.5 or 44.5<a0<45.9) else .585)
             a,s=cache[key];aa=a[...,3:4]*al;ss=s[...,None]*al
             fr=fr*(1-ss*.85);rgb=a[...,2::-1][...,:3]*255
             fr=fr*(1-aa)+rgb*aa;break

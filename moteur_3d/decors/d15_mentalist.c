@@ -233,7 +233,7 @@ static void setup_m(float T){shake(T);if(!SMI)SMI=ld("smiley.f32",0);if(!ECRAN){
   float sw=-.35f*(1-u);v3 hl=add(o,V(.9f,-.55f,.5f));v3 tg=V(8*sinf(sw)+.2f,1.5f,8);
   if(VAR==0){LI(add(hl,V(-.6f,0,0)),tg,.975f,.93f,190,45,1);LI(add(hl,V(.6f,0,0)),add(tg,V(.6f,0,0)),.975f,.93f,190,45,1);}
   if(VAR==1){YOU.pos=V(2.4f,0,8.75f);YOU.cy=-1;YOU.sy=0;YOU.e[0]=V(-.22f,1.1f,.05f);YOU.w[0]=V(-.24f,.82f,.08f);YOU.e[1]=V(.22f,1.1f,.05f);YOU.w[1]=V(.24f,.82f,.08f);
-   cam(V(3.55f-.1f*T+HX*.2f,1.35f+HY*.2f,4.1f+.1f*T),V(2.4f,1.45f,8.2f),.02f,2.0f);NEARZ=.9f;LI(V(2.4f,1.9f,9.4f),V(2.6f,.3f,4.5f),.6f,.3f,30,6,1);}
+   cam(V(3.0f-.06f*T+HX*.2f,1.5f+HY*.2f,5.4f+.12f*T),V(2.4f,1.6f,8.2f),.02f,2.0f);NEARZ=.9f;LI(V(2.4f,1.9f,9.4f),V(2.6f,.3f,4.5f),.6f,.3f,30,6,1);}
   if(VAR==2){DOORA=.38f;YOU.pos=V(-.15f,0,2.3f+.55f*T);YOU.cy=1;YOU.sy=0;YOU.wa=.45f;YOU.wp=T*7.5f;YOU.e[0]=V(-.22f,1.1f,.05f);YOU.w[0]=V(-.24f,.82f,.08f);YOU.e[1]=V(.22f,1.1f,.05f);YOU.w[1]=V(.24f,.82f,.08f);
    cam(V(.25f+HX*.3f,1.05f+HY*.3f,.6f+.45f*T),V(-.1f,1.35f,8),0,1.35f);NEARZ=.0f;float a=T*4.6f;v3 lp=V(-3.6f,1.25f,3.7f);LI(lp,add(lp,V(5*cosf(a),-.4f,5*sinf(a))),.93f,.85f,160,35,1);LI(V(0,2.9f,7.2f),V(0,.5f,6.5f),.5f,.2f,14,3,1);}
   if(VAR==3){cam(V(-2.3f+HX*.05f,1.22f+HY*.05f,4.3f+.04f*T),V(-2.88f,1.12f,4.82f),.03f,1.9f);NEARZ=.0f;LI(V(-1.2f,2.8f,3.6f),V(-2.9f,1.1f,4.8f),.92f,.85f,40,8,1);}
@@ -249,9 +249,9 @@ static void setup_m(float T){shake(T);if(!SMI)SMI=ld("smiley.f32",0);if(!ECRAN){
   if(VAR==4){DOORA=-1.3f;cam(V(.3f+HX*.2f,.5f+HY*.2f,9.55f+.12f*T),V(0,1.05f,11.4f),.02f,1.45f);NEARZ=.0f;}
   if(VAR==5){YOU.pos=V(-.05f,0,1.6f+1.1f*T);YOU.cy=1;YOU.sy=0;YOU.wa=.55f;YOU.wp=T*8;YOU.e[0]=V(-.22f,1.1f,.05f);YOU.w[0]=V(-.24f,.82f,.08f);YOU.e[1]=V(.22f,1.1f,.05f);YOU.w[1]=V(.24f,.82f,.08f);
    cam(V(.1f+HX*.4f,1.5f+HY*.4f,6.6f),V(0,1.2f,0),.0f,1.45f);NEARZ=.0f;LI(V(.2f,.9f,-7),V(0,1.0f,5),.985f,.95f,600,140,1);}
-  if(VAR==6){cam(V(1.35f+HX*.15f,1.3f+HY*.15f,9.5f+.04f*T),V(-2.3f,1.42f,10.0f),.0f,1.2f);NEARZ=.0f;}
+  if(VAR==6){cam(V(1.9f+HX*.15f,1.25f+HY*.15f,9.0f+.05f*T),V(-2.3f,1.35f,10.05f),.0f,1.35f);NEARZ=.0f;}
   if(VAR==2){float z=ss(.48f,.6f,T);DOORA=-1.3f;v3 o=V(.0f+HX*(1+3*hit(T,.5f,5)),1.42f+HY*(1+3*hit(T,.5f,5)),9.75f+.05f*T);cam(o,V(0,1.43f,11.5f),.0f,mix(1.3f,1.5f,z));NEARZ=0;}
-  {float sw=VAR==2?sinf(T*.6f)*.35f:0;if(VAR==6){LI(V(-3.5f,1.5f,10.0f),V(1.0f,1.0f,9.6f),.9f,.8f,90,20,1);}else{LI(V(-6.0f,1.6f,8.0f+sw),V(0,1.4f,11.5f),.95f,.89f,VAR==2?220:200,VAR==2?35:30,1);}}
+  {float sw=VAR==2?sinf(T*.6f)*.35f:0;if(VAR==6){LI(V(-3.5f,1.5f,10.0f),V(1.0f,1.0f,9.6f),.9f,.8f,160,40,1);}else{LI(V(-6.0f,1.6f,8.0f+sw),V(0,1.4f,11.5f),.95f,.89f,VAR==2?220:200,VAR==2?35:30,1);}}
   fogD=getenv("FOG0")?0:.045f;amb=.06f;bgG=0;TM=24;}
 }
 static void fx_m(float*im,float*dp){if(SC>=20){fx_m2(im,dp);return;}

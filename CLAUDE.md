@@ -92,6 +92,7 @@ Un dossier par vidéo : `videos/01_nom_du_film/` avec le script, la couverture, 
 - Une seule source de lumière principale par plan. Environ 60 % de l'image dans l'ombre, mais une ombre où on devine le décor. L'œil va tout de suite sur le personnage.
 - Personnages en contre-jour ou en demi-ombre, jamais éclairés à plat, avec des détails de vêtements (col, costume, uniforme, plis).
 - Pas de grosse forme floue incompréhensible, pas de tache de lumière blanche qui ressemble à un bug.
+- Jamais de gros plan sur un corps ou une main éclairés de face (ça fait mannequin). Les personnages restent en contre-jour ou en silhouette, toujours habillés (costume, uniforme, chemise). Les gros plans se font sur des objets.
 
 ## La fin
 - Plus de titre 3D. Après une demi-seconde de noir et de silence, l'affiche nette arrive directement, avec un zoom rapide, un léger tremblement et un gros impact sonore, pile quand la voix dit le nom. Elle reste jusqu'à la fin de la dernière phrase.
