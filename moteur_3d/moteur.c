@@ -162,7 +162,7 @@ static float shade(v3 p,v3 r,float t,int refl){
  int m=0;map_(p,&m);float e=emis(p,r,m);if(m==5||m==6+0&&SC==1)return m==5?cop[0]*3:cop[1]*3;
  v3 n=normal(p,mx(.0007f,.0008f*t));
  float al=.35f,sp=.25f,gl=24;
- if(m==1){al=SC==13?.16f:.10f;sp=SC==13?.1f:.5f;gl=SC==13?10:60;}if(m==2){al=.30f;sp=.08f;gl=10;}if(m==3){al=SC>=13?.004f:.05f;sp=SC>=13?.035f:.22f;gl=14;}if(m==4){al=.08f;sp=.9f;gl=50;}
+ if(m==1){al=SC==13?.16f:.10f;sp=SC==13?.1f:.5f;gl=SC==13?10:60;}if(m==2){al=.30f;sp=.08f;gl=10;}if(m==3){al=SC>=13?.004f:.05f;sp=SC==14?.008f:SC>=13?.035f:.22f;gl=14;}if(m==4){al=.08f;sp=.9f;gl=50;}
  if(m==6){al=.16f;sp=.3f;gl=18;}if(m==6&&p.y<.96f){al=.05f;sp=.2f;gl=12;}if(m==6&&(p.y>1.7f||(p.z<.02f&&p.y>1.655f))&&fabsf(p.x)<.074f){al=.07f;sp=.07f;gl=8;}if(m==7){al=.16f;sp=.2f;gl=20;}if(m==11){al=.2f;sp=.25f;gl=30;}if(m==12){al=.3f;sp=.03f;gl=6;}if(m==13){al=.7f;sp=.1f;gl=10;}if(m==8){al=.42f;sp=.15f;gl=12;}if(m==9){al=.34f;sp=.8f;gl=30;}
  if(m==6&&INK>0&&p.z<-.01f){float X=(p.x+.17f)*2000,Y=(1.5f-p.y)*2000;if(X>4&&Y>4&&X<676&&Y<1036)al*=1-INK*ss(1.5f,-1.5f,tex(plan,680,1040,X,Y));}
  if(SC==13)al=alb_cellule(p,n,m,al);if(SC==14)al=alb_tribunal2(p,n,m,al);

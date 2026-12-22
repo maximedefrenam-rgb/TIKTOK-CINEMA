@@ -14,7 +14,7 @@ static float figX(v3 p,const Fig*G,int kind){float d=fig(p,G);if(d>.16f)return d
  if(kind==1){e=mn(e,mx((sqrtf(l.x*l.x+l.z*l.z*2.6f)-.195f)*.72f,fabsf(l.y-.97f)-.032f));
   e=mn(e,box(V(fabsf(l.x),l.y,l.z),V(.165f,1.445f,0),V(.055f,.012f,.045f),.006f));e=mn(e,ell(l,V(-.085f,1.3f,.115f),V(.022f,.028f,.01f)));
   e=mn(e,box(V(fabsf(l.x),l.y,l.z),V(.09f,1.2f,.112f),V(.04f,.035f,.012f),.004f));}
- if(kind==2){for(int s=0;s<2;s++){v3 a=G->e[s],b=G->w[s];e=smin(e,cap(l,a,mix3(a,b,.85f),.07f,.105f),.03f);}
+ if(kind==2){e=smin(e,ell(l,V(0,1.39f,-.01f),V(.29f,.085f,.15f)),.05f);for(int s=0;s<2;s++){v3 a=G->e[s],b=G->w[s];e=smin(e,cap(l,a,mix3(a,b,.85f),.07f,.105f),.03f);}
   e=smin(e,mx((sqrtf(l.x*l.x+l.z*l.z*2.2f)-mix(.2f,.3f,ss(1.25f,.5f,l.y)))*.7f,fabsf(l.y-.85f)-.5f),.05f);}
  if(kind==0)e=mn(e,box(l,V(-.075f,1.27f,.105f),V(.04f,.045f,.01f),.004f));
  if(kind==3)e=mn(e,cap(l,V(0,1.43f,.1f),V(0,1.2f,.135f),.012f,.022f));
@@ -96,7 +96,7 @@ static void setup_cellule(float T){shake(T);NEARZ=0;
  LI(V(.6f,5.5f,12),V(0,1.0f,1.4f),.988f,.962f,1500*lo,380*lo,1);                 // soleil par la fenetre (barreaux au sol)
  LI(V(0,2.25f,.3f),V(0,0,1.6f),-2,-3,1.1f*lo,.05f*lo,0);                         // ampoule de la cellule
  LI(V(-2.6f,2.95f,-1.4f),V(-2.6f,0,-1.4f),-2,-3,.8f*lo,0,0); // neons du couloir
- fogD=.04f;amb=.55f*lo;LI(V(0,.25f,2.0f),V(0,2,2.0f),-2,-3,1.4f*lo,0,0);bgG=1.15f*lo;TM=24;}
+ fogD=.04f;amb=.55f*lo;LI(VAR==1?V(-1.1f,.25f,.9f):V(0,.25f,2.0f),V(0,2,2.0f),-2,-3,1.4f*lo,0,0); /* plan du detenu : deplacee (tache entre les jambes) */bgG=1.15f*lo;TM=24;}
 static void fx_cellule(float*im,float*dp){float lo=VAR==1?1-.75f*ss(3.9f,4.5f,T):1;
  splat(im,dp,V(0,2.6f,.3f),.025f,.5f*lo,1);
  {v3 c=V(-2.6f,3.0f,-1.4f);for(int k=-4;k<=4;k++)splat(im,dp,add(c,V(k*.08f,0,0)),.018f,.25f*lo,1);}
