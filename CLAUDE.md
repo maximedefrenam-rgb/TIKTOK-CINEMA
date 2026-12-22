@@ -52,7 +52,7 @@ Si tu ne trouves pas le dossier, dis-le-moi et arrête-toi là.
 
 **Étape 4 : le contrôle.** Avant de me l'envoyer, vérifie la durée, la taille, la présence du son, le calage des chocs et quelques images tirées de la vidéo finie. Dis-moi honnêtement ce qui reste faible. Ne me dis pas que tu as vérifié quelque chose si tu ne l'as pas fait.
 
-**Étape 5 : la livraison.** Donne-moi le MP4, une description TikTok courte qui ne révèle pas le titre, 4 ou 5 hashtags sans le titre, et le commentaire à épingler.
+**Étape 5 : la livraison.** Donne-moi le MP4 et la description TikTok, prête à copier-coller (voir « La description TikTok » dans les règles mises à jour).
 
 Si je demande une correction, ne refais que les plans concernés.
 
@@ -109,6 +109,14 @@ Un dossier par vidéo : `videos/01_nom_du_film/` avec le script, la couverture, 
 ## Le son et la voix
 - Musique et bruitages faits avec du code, jamais avec ElevenLabs.
 - Voix (depuis l'épisode 02) : homme de 30 à 40 ans, moins grave, claire et pleine d'émotion, épique, qui monte en intensité et appuie sur les mots forts, sans sonner faux ni trop théâtral. Voix expressive, stabilité basse. Pour choisir : 3 voix françaises de la bibliothèque, un court extrait chacune, puis attendre le choix et garder ensuite toujours cette voix.
+
+## La description TikTok (depuis l'épisode 02)
+- Courte, prête à copier-coller, dans un bloc à part pour la description et les hashtags.
+- Le nom du film ou de la série apparaît au moins une fois, dans le texte ou en hashtag.
+- Jamais de spoiler de la fin.
+- Elle finit par « T'as trouvé à quelle seconde ? » (un émoji est permis dans la description, pas dans la vidéo).
+- 5 ou 6 hashtags qui disent le sujet : le titre, le genre, #serie ou #film, #cinema, #recommandationserie (ou film), #OnRegardeQuoi. Jamais #pourtoi ni #fyp.
+- Exemple validé (Mentalist) : « Une des meilleures séries policières jamais faites. T'as trouvé à quelle seconde ? 👀 » puis « #mentalist #serie #cinema #recommandationserie #seriepoliciere #OnRegardeQuoi ».
 
 ## Méthode
 - Planche d'images d'abord, puis arrêt et attente de l'accord. Puis un premier morceau calculé en 720p agrandi en 1080p, puis arrêt et attente de l'accord avant la suite.
