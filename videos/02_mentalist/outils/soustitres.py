@@ -41,16 +41,16 @@ for g in G:
     groups.append([a,b,[mots[i][0] for i in g]])
 for k in range(len(groups)-1):groups[k][1]=min(groups[k][1],groups[k+1][0])
 f1=ImageFont.truetype(FONT,S);f2=ImageFont.truetype(FONT,int(S*1.2))
-def render(words,sc):
+def render(words,sc,yr=.585):
     fs=[f2 if w.lower().strip("'") in KEY else f1 for w in words];ws=[w.upper() for w in words]
     sp=int(S*.28);wid=[d.getbbox(w)[2] for d,w in zip(fs,ws)];tw=sum(wid)+sp*(len(ws)-1)
     img=Image.new('RGBA',(W,H),(0,0,0,0));sh=Image.new('L',(W,H),0);dr=ImageDraw.Draw(img);ds=ImageDraw.Draw(sh)
-    x=(W-tw)//2;yb=int(H*.585)
+    x=(W-tw)//2;yb=int(H*yr)
     for w,fo,wd in zip(ws,fs,wid):
         col=RED if fo is f2 else BL;asc=fo.getmetrics()[0];y=yb-asc
         dr.text((x,y),w,font=fo,fill=col+(255,));ds.text((x,y),w,font=fo,fill=255);x+=wd+sp
     a=np.array(img).astype(np.float32)/255;s=np.array(sh).astype(np.float32)/255
-    s=cv2.GaussianBlur(s,(0,0),9)*.85
+    s=np.clip(cv2.GaussianBlur(s,(0,0),16)*1.3+cv2.GaussianBlur(s,(0,0),3.5)*.9,0,1)
     if sc!=1:
         M=cv2.getRotationMatrix2D((W/2,yb-S*.45),0,sc);a=cv2.warpAffine(a,M,(W,H));s=cv2.warpAffine(s,M,(W,H))
     return a,s
@@ -66,9 +66,9 @@ while True:
         if a0<=t<b0:
             age=t-a0;sc=1 if age>=.1 else .86+.14*(age/.1);al=min(1,age/.07)
             key=(k,round(sc,3))
-            if key not in cache:cache[key]=render(ws,sc)
+            if key not in cache:cache[key]=render(ws,sc,.65 if a0>15.7 and a0<18 else .585)
             a,s=cache[key];aa=a[...,3:4]*al;ss=s[...,None]*al
-            fr=fr*(1-ss*.75);rgb=a[...,2::-1][...,:3]*255
+            fr=fr*(1-ss*.85);rgb=a[...,2::-1][...,:3]*255
             fr=fr*(1-aa)+rgb*aa;break
     wr.stdin.write(np.clip(fr,0,255).astype(np.uint8).tobytes());n+=1
 wr.stdin.close();wr.wait();print('ok',n,'images',len(groups),'groupes')
