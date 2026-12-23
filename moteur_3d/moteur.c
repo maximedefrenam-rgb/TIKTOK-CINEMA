@@ -168,7 +168,7 @@ static float shade(v3 p,v3 r,float t,int refl){
  if(m==6&&INK>0&&p.z<-.01f){float X=(p.x+.17f)*2000,Y=(1.5f-p.y)*2000;if(X>4&&Y>4&&X<676&&Y<1036)al*=1-INK*ss(1.5f,-1.5f,tex(plan,680,1040,X,Y));}
  if(SC==13)al=alb_cellule(p,n,m,al);if(SC==14)al=alb_tribunal2(p,n,m,al);if(SC>=15)al=alb_m(p,n,m,al);
  if(m==2&&(SC==2||SC==13)){float br=mn(fabsf(rep(p.y,.21f)),fabsf(rep((fabsf(n.x)>.5f?p.z:p.x)+(((int)floorf(p.y/.21f+.5f))&1?.2f:0),.4f)));al*=.55f+.45f*ss(.004f,.014f,br);}
- if(m==1&&SC!=17){float a=rep(p.x,.9f),b=rep(p.z,.9f);float g=mn(fabsf(a),fabsf(b));al*=.5f+.5f*ss(.004f,.015f,g);}
+ if(m==1&&SC!=17&&SC!=33){float a=rep(p.x,.9f),b=rep(p.z,.9f);float g=mn(fabsf(a),fabsf(b));al*=.5f+.5f*ss(.004f,.015f,g);}
  float ndv=mx(0,-dot(n,r)),c=0;float fr=powf(1-ndv,4);
  for(int i=0;i<nL;i++){v3 l=sub(L[i].p,p);float D=len(l);l=mul(l,1/D);float s=spot(&L[i],l);if(s<=0||L[i].I<=0)continue;float nl=dot(n,l);
   float a=L[i].I*s/(D*D);if(a<.0008f)continue;
@@ -317,6 +317,7 @@ static void frame(int f,float*im,float*dp){
 #include "decors/d15_mentalist.c"
 #include "decors/d20_mentalist2.c"
 #include "decors/d30_squid.c"
+#include "decors/d32_squid2.c"
 
 static float*ld(const char*n,int*c){FILE*f=fopen(n,"rb");if(!f){fprintf(stderr,"fichier manquant : %s\n",n);exit(1);}fseek(f,0,2);long s=ftell(f);rewind(f);float*b=malloc(s);fread(b,1,s,f);fclose(f);if(c)*c=s/4;return b;}
 int main(int c,char**v){W=atoi(v[1]);H=atoi(v[2]);int a=atoi(v[3]),b=atoi(v[4]),s=atoi(v[5]);plan=ld("plan.f32",0);rd2=ld("rd.f32",0);rp2=ld("rp.f32",0);title=ld("title.f32",0);route=ld("route.f32",0);nroute=route[0];if(c>7){PLAN=1;PSC=atoi(v[6]);VAR=atoi(v[7]);}if(getenv("TSCALE"))TSC=atof(getenv("TSCALE"));if(getenv("TOFF"))TOFF=atof(getenv("TOFF"));

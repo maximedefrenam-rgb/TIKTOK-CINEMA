@@ -1,5 +1,5 @@
-# Bruitages de la video 03 (Squid Game) (pas de musique : elle est ajoutee sur TikTok) + mixage avec la voix -> mix.wav
-# Usage : python3 son.py DUREE   (temps = temps du montage final)
+# Bruitages de la video 03 (Squid Game) + mixage avec la voix -> SORTIE.wav
+# Usage : python3 son.py DUREE SORTIE [musique.wav gain]   (temps = temps du montage final, voix v2)
 import numpy as np,sys
 from scipy.signal import butter,sosfilt,fftconvolve
 from scipy.io import wavfile
@@ -67,6 +67,12 @@ def paper(d=.5,dens=40):
 def rumble(d):
     t=T(d);u=t/d;e=np.sin(np.pi*u)**1.4;x=f(nz(d),40,400)*e+f(nz(d),800,3000)*e*.25
     k=(np.mod(t*7.5,1)<.03).astype(float);x+=f(k*nz(d),300,4000)*e*1.5;return x
+import json as _j
+_a=_j.load(open('v1/mots.json'));_b=_j.load(open('mots.json'))
+_o=[0]+[w[1] for w in _a]+[60];_n=[0]+[w[1] for w in _b]+[_b[-1][1]+60-_a[-1][1]]
+W0=lambda t:float(np.interp(t,_o,_n))
+_put=put
+def put(t,x,g=1,pan=0):_put(W0(t),x,g,pan)
 # ---------- 0-1,84 reveil : neons qui grésillent et s'allument
 put(0,whoosh(.35,.2,200,3000),.35)
 put(.12,clac(),.35);put(.2,buzz(.08),.3);put(.27,clac(),.4);put(.27,buzz(1.6),.12)
@@ -86,10 +92,62 @@ put(15.24,slap(),1.0);put(15.24,boom(.5,150,70,12),.35)                 # la gif
 put(15.85,paper(1.95,60),.22);put(15.85,drone(1.96,58),.25)             # billets au ralenti
 put(17.78,whoosh(.4,.75,300,3000),.35)                                  # la carte
 for t0 in(19.79,20.55,21.81):put(t0,boom(1.2,110,40,5),.75);put(t0,f(nz(.12),2000,8000)*np.exp(-T(.12)*30),.25)
-# ---------- voix + mixage
+put=_put
+def chime():t=T(1.6);return sum(np.sin(2*np.pi*fq*t)*np.exp(-t*3)*a for fq,a in ((784,1),(1568,.3),(2350,.15)))[:]
+def steps(d,rate=6,lo=150,hi=2500,dens=1.0):
+    x=np.zeros(int(sr*d));n=int(d*rate*dens)
+    for i in range(n):
+        j=int(rng.random()*(len(x)-sr*.2));L=int(sr*(.05+.05*rng.random()));x[j:j+L]+=rng.normal(0,1,L)*np.exp(-np.arange(L)/(L/5))*(.4+.6*rng.random())
+    return f(x,lo,hi)
+def gun(): t=T(1.2);return np.tanh(f(nz(1.2),60,2500)*np.exp(-t*14)*3+boom(1.2,80,30,4)*1.2)
+def servo(d): t=T(d);fr=180+120*np.sin(np.pi*t/d);ph=2*np.pi*np.cumsum(fr)/sr;return f(np.sign(np.sin(ph))*.3+np.sin(2*ph)*.3,100,2500)*np.sin(np.pi*t/d)**.5
+def glass(n=30,d=3):
+    x=np.zeros(int(sr*d))
+    for i in range(n):
+        j=int(rng.random()*(len(x)-sr*.3));fq=2800+2400*rng.random();L=int(sr*.25);tt=np.arange(L)/sr
+        x[j:j+L]+=(np.sin(2*np.pi*fq*tt)+.4*np.sin(2*np.pi*fq*2.4*tt))*np.exp(-tt*28)*rng.random()
+    return x
+def heart(d,bpm=70):
+    x=np.zeros(int(sr*d));k=60/bpm
+    for t0 in np.arange(0,d-.4,k):
+        for o,a in ((0,1),(.22,.6)):
+            y=boom(.3,70,40,18)*a;i=int((t0+o)*sr);x[i:i+len(y)]+=y[:len(x)-i]
+    return x
+# ---------- la suite (temps de la nouvelle voix)
+put(21.05,chime(),.35);put(21.6,chime()[:int(sr*1.2)]*.7,.2)                         # annonce des haut-parleurs
+put(21.29,murmur(2.6)*np.minimum(1,T(2.6)/.3),.12)
+put(22.36,whoosh(.12,.8,400,4000),.25)
+put(23.98,boom(1.4,60,28,2.5),.7);put(24.0,rumble(1.2)*.6,.4);put(24.0,f(nz(.15),800,5000)*np.exp(-T(.15)*25),.3)   # la porte immense
+put(24.66,whoosh(.12,.85,400,4000),.25)
+put(24.7,steps(4.6,14,120,2200),.22);put(26.06,whoosh(.12,.85,400,4000),.25);put(27.74,whoosh(.12,.85,400,4000),.25)
+put(29.3,whoosh(.3,.8,200,3000),.3);put(29.34,f(nz(1.8),200,1200)*.25*np.sin(np.pi*T(1.8)/1.8),.2)   # le terrain : air immense
+put(31.08,boom(1.8,55,26,2),.6)                                                        # la poupee
+put(32.78,steps(1.5,40,100,2600,1),.45);put(32.78,f(nz(1.5),500,4000)*.15,.2)          # tu cours
+put(34.3,servo(.95),.35);put(35.25,f(nz(.08),400,3000)*np.exp(-T(.08)*40),.35)         # la tete qui tourne
+put(35.36,boom(1.0,120,60,5),.5);put(35.36,hum(1.3,120)*np.minimum(1,T(1.3)/.05),.12)  # les yeux s'allument
+put(36.7,heart(1.8,80),.55);put(36.9,breath(1.2),.18)                                  # le mec a bouge : silence, coeur
+put(38.52,gun(),.9);put(38.95,thud(),.55);put(38.97,f(nz(.6),300,3000)*np.exp(-T(.6)*7),.3)   # coup de feu etouffe, chute dans le sable
+put(39.7,whoosh(1.4,.6,150,1800),.3)
+put(41.1,whoosh(.15,.8,400,4000),.25);put(41.2,glass(55,4.9),.25);put(41.2,paper(4.9,30),.12)   # billets qui tombent dans le verre
+put(44.33,whoosh(.12,.8,400,4000),.2)
+put(46.05,whoosh(.15,.8,300,3000),.25);put(46.1,steps(1.6,3,80,900),.5)                 # les gardes
+for t0 in(47.75,48.33,48.9):put(t0,boom(.9,110,40,6),.6);put(t0,f(nz(.1),2000,8000)*np.exp(-T(.1)*30),.2)
+put(50.12,f(nz(.3),200,2000)*np.exp(-T(.3)*12),.1);put(50.5,breath(1.3),.15)            # la nuit
+put(51.86,steps(1.4,3,70,700),.45)
+for t0 in(53.35,53.57,53.79):put(t0,boom(1.0,100,40,6),.7)                              # symboles sur le mur
+POSTER=54.55
+put(POSTER,boom(2.6,70,24,1.6),1.2);put(POSTER,f(nz(.5),500,6000)*np.exp(-T(.5)*7),.5)  # l'affiche
+fx[int(54.08*sr):int(POSTER*sr)]=0                                                       # noir et silence
+# ---------- voix + mixage (+ musique optionnelle)
 v=np.frombuffer(__import__('subprocess').run(['ffmpeg','-v','error','-i','voix.wav','-f','f32le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout,np.float32).astype(float)
 v=np.pad(v,(0,max(0,len(fx)-len(v))))[:len(fx)]
 env=np.sqrt(np.maximum(0,fftconvolve(v**2,np.ones(int(sr*.15))/int(sr*.15),'same')));duck=1-.7*np.clip(env/.05,0,1)
 duck=fftconvolve(duck,np.ones(int(sr*.08))/int(sr*.08),'same')
-m=fx*duck[:,None]*.45+np.stack([v,v],1);m=m[:N];m=m/max(1e-6,abs(m).max())*.93
+m=fx*duck[:,None]*.45+np.stack([v,v],1)
+if len(sys.argv)>3:
+    _,mu=wavfile.read(sys.argv[3]);mu=mu.astype(float)/32768;mu=np.pad(mu,((0,max(0,len(m)-len(mu))),(0,0)))[:len(m)]
+    d2=1-.65*np.clip(env/.05,0,1);d2=fftconvolve(d2,np.ones(int(sr*.12))/int(sr*.12),'same')
+    m+=mu*d2[:,None]*float(sys.argv[4])
+m[int(54.08*sr):int(54.55*sr)]=0
+m=m[:N];m=m/max(1e-6,abs(m).max())*.93
 wavfile.write(sys.argv[2],sr,(m*32767).astype(np.int16));print('ok',D)
