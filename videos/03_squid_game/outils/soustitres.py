@@ -76,7 +76,7 @@ while True:
             key=(k,round(sc,3))
             if key not in cache:
                 if len(cache)>6:cache.clear()
-                cache[key]=render(ws,sc,.585)
+                cache[key]=render(ws,sc,.665 if 19.3<a0<22.5 else .585)
             a,s=cache[key];aa=a[...,3:4]*al;ss=s[...,None]*al
             fr=fr*(1-ss*.85);rgb=a[...,2::-1][...,:3]*255
             fr=fr*(1-aa)+rgb*aa;break
