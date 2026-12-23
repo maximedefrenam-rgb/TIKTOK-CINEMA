@@ -71,7 +71,7 @@ while True:
     if len(b)<W*H*3:break
     fr=np.frombuffer(b,np.uint8).reshape(H,W,3).astype(np.float32);t=n/30
     for k,(a0,b0,ws) in enumerate(groups):
-        if a0<=t<b0:
+        if a0<=t<min(b0,FIN):
             age=t-a0;sc=1 if age>=.1 else .86+.14*(age/.1);al=min(1,age/.07)
             key=(k,round(sc,3))
             if key not in cache:
