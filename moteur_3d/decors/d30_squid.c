@@ -131,7 +131,7 @@ static void setup_s(float T){memset(&HERO,0,sizeof HERO);HERO.pos=V(0,1e3f,0);HE
    CDEN=.85f;CROWD=1;CR0=V(-4,0,4.5f);CR1=V(4,0,18);CYAW=3.14159f;CYAWS=1.2f;
    float u=T/1.6f;cam(V(-1.9f+2.0f*u+HX*.2f,1.45f+HY*.2f,1.75f),V(-1.4f+2.0f*u,1.25f,3.0f),.0f,1.6f);NEARZ=.0f;}
   if(VAR==4){CROWD=1;CR0=V(-4,0,4.5f);CR1=V(4,0,18);CYAW=0;CYAWS=6.28f;HERO.pos=V(0,0,2.6f);HERO.cy=1;HERO.sy=0;ARMS(HERO);HERO.bow=.02f;
-   float z=ss(.45f,.58f,T);cam(V(.05f+HX*(1+2*hit(T,.5f,7)),1.32f+HY*(1+2*hit(T,.5f,7)),1.25f+.1f*T),V(0,1.27f,2.6f),.0f,mix(1.55f,2.4f,z));NEARZ=.0f;}
+   float z=ss(1.36f,1.49f,T);cam(V(.05f+HX*(1+2*hit(T,1.4f,7)),1.32f+HY*(1+2*hit(T,1.4f,7)),1.25f+.1f*T),V(0,1.27f,2.6f),.0f,mix(1.55f,2.4f,z));NEARZ=.0f;}
   // lumiere principale : grande lampe au plafond, un peu derriere la camera (on lit les dos), neons en lumiere d'appoint
   if(VAR==1||VAR==2){LI(V(0,6.8f,19),V(0,0,4),.85f,.6f,VAR==2?1400:1500,VAR==2?90:110,1);}
   if(VAR==3||VAR==4){LI(V(.6f,6.8f,12),V(0,0,3),.9f,.75f,900,90,1);LI(V(1.8f,3.2f,-1.2f),V(0,1.25f,2.8f),.8f,.5f,VAR==4?2.2f:2.6f,0,0);}
@@ -150,7 +150,7 @@ static void setup_s(float T){memset(&HERO,0,sizeof HERO);HERO.pos=V(0,1e3f,0);HE
   if(VAR==5){HERO.pos=V(.6f,0,3.3f);HERO.cy=1;HERO.sy=0;HERO.e[0]=V(-.25f,1.1f,.12f);HERO.w[0]=V(-.3f,1.1f,.35f);HERO.e[1]=V(.25f,1.1f,.12f);HERO.w[1]=V(.3f,1.1f,.35f);HERO.bow=-.04f;
    cam(V(.4f+HX*.1f,1.3f+HY*.1f,.9f+.06f*T),V(.6f,1.9f,3.3f),.0f,1.35f);NEARZ=.0f;}
   if(VAR==6){float u=eo(T/1.4f);CARDZ=2.0f-.6f*u;cam(V(-.03f+HX*.05f,1.33f+HY*.05f,.95f),V(0,1.3f,3),.0f,1.6f+.3f*ss(.6f,1.5f,T));NEARZ=.0f;}
-  if(VAR==7){CARDZ=1.35f;SYM[0]=ss(0,.06f,T);SYM[1]=ss(1.03f,1.09f,T);SYM[2]=ss(2.03f,2.09f,T);float z=.04f*(hit(T,0,8)+hit(T,1.03f,8)+hit(T,2.03f,8));
+  if(VAR==7){CARDZ=1.35f;SYM[0]=ss(.38f,.44f,T);SYM[1]=ss(1.14f,1.2f,T);SYM[2]=ss(2.4f,2.46f,T);float z=.04f*(hit(T,.38f,8)+hit(T,1.14f,8)+hit(T,2.4f,8));
    cam(V(.003f+HX*.004f,1.3f+HY*.004f,1.35f-.2f+.012f*T+z*.3f),V(0,1.3f,1.35f),.0f,2.0f);NEARZ=.0f;}
   // lumiere principale : une lampe du plafond au-dessus de la scene ; la rame eclairee quand elle est la
   {v3 tg=VAR==1||VAR==2?V(-2.0f,.6f,4.5f):VAR==3?V(.55f,0,1.05f):VAR>=6?V(0,1.3f,CARDZ):V(.6f,.5f,2.5f);if(VAR!=5){LI(V(tg.x+.3f,3.3f,tg.z+(VAR==6?.6f:-.6f)),tg,.85f,.65f,VAR==7?14:VAR==6?6:VAR==3?18:VAR==4?20:80,VAR>=6?.8f:VAR==3?2:14,1);}}
