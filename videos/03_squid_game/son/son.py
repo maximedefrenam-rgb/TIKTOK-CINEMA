@@ -126,28 +126,30 @@ put(32.78,steps(1.5,40,100,2600,1),.45);put(32.78,f(nz(1.5),500,4000)*.15,.2)   
 put(34.3,servo(.95),.35);put(35.25,f(nz(.08),400,3000)*np.exp(-T(.08)*40),.35)         # la tete qui tourne
 put(35.36,boom(1.0,120,60,5),.5);put(35.36,hum(1.3,120)*np.minimum(1,T(1.3)/.05),.12)  # les yeux s'allument
 put(36.7,heart(1.8,80),.55);put(36.9,breath(1.2),.18)                                  # le mec a bouge : silence, coeur
-put(38.52,gun(),.9);put(38.95,thud(),.55);put(38.97,f(nz(.6),300,3000)*np.exp(-T(.6)*7),.3)   # coup de feu etouffe, chute dans le sable
+put(38.52,gun(),.55);put(38.95,thud(),.55);put(38.97,f(nz(.6),300,3000)*np.exp(-T(.6)*7),.3)   # coup de feu etouffe, chute dans le sable
 put(39.7,whoosh(1.4,.6,150,1800),.3)
 put(41.1,whoosh(.15,.8,400,4000),.25);put(41.2,glass(55,4.9),.25);put(41.2,paper(4.9,30),.12)   # billets qui tombent dans le verre
 put(44.33,whoosh(.12,.8,400,4000),.2)
 put(46.05,whoosh(.15,.8,300,3000),.25);put(46.1,steps(1.6,3,80,900),.5)                 # les gardes
-for t0 in(47.75,48.33,48.9):put(t0,boom(.9,110,40,6),.6);put(t0,f(nz(.1),2000,8000)*np.exp(-T(.1)*30),.2)
+for t0 in(47.75,48.33,48.9):put(t0,boom(.9,110,40,6),.35);put(t0,f(nz(.1),2000,8000)*np.exp(-T(.1)*30),.2)
 put(50.12,f(nz(.3),200,2000)*np.exp(-T(.3)*12),.1);put(50.5,breath(1.3),.15)            # la nuit
 put(51.86,steps(1.4,3,70,700),.45)
-for t0 in(53.35,53.57,53.79):put(t0,boom(1.0,100,40,6),.7)                              # symboles sur le mur
+for t0 in(53.35,53.57,53.79):put(t0,boom(1.0,100,40,6),.4)                              # symboles sur le mur
 POSTER=54.55
-put(POSTER,boom(2.6,70,24,1.6),1.2);put(POSTER,f(nz(.5),500,6000)*np.exp(-T(.5)*7),.5)  # l'affiche
+put(POSTER-.03,boom(1.3,70,24,3.5),.9);put(POSTER-.03,f(nz(.3),500,6000)*np.exp(-T(.3)*10),.3)  # l'affiche
 fx[int(54.08*sr):int(POSTER*sr)]=0                                                       # noir et silence
 # ---------- voix + mixage (+ musique optionnelle)
 v=np.frombuffer(__import__('subprocess').run(['ffmpeg','-v','error','-i','voix.wav','-f','f32le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout,np.float32).astype(float)
 v=np.pad(v,(0,max(0,len(fx)-len(v))))[:len(fx)]
-env=np.sqrt(np.maximum(0,fftconvolve(v**2,np.ones(int(sr*.15))/int(sr*.15),'same')));duck=1-.7*np.clip(env/.05,0,1)
+env=np.sqrt(np.maximum(0,fftconvolve(v**2,np.ones(int(sr*.15))/int(sr*.15),'same')));duck=1-.85*np.clip(env/.04,0,1)
 duck=fftconvolve(duck,np.ones(int(sr*.08))/int(sr*.08),'same')
-m=fx*duck[:,None]*.45+np.stack([v,v],1)
+fx=f(fx.T,70,None).T                                   # pas de grave inutile sous la voix (telephone)
+vp=v+f(v,1800,4500)*.5                                   # presence de la voix (+3 dB vers 2-4 kHz)
+m=fx*duck[:,None]*.3+np.stack([vp,vp],1)
 if len(sys.argv)>3:
     _,mu=wavfile.read(sys.argv[3]);mu=mu.astype(float)/32768;mu=np.pad(mu,((0,max(0,len(m)-len(mu))),(0,0)))[:len(m)]
-    d2=1-.65*np.clip(env/.05,0,1);d2=fftconvolve(d2,np.ones(int(sr*.12))/int(sr*.12),'same')
-    m+=mu*d2[:,None]*float(sys.argv[4])
+    d2=1-.8*np.clip(env/.04,0,1);d2=fftconvolve(d2,np.ones(int(sr*.12))/int(sr*.12),'same')
+    mu=f(mu.T,70,None).T;m+=mu*d2[:,None]*float(sys.argv[4])
 m[int(54.08*sr):int(54.55*sr)]=0
 m=m[:N];m=m/max(1e-6,abs(m).max())*.93
 wavfile.write(sys.argv[2],sr,(m*32767).astype(np.int16));print('ok',D)
