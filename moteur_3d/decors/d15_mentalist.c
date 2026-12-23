@@ -15,6 +15,7 @@
 static float*ld(const char*n,int*c);static float*SMI,*ECRAN;static int ECW=288,ECH=162;
 static float LEAN,SPOT[6],CURL,CARD,DOORA,TVF,CLKS,ZB;
 static float map_m2(v3,int*),paint_m2(v3),alb_m2(v3,v3,int,float),emis_m2(v3,v3,int),seated(v3,int*,v3,float);static void setup_m2(float),fx_m2(float*,float*);
+static float map_s(v3,int*),paint_s(v3),alb_s(v3,v3,int,float),emis_s(v3,v3,int);static void setup_s(float),fx_s(float*,float*);
 static Fig HOSTF,WATCH,YOU;static _Thread_local float HFT=1;static float HTEMP;
 // main simple : paume + 4 doigts qui se replient (curl 0..1), poignet w, direction des doigts d, normale du dos de la main up
 static float hand(v3 p,v3 w,v3 d,v3 up,float curl,float s){v3 sd=nrm(crs(d,up));
@@ -173,13 +174,13 @@ static float map_couloir(v3 p,int*mm){float d=1e9f;
  if(VAR==1){float a=DOORA;v3 dl=V(.5f,1.12f,-.06f);v3 w=add(V(-.44f,0,7.35f),V(dl.x*cosf(a)+dl.z*sinf(a),dl.y,-dl.x*sinf(a)+dl.z*cosf(a)));v3 fw=nrm(V(-.05f,.25f,.97f));w=sub(w,mul(fw,.1f));
   U(hand(p,w,V(.1f,.99f,0),V(0,0,-1),.12f,1.05f),3);v3 A=nrm(sub(V(.42f,.72f,5.7f),w));U(cap(p,add(w,mul(A,.13f)),V(.42f,.72f,5.7f),.047f,.06f),3);U(cap(p,add(w,mul(A,.06f)),add(w,mul(A,.13f)),.04f,.04f),12);}
  return d;}
-static float map_m(v3 p,int*mm){return SC>=20?map_m2(p,mm):SC==15?map_studio(p,mm):SC==16?map_salon(p,mm):SC==17?map_maison(p,mm):map_couloir(p,mm);}
+static float map_m(v3 p,int*mm){return SC>=30?map_s(p,mm):SC>=20?map_m2(p,mm):SC==15?map_studio(p,mm):SC==16?map_salon(p,mm):SC==17?map_maison(p,mm):map_couloir(p,mm);}
 // peinture du smiley : mur du fond de la chambre (z 11.5), centre (0, 1.45), hauteur 1.35 m
-static float paint_m(v3 p){if(SC>=20)return paint_m2(p);
+static float paint_m(v3 p){if(SC>=30)return paint_s(p);if(SC>=20)return paint_m2(p);
  if(SC==17&&VAR==3&&SMI&&p.x>-2.89f&&p.x<-2.8f){float h=.17f,w=h*500/683.f;float X=(p.z-4.8f+w*.5f)/w*500,Y=(1.13f+h*.5f-p.y)/h*683;if(X>0&&Y>0&&X<499&&Y<682)return tex(SMI,500,683,X,Y);return 0;}
  if(SC!=18||p.z<11.45f||!SMI)return 0;float h=1.35f,w=h*500/683.f;float X=(p.x+w*.5f)/w*500,Y=(1.45f+h*.5f-p.y)/h*683;
  if(X<0||Y<0||X>499||Y>682)return 0;return tex(SMI,500,683,X,Y);}
-static float alb_m(v3 p,v3 n,int m,float al){if(SC>=20)return alb_m2(p,n,m,al);
+static float alb_m(v3 p,v3 n,int m,float al){if(SC>=30)return alb_s(p,n,m,al);if(SC>=20)return alb_m2(p,n,m,al);
  if(SC==17&&m==13&&VAR==2)al=fabsf(rep(p.x+p.y,.2f))<.05f?.1f:.9f;
  if(SC==17&&VAR==3){float c=paint_m(p);if(c>0)al=mix(al,.95f,c);}
  if(m==2){if(SC==16||SC==18){float s=fabsf(rep(p.x+p.z,.14f))<.035f?.88f:1;al=.26f*s;if(p.y<.9f)al=.2f+.04f*(fabsf(rep(p.x+p.z,.18f))<.01f?-1:0);}
@@ -191,7 +192,7 @@ static float alb_m(v3 p,v3 n,int m,float al){if(SC>=20)return alb_m2(p,n,m,al);
  if(SC==16&&VAR==2&&m==3&&p.y<1.0f)al=.14f;
  if(SC==18){float c=paint_m(p);if(c>0)al=mix(al,.95f,c);}
  return al;}
-static float emis_m(v3 p,v3 r,int m){if(SC>=20)return emis_m2(p,r,m);
+static float emis_m(v3 p,v3 r,int m){if(SC>=30)return emis_s(p,r,m);if(SC>=20)return emis_m2(p,r,m);
  if(SC==17&&m==14)return 2.2f;if(SC==18&&m==14)return 1.2f;
  if(SC==15&&m==2&&p.z>11.5f&&VAR!=4){float g=expf(-(p.x*p.x)/(2*2.2f*2.2f))*ss(.3f,1.6f,p.y)*ss(5.5f,2.2f,p.y);return .55f*g;}
  if(SC==15&&m==13&&p.y>1.2f)return .035f;
@@ -238,6 +239,7 @@ static void setup_m(float T){shake(T);if(!SMI)SMI=ld("smiley.f32",0);if(!ECRAN){
    cam(V(.25f+HX*.3f,1.05f+HY*.3f,.6f+.45f*T),V(-.1f,1.35f,8),0,1.35f);NEARZ=.0f;float a=T*4.6f;v3 lp=V(-3.6f,1.25f,3.7f);LI(lp,add(lp,V(5*cosf(a),-.4f,5*sinf(a))),.93f,.85f,160,35,1);LI(V(0,2.9f,7.2f),V(0,.5f,6.5f),.5f,.2f,14,3,1);}
   if(VAR==3){cam(V(-2.3f+HX*.05f,1.22f+HY*.05f,4.3f+.04f*T),V(-2.88f,1.12f,4.82f),.03f,1.9f);NEARZ=.0f;LI(V(-1.2f,2.8f,3.6f),V(-2.9f,1.1f,4.8f),.92f,.85f,40,8,1);}
   fogD=.035f;amb=.05f;bgG=.12f;TM=40;}
+ if(SC>=30){setup_s(T);return;}
  if(SC>=20){setup_m2(T);return;}
  if(SC==18){CLKS=floorf(T+.0f)+20;
   if(VAR==0){float u=T<.9f?eo(T/.9f)*.8f:.8f+.2f*ss(.9f,3.2f,T);v3 o=V(.25f,1.55f,.1f+3.1f*u);cam(V(o.x+HX*.4f,o.y+HY*.4f,o.z),V(-.05f,1.35f,7.4f),.01f*sinf(T),1.45f);NEARZ=.8f;
@@ -254,7 +256,7 @@ static void setup_m(float T){shake(T);if(!SMI)SMI=ld("smiley.f32",0);if(!ECRAN){
   {float sw=VAR==2?sinf(T*.6f)*.35f:0;if(VAR==6){LI(V(-3.5f,1.5f,10.0f),V(1.0f,1.0f,9.6f),.9f,.8f,160,40,1);}else{LI(V(-6.0f,1.6f,8.0f+sw),V(0,1.4f,11.5f),.95f,.89f,VAR==2?220:200,VAR==2?35:30,1);}}
   fogD=getenv("FOG0")?0:.045f;amb=.06f;bgG=0;TM=24;}
 }
-static void fx_m(float*im,float*dp){if(SC>=20){fx_m2(im,dp);return;}
+static void fx_m(float*im,float*dp){if(SC>=30){fx_s(im,dp);return;}if(SC>=20){fx_m2(im,dp);return;}
  if(getenv("FOG0"))return;
  if(SC==15){for(int i=0;i<6;i++){float x=-3.75f+i*1.5f;v3 c=V(x,4.95f,6.5f);v3 dd=nrm(sub(V(x*.25f,1.0f,8.3f),c));if(SPOT[i]>0)splat(im,dp,add(c,mul(dd,.2f)),.1f,.8f*SPOT[i],1);}dust(im,dp,V(0,2.4f,6),3.0f,320,.4f);}
  if(SC==16)dust(im,dp,V(0,1.3f,3.5f),1.8f,220,.35f);

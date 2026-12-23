@@ -52,3 +52,8 @@ Le rouge (smileys, fils) se calcule à part : `RED='#d1121b' python3 rendu.py ..
 - **Modèle humain : MakeHuman** (maillage de base, cibles « homme jeune », squelette et poids par défaut), dépôt `github.com/makehumancommunity/makehuman`, dossier `makehuman/data`. **Licence CC0 1.0** (domaine public, usage commercial libre, sans attribution obligatoire), voir `LICENSE.ASSETS.md` de ce dépôt.
 - Le costume trois pièces (veste à épaulettes, gilet, col de chemise, pantalon, chaussures) et les cheveux sont modelés par nous sur le corps MakeHuman : pas d'autre licence.
 - Fauteuil, cameras de télé, portique, fond lumineux et fumée : faits par nous.
+
+## Épisode 03 (Squid Game) : `decors/d30_squid.c`
+- **SC 30, dortoir géant** : murs de lits superposés sur 6 étages, échelles, matelas, couvertures qui pendent, néons, grande porte au fond, boule de verre suspendue, foule de joueurs en survêtement (bandes blanches, t-shirt, dossard numéroté lisible). La foule est répétée par cases (pose, orientation et numéro au hasard, version simplifiée au loin). Angles : réveil dans le lit, travelling arrière, plongée, dos numérotés, ton dos 456. ![](images/d30_dortoir.jpg)
+- **SC 31, quai de métro la nuit** : carrelage, piliers, banc, poubelle, cadres d'affiches vides, lampes, voies, rame éclairée qui passe. Angles : toi seul + lettres, l'homme en costume sur le banc, la mallette, les carrés de papier, la gifle en silhouette, billets au ralenti, la carte tendue, la carte aux symboles roses. ![](images/d31_metro.jpg)
+- Le rose `#ff2e7e` passe par le calque à part (variable `RED`), seulement pour les symboles (et plus tard les gardes).
