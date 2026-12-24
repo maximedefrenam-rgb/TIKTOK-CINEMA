@@ -57,3 +57,20 @@ Le rouge (smileys, fils) se calcule à part : `RED='#d1121b' python3 rendu.py ..
 - **SC 30, dortoir géant** : murs de lits superposés sur 6 étages, échelles, matelas, couvertures qui pendent, néons, grande porte au fond, boule de verre suspendue, foule de joueurs en survêtement (bandes blanches, t-shirt, dossard numéroté lisible). La foule est répétée par cases (pose, orientation et numéro au hasard, version simplifiée au loin). Angles : réveil dans le lit, travelling arrière, plongée, dos numérotés, ton dos 456. ![](images/d30_dortoir.jpg)
 - **SC 31, quai de métro la nuit** : carrelage, piliers, banc, poubelle, cadres d'affiches vides, lampes, voies, rame éclairée qui passe. Angles : toi seul + lettres, l'homme en costume sur le banc, la mallette, les carrés de papier, la gifle en silhouette, billets au ralenti, la carte tendue, la carte aux symboles roses. ![](images/d31_metro.jpg)
 - Le rose `#ff2e7e` passe par le calque à part (variable `RED`), seulement pour les symboles (et plus tard les gardes).
+
+## Épisode 04 (spécial Noël) : `decors/d40_noel.c`
+- **SC 40, salon géant au sapin** : grandes fenêtres sur la neige, sapin à étages avec boules rouges et ampoules, cadeaux, cheminée, fauteuil, poutres. ![](images/d40_salon.jpg)
+- **SC 41, salon télé** : salon de Mentalist repris : film de gangsters à l'écran, bol de glace géant, enfant assis de dos. ![](images/d41_tele.jpg)
+- **SC 42, entrée** : couloir de Mentalist repris : guirlandes, porte vitrée avec couronne ; bondée (VAR 20, 21) ou vide avec la moufle (22). ![](images/d42_entree.jpg)
+- **SC 43, grenier** : lit, fenêtre, poutres, peluche ; assis (0), saute (1), caché sous le lit (2). ![](images/d43_grenier.jpg)
+- **SC 44, cadre de famille** : les silhouettes s'effacent une par une. ![](images/d44_cadre.jpg)
+- **SC 45, avion devant la lune** : mer de nuages. ![](images/d45_avion.jpg)
+- **SC 46, cabine d'avion** : rangées de sièges de dos ; calme (0), la mère se redresse (1), moufle sur la tablette (2). ![](images/d46_cabine.jpg)
+- **SC 47, rue enneigée** : maisons, sapins, lampadaires, camionnette, deux cambrioleurs, grande maison décorée au bout (VAR 0 à 5). ![](images/d47_rue.jpg)
+- **SC 48, horloge à balancier** : la minute avance (0), elle sonne (1). ![](images/d48_horloge.jpg)
+- **SC 49, escalier** : ombre immense sur le mur (0), luge (1). ![](images/d49_escalier.jpg)
+- **SC 50, pièges** : pot de peinture (0), fer à repasser (1), boules rouges (2). ![](images/d50_pieges.jpg)
+- **SC 51, plan au crayon** : les traits se dessinent puis montent en 3D. ![](images/d51_dessin.jpg)
+- **SC 52, maison en coupe** : 3 étages et grenier, l'enfant court, les pièges se mettent en place. ![](images/d52_coupe.jpg)
+- **SC 53, porte d'entrée** : ombres sous la porte (0), poignée en gros plan (1). ![](images/d53_porte.jpg)
+- L'enfant est une marionnette articulée (`pup`, positions des genoux, coudes, tête). Rouge `#d1121b` (variable `RED`) : boules et rubans seulement. Flou d'arrière-plan : `FARZ`.

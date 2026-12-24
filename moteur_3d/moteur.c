@@ -141,7 +141,7 @@ static float map_(v3 p,int*mm){
 }
 static inline float map(v3 p){return map_(p,0);}
 static float alb_cellule(v3 p,v3 n,int m,float al),alb_tribunal2(v3 p,v3 n,int m,float al),alb_m(v3 p,v3 n,int m,float al),emis_m(v3 p,v3 r,int m),paint_m(v3 p);static float*RMK,*DPB;
-static float NEARZ;  // flou de premier plan : tout ce qui est plus pres que NEARZ (0 = pas de flou)
+static float FARZ,NEARZ;  // flou de premier plan : tout ce qui est plus pres que NEARZ (0 = pas de flou)
 // ---------- lights
 typedef struct{v3 p,d;float cosi,coso,I,fogI;int sh;}Li;static Li L[6];static int nL;static float amb,fogD,phg;
 static float shadow(v3 p,v3 l,float dist,int n,float k){float r=1,t=.03f;for(int i=0;i<n&&t<dist;i++){float h=map(add(p,mul(l,t)));if(h<.0015f)return 0;r=mn(r,k*h/t);t+=cl(h,.02f,1.5f);}return cl(r,0,1);}
@@ -164,11 +164,11 @@ static float shade(v3 p,v3 r,float t,int refl){
  v3 n=normal(p,mx(.0007f,.0008f*t));
  float al=.35f,sp=.25f,gl=24;
  if(m==1){al=SC==13?.16f:.10f;sp=(SC==13||SC==16||SC==18)?.1f:SC==17?.02f:SC>=15?.12f:.5f;gl=SC==13?10:60;}if(m==2){al=.30f;sp=.08f;gl=10;}if(m==3){al=SC>=13?.004f:.05f;sp=SC==14||SC>=15?.008f:SC>=13?.035f:.22f;gl=14;}if(m==4){al=.08f;sp=.9f;gl=50;}
- if(m==6){al=.16f;sp=.3f;gl=18;}if(m==6&&p.y<.96f){al=.05f;sp=.2f;gl=12;}if(m==6&&(p.y>1.7f||(p.z<.02f&&p.y>1.655f))&&fabsf(p.x)<.074f){al=.07f;sp=.07f;gl=8;}if(m==7){al=.16f;sp=.2f;gl=20;}if(m==11){al=.2f;sp=SC>=15?.05f:.25f;gl=30;}if(m==12){al=.3f;sp=.03f;gl=6;}if(m==13){al=.7f;sp=.1f;gl=10;}if(m==8){al=.42f;sp=.15f;gl=12;}if(m==9){al=.34f;sp=.8f;gl=30;}if(m==15){sp=.05f;gl=8;}if(m==16){sp=.35f;gl=40;}
+ if(m==6){al=.16f;sp=.3f;gl=18;}if(m==6&&p.y<.96f){al=.05f;sp=.2f;gl=12;}if(m==6&&(p.y>1.7f||(p.z<.02f&&p.y>1.655f))&&fabsf(p.x)<.074f){al=.07f;sp=.07f;gl=8;}if(m==7){al=.16f;sp=.2f;gl=20;}if(m==11){al=.2f;sp=SC>=15?.05f:.25f;gl=30;}if(m==12){al=.3f;sp=.03f;gl=6;}if(m==13){al=.7f;sp=.1f;gl=10;}if(m==8){al=.42f;sp=.15f;gl=12;}if(m==9){al=.34f;sp=.8f;gl=30;}if(m==15){sp=.05f;gl=8;}if(m==16){sp=.35f;gl=40;}if(m>=30&&SC>=40){sp=m==31?.55f:.04f;gl=m==31?40:8;}
  if(m==6&&INK>0&&p.z<-.01f){float X=(p.x+.17f)*2000,Y=(1.5f-p.y)*2000;if(X>4&&Y>4&&X<676&&Y<1036)al*=1-INK*ss(1.5f,-1.5f,tex(plan,680,1040,X,Y));}
  if(SC==13)al=alb_cellule(p,n,m,al);if(SC==14)al=alb_tribunal2(p,n,m,al);if(SC>=15)al=alb_m(p,n,m,al);
  if(m==2&&(SC==2||SC==13)){float br=mn(fabsf(rep(p.y,.21f)),fabsf(rep((fabsf(n.x)>.5f?p.z:p.x)+(((int)floorf(p.y/.21f+.5f))&1?.2f:0),.4f)));al*=.55f+.45f*ss(.004f,.014f,br);}
- if(m==1&&SC!=17&&SC!=33){float a=rep(p.x,.9f),b=rep(p.z,.9f);float g=mn(fabsf(a),fabsf(b));al*=.5f+.5f*ss(.004f,.015f,g);}
+ if(m==1&&SC!=17&&SC!=33&&SC<40){float a=rep(p.x,.9f),b=rep(p.z,.9f);float g=mn(fabsf(a),fabsf(b));al*=.5f+.5f*ss(.004f,.015f,g);}
  float ndv=mx(0,-dot(n,r)),c=0;float fr=powf(1-ndv,4);
  for(int i=0;i<nL;i++){v3 l=sub(L[i].p,p);float D=len(l);l=mul(l,1/D);float s=spot(&L[i],l);if(s<=0||L[i].I<=0)continue;float nl=dot(n,l);
   float a=L[i].I*s/(D*D);if(a<.0008f)continue;
@@ -220,7 +220,7 @@ static void setup_parloir(float),setup_tribunal(float),setup_coursives(float),se
 static void fx_plan(float*im,float*dp,int f);
 static float TSC=1;  // vitesse du temps en mode plan (variable TSCALE : 0.7 = ralenti)
 static float TOFF=0;static void setup(float t){
- if(PLAN){SC=PSC;T=t*TSC+TOFF;}else{SC=0;while(SC<5&&t>=ST[SC+1]-1e-4f)SC++;T=t-ST[SC];}nL=0;NEARZ=0;EXPO=1;INK=0;RVM=0;GON=0;amb=.02f;fogD=.09f;phg=.55f;bgG=0;TM=26;cop[0]=cop[1]=0;
+ if(PLAN){SC=PSC;T=t*TSC+TOFF;}else{SC=0;while(SC<5&&t>=ST[SC+1]-1e-4f)SC++;T=t-ST[SC];}nL=0;NEARZ=0;FARZ=0;EXPO=1;INK=0;RVM=0;GON=0;amb=.02f;fogD=.09f;phg=.55f;bgG=0;TM=26;cop[0]=cop[1]=0;
  memset(&F,0,sizeof F);F.cy=1;memset(&F2,0,sizeof F2);F2.cy=1;
  arms(0,V(-.25f,1.13f,-.02f),V(-.26f,.88f,.06f));arms(1,V(.25f,1.13f,-.02f),V(.26f,.88f,.06f));
  float hx=.012f*sinf(t*7.3f)+.008f*sinf(t*13.1f),hy=.010f*sinf(t*8.9f+1)+.007f*sinf(t*15.7f);
@@ -295,15 +295,15 @@ static void frame(int f,float*im,float*dp){
  if(SC==4){v3 h=L[1].p;if(routeP>0.001f&&routeP<.999f){h.y=.1f;splat(im,dp,h,.16f,3,0);splat(im,dp,h,.6f,.5f,0);flare(im,dp,h,.5f,.2f,.003f);}}
  if(SC==5)for(int i=0;i<160;i++){float a=T-.22f;if(a<0)break;float an=hash(i+50)*6.28f,s=1.2f+3*hash(i+51);float e=1-expf(-a*3);v3 p=V(hash(i+52)*2-1+cosf(an)*s*e*.5f,.3f+hash(i+53)*2+sinf(an)*s*e*.3f-.35f*a*a,-.2f-s*e*.55f);splat(im,dp,p,.006f+.007f*hash(i+54),2.2f*expf(-a*(1.0f+hash(i+55)))*hash(i+56),1);}
  fx_plan(im,dp,f);
- if(NEARZ>0){// flou du premier plan : image et masque floutes (3 passes de boite), puis melange
+ if(NEARZ>0||FARZ>0){// flou du premier plan : image et masque floutes (3 passes de boite), puis melange
   int R=H*.0065f+1;float*b=malloc(W*H*4),*mk=malloc(W*H*4),*tmp=malloc(W*H*4);
-  for(int i=0;i<W*H;i++){b[i]=im[i];mk[i]=ss(NEARZ,NEARZ*.45f,dp[i]);}
+  for(int i=0;i<W*H;i++){b[i]=im[i];mk[i]=(NEARZ>0?ss(NEARZ,NEARZ*.45f,dp[i]):0)+(FARZ>0?ss(FARZ,FARZ*1.6f,dp[i]):0);}
   for(int it=0;it<3;it++)for(int ch=0;ch<2;ch++){float*a=ch?mk:b;
    #pragma omp parallel for
    for(int y=0;y<H;y++){float s=0;for(int x=-R;x<=R;x++)s+=a[y*W+(x<0?0:x>=W?W-1:x)];for(int x=0;x<W;x++){tmp[y*W+x]=s/(2*R+1);int x0=x-R,x1=x+R+1;s+=a[y*W+(x1>=W?W-1:x1)]-a[y*W+(x0<0?0:x0)];}}
    #pragma omp parallel for
    for(int x=0;x<W;x++){float s=0;for(int y=-R;y<=R;y++)s+=tmp[(y<0?0:y>=H?H-1:y)*W+x];for(int y=0;y<H;y++){a[y*W+x]=s/(2*R+1);int y0=y-R,y1=y+R+1;s+=tmp[(y1>=H?H-1:y1)*W+x]-tmp[(y0<0?0:y0)*W+x];}}}
-  for(int i=0;i<W*H;i++){float k=cl(mk[i]*1.6f,0,1);k=mx(k,ss(NEARZ,NEARZ*.45f,dp[i]));im[i]=im[i]*(1-k)+b[i]*k;}
+  for(int i=0;i<W*H;i++){float k=cl(mk[i]*1.6f,0,1);if(NEARZ>0)k=mx(k,ss(NEARZ,NEARZ*.45f,dp[i]));im[i]=im[i]*(1-k)+b[i]*k;}
   free(b);free(mk);free(tmp);}
  if(EXPO!=1)for(int i=0;i<W*H;i++)im[i]*=EXPO;
  free(vq);free(vd);free(vb);
@@ -318,6 +318,7 @@ static void frame(int f,float*im,float*dp){
 #include "decors/d20_mentalist2.c"
 #include "decors/d30_squid.c"
 #include "decors/d32_squid2.c"
+#include "decors/d40_noel.c"
 
 static float*ld(const char*n,int*c){FILE*f=fopen(n,"rb");if(!f){fprintf(stderr,"fichier manquant : %s\n",n);exit(1);}fseek(f,0,2);long s=ftell(f);rewind(f);float*b=malloc(s);fread(b,1,s,f);fclose(f);if(c)*c=s/4;return b;}
 int main(int c,char**v){W=atoi(v[1]);H=atoi(v[2]);int a=atoi(v[3]),b=atoi(v[4]),s=atoi(v[5]);plan=ld("plan.f32",0);rd2=ld("rd.f32",0);rp2=ld("rp.f32",0);title=ld("title.f32",0);route=ld("route.f32",0);nroute=route[0];if(c>7){PLAN=1;PSC=atoi(v[6]);VAR=atoi(v[7]);}if(getenv("TSCALE"))TSC=atof(getenv("TSCALE"));if(getenv("TOFF"))TOFF=atof(getenv("TOFF"));
