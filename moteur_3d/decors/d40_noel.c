@@ -98,7 +98,7 @@ static float map_entree(v3 p,int*mm){float d=map_couloir(p,mm);if(mm&&*mm==2&&p.
  {v3 q=sub(p,V(-.05f,1.45f,7.08f));float r=sqrtf(q.x*q.x+q.y*q.y);U(sqrtf((r-.2f)*(r-.2f)+q.z*q.z)-.05f-.015f*sinf(atan2f(q.y,q.x)*17),30);U(len(sub(q,V(0,-.21f,-.05f)))-.045f,31);}
  UM(guirl(p,V(-.66f,1.0f,2.0f),V(-.66f,3.0f,4.8f),.08f,18,&m_));UM(guirl(p,V(-1.4f,2.45f,3.0f),V(1.05f,2.45f,3.0f),.22f,10,&m_));
  if(VAR<22){U(famille(p),3);U(pup(p,&K1),3);U(pup(p,&K2),3);U(pup(p,&K3),3);for(int i=0;i<ADN;i++)if(i!=1){v3 w=figW(&AD[i],AD[i].w[1]);U(valise(p,V(w.x,w.y-.66f,w.z)),3);}}
- else U(moufle(p,V(.1f,.0f,2.75f),1.9f),12);
+ else U(moufle(p,V(.06f,.0f,3.35f),2.1f),12);
  U(valise(p,V(.86f,0,2.6f)),VAR<22?4:99);return d;}
 // ---------- SC 43 : le grenier
 static float map_grenier(v3 P,int*mm){v3 p=P;float d=1e9f;U(p.y,1);U(mn(mn(4.6f-p.z,p.z+3.0f),(3.35f-p.y-fabsf(p.x)*.95f)*.72f),2);U(2.9f-fabsf(p.x),2);
@@ -318,7 +318,7 @@ static void setup_n(float T){memset(&K1,0,sizeof K1);K1.k=1;K1.pos=V(0,1e3f,0);K
  if(SC==47){
   LI(V(-14,30,55),V(0,0,14),-2,-3,1500,0,1);
   if(VAR==0){VANP=V(-1.0f,.03f,21-5.5f*T);VANA=0;cam(V(1.6f+HX*.4f,3.2f-.3f*T+HY*.4f,-7.5f+.9f*T),V(-.1f,2.6f,18),.0f,1.45f);}
-  if(VAR==1){float z=13-3.6f*T;VANP=V(-.7f,.03f,z);VANA=0;cam(V(1.9f+HX*.4f,1.0f+HY*.4f,3.2f),V(-.5f,1.35f,z),.04f,1.35f);}
+  if(VAR==1){float z=13-2.85f*T;VANP=V(-.7f,.03f,z);VANA=0;cam(V(1.9f+HX*.4f,1.0f+HY*.4f,3.2f),V(-.5f,1.35f,z),.04f,1.35f);}
   if(VAR==0||VAR==1){for(int s=-1;s<2;s+=2){v3 l=add(VANP,V(s*.65f,.85f,-2.42f));LI(l,add(l,V(s*.25f+.12f*sinf(T*2),-.12f,-4)),.955f,.86f,VAR==1?45:90,VAR==1?7:16,0);}}
   if(VAR==2){VANP=V(.0f,.03f,24.8f);VANA=0;adult(V(-.5f,.06f,18.6f-.55f*T),3.1416f,.88f,.22f,T*5.5f);adult(V(.5f,.06f,18.9f-.55f*T),3.1416f,1.09f,.22f,T*5.5f+1.8f);AD[1].e[1]=V(.27f,1.16f,.02f);AD[1].w[1]=V(.3f,.98f,.2f);
    for(int s=-1;s<2;s+=2){v3 l=add(VANP,V(s*.65f,.85f,-2.42f));LI(l,V(s*.5f,.9f,14),.93f,.8f,80,16,1);}cam(V(.15f+HX*.4f,.62f+HY*.4f,14.6f),V(0,1.15f,18.6f),.02f,1.4f*(1+.12f*ss(.45f,.57f,T)));}
@@ -328,7 +328,7 @@ static void setup_n(float T){memset(&K1,0,sizeof K1);K1.k=1;K1.pos=V(0,1e3f,0);K
   if(VAR>=2){LI(V(0,3.0f,39.5f),V(0,.5f,30),-2,-3,VAR==5?60:VAR==4?45:40,VAR==5?3:1,VAR==5);}
   bgG=.13f;amb=.12f;fogD=.018f;TM=70;}
  if(SC==48){NP1=20*60+59+eo((T-.45f)/.1f)+.25f*hit(T,.55f,9)*sinf((T-.55f)*50)*(T>.55f);if(VAR==1)NP1=21*60;float k=VAR==1?hit(fmodf(T,.12f),0,20)*.5f*(T<1.1f):0;
-  if(VAR==0)cam(V(.25f-.1f*T+HX*.1f,1.72f+HY*.1f,-1.5f+.25f*T),V(0,1.88f,0),.03f,1.75f*(1+.13f*ss(.45f,.58f,T)));else cam(V(-.35f+HX*(.3f+k),1.35f+HY*(.3f+k),-1.55f),V(0,1.68f,0),-.06f,1.35f);
+  if(VAR==0)cam(V(.25f-.1f*T+HX*.1f,1.72f+HY*.1f,-1.5f+.25f*T),V(0,1.88f,0),.03f,1.75f*(1+.13f*ss(.45f,.58f,T)));else cam(V(-.35f+.12f*T+HX*(.3f+k),1.35f+HY*(.3f+k),-1.55f+.14f*T),V(0,1.68f+.03f*T,0),-.06f+.02f*T,1.35f);
   LI(V(-1.3f,2.9f,-1.9f),V(.05f,1.75f,0),.93f,.8f,13,1,1);LI(V(.62f,1.2f,-.5f),V(0,1.8f,0),-2,-3,.18f,.02f,0);amb=.06f;fogD=.045f;TM=6;}
  if(SC==49){if(VAR==0){kid(&K1,V(0,2.6f,5.25f),3.1416f);K1.kn[0].x=-.12f;K1.an[0].x=-.17f;K1.kn[1].x=.12f;K1.an[1].x=.17f;for(int s=0;s<2;s++){float g=s?1:-1;K1.e[s]=V(g*.27f,.72f,-.05f);K1.w[s]=V(g*.13f,.6f,.06f);}
    cam(V(.35f+HX*.3f,1.45f+HY*.3f,-.1f+.5f*eo(T/1.2f)),V(0,4.1f,5.6f),.04f,1.12f*(1+.12f*ss(.07f,.2f,T)+.12f*ss(1.2f,1.33f,T)));LI(V(-.12f,2.75f,4.25f),V(0,4.0f,6.5f),.3f,-.05f,24,.8f,1);LI(V(0,2.0f,-1),V(0,1.5f,3),-2,-3,1.5f,0,0);amb=.07f;}
