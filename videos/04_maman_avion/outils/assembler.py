@@ -12,6 +12,6 @@ run(ff+['-f','lavfi','-i','color=black:s=720x1280:r=30','-frames:v',str(fr(NOIR[
 open(P+'/liste.txt','w').write(''.join(f"file '{P}/{n}.mp4'\n" for n in [l[0] for l in L]+['c_noir']))
 run(['python3',M+'/couverture.py',V+'/couverture.jpg','nette',str((fr(FIN)-fr(NOIR[1]))/30),'1080','1920','#f0a83a',P+'/c_affiche.mp4'])
 run(ff+['-f','concat','-safe','0','-i',P+'/liste.txt','-i',P+'/c_affiche.mp4','-i','son/mix_musique.wav','-filter_complex',
- '[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.4,setsar=1[a];[1:v]setsar=1[b];[a][b]concat=n=2:v=1[v];[2:a]loudnorm=I=-14:TP=-1.5[s]','-map','[v]','-map','[s]','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-ar','48000','-t',str(FIN),'sans_st.mp4'])
+ '[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.4,setsar=1[a];[1:v]setsar=1[b];[a][b]concat=n=2:v=1[v];[2:a]loudnorm=I=-14:TP=-1.5,aresample=192000,alimiter=limit=0.75:level=false:attack=2:release=60,aresample=48000[s]','-map','[v]','-map','[s]','-c:v','libx264','-crf','14','-preset','medium','-pix_fmt','yuv420p','-c:a','aac','-b:a','256k','-ar','48000','-t',str(FIN),'sans_st.mp4'])
 run(['python3','outils/soustitres.py','sans_st.mp4','maman_avion.mp4',str(NOIR[0]-.02)])
-run(ff+['-i','maman_avion.mp4','-i','son/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5','-c:a','aac','-b:a','256k','-ar','48000','-t',str(FIN),'maman_avion_sans_musique.mp4']);print('FINI')
+run(ff+['-i','maman_avion.mp4','-i','son/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-14:TP=-1.5,aresample=192000,alimiter=limit=0.75:level=false:attack=2:release=60,aresample=48000','-c:a','aac','-b:a','256k','-ar','48000','-t',str(FIN),'maman_avion_sans_musique.mp4']);print('FINI')
