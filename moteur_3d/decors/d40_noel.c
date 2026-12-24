@@ -237,7 +237,7 @@ static float alb_n(v3 p,v3 n,int m,float al){
  if(m==1)al=.32f*(SC==46?.4f:1)*(fabsf(rep(SC==43||SC==53?p.x:p.x,.18f))<.005f?.5f:1)*(.85f+.15f*sinf(p.z*2+floorf(p.x/.18f)*5));
  if(m==2){float s=fabsf(rep(p.x+p.z,.24f))<.06f?.88f:1;al=.5f*s;if(SC==43)al=.42f*(fabsf(rep(p.x*0+p.y,.22f))<.008f?.6f:1);if(SC==47)al=.2f*(fabsf(rep(p.y,.22f))<.015f?.6f:1);if(SC==52)al=.4f*(p.z<.02f?1.4f:s);if(SC==42||SC==44)al=.45f*s;if(SC==46)al=.4f;}
  if(m==11)al=.17f;if(m==12)al=SC==46?.13f:.3f;if(m==14)al=0;if(m==13)al=.7f;if(m==4)al=SC==45?.1f:SC==47?.3f:SC==50||SC==53?.32f:.12f;
- if(m==30)al=.13f+.13f*fabsf(sinf(p.y*95+3*sinf(p.x*43)+2*sinf(p.z*47)));if(m==31)al=.75f;if(m==33)al=.82f;if(m==35)al=.42f+.2f*(fabsf(rep(p.x+p.y,.11f))<.025f);if(m==36)al=SC==45?0:.7f;
+ if(m==30&&SC==40&&VAR==3)al=.05f;else if(m==30)al=.13f+.13f*fabsf(sinf(p.y*95+3*sinf(p.x*43)+2*sinf(p.z*47)));if(m==31)al=.75f;if(m==33)al=.82f;if(m==35)al=.42f+.2f*(fabsf(rep(p.x+p.y,.11f))<.025f);if(m==36)al=SC==45?0:.7f;
  if(SC==46&&VAR==2&&m==13&&len(sub(p,V(1.1f,.76f,.54f)))<.17f&&p.y>.737f){float z=(p.z-.54f)/1.35f;al=.5f;if(z<-.045f)al=.75f-.35f*(fabsf(rep(p.x,.016f))<.004f);else if(fabsf(rep(z-.03f,.05f))<.009f)al=.12f;}
  if(SC==44&&m==36){float x=p.x,y=p.y-1.17f;static const float PX[8]={-.42f,-.31f,-.19f,-.06f,.17f,.29f,.40f,.05f},PK[8]={.52f,.6f,.42f,.66f,.62f,.44f,.55f,.34f};al=.72f-.25f*len(V(x,y-.3f,0));
   for(int i=0;i<8;i++){float t0=.12f+.15f*i;float g=i==7?1:1-ss(t0,t0+.09f,T);if(g<=0)continue;float k=PK[i]*(1+.12f*(1-g));float s=homme2(x-PX[i],y,k);al=mix(al,.03f,g*ss(.004f,-.002f,s));}}
@@ -265,8 +265,9 @@ static float emis_n(v3 p,v3 r,int m){
 static void setup_n(float T){memset(&K1,0,sizeof K1);K1.k=1;K1.pos=V(0,1e3f,0);K2=K3=K1;ADN=0;FARZ=0;NOFF=1;NP1=NP2=0;VANP=V(0,1e3f,0);VANA=0;DOORA=0;WATCH.pos=V(0,1e3f,0);YOU.pos=V(0,1e3f,0);CLKS=floorf(T)+20;TVF=1;ABK=SC==41?.42f:1;
  fogD=.03f;amb=.1f;bgG=0;TM=30;
  if(SC==40){float ya=0;if(VAR==1)ya=3.1416f*eo((T-.05f)/.3f);kid(&K1,V(.0f,0,VAR==1?2.4f:2.5f),ya);
-  if(VAR==0){float u=eo(T/1.9f),z=.13f*ss(1.5f,1.63f,T);K1.head.x=.012f*sinf(T*2);cam(V(.55f*(1-u)+HX*.4f,.72f+.2f*(1-u)+HY*.4f,-2.6f+2.75f*u),V(0,mix(1.95f,1.5f,u),6.3f),.0f,1.18f*(1+z));NEARZ=1.1f;}
+  if(VAR==0){float u=eo(T/1.9f),z=.13f*ss(1.4f,1.53f,T);K1.head.x=.012f*sinf(T*2);cam(V(.55f*(1-u)+HX*.4f,.72f+.2f*(1-u)+HY*.4f,-2.6f+2.75f*u),V(0,mix(1.95f,1.5f,u),6.3f),.0f,1.18f*(1+z));NEARZ=1.1f;}
   if(VAR==1){for(int s=0;s<2;s++){K1.e[s].x*=1+.6f*hit(T,.1f,4);K1.w[s].y+=.25f*hit(T,.1f,4);K1.w[s].x*=1+.5f*hit(T,.1f,4);}float z=.14f*ss(.2f,.33f,T);cam(V(.1f+HX*.4f,.88f+HY*.4f,1.12f),V(.02f,.97f,2.4f),.02f,1.3f*(1+z));NEARZ=0;FARZ=2.2f;}
+  if(VAR==3){kid(&K1,V(.0f,0,2.6f),0);K1.head.z=.03f;cam(V(1.15f+HX*.3f,4.55f-.25f*T+HY*.3f,6.0f-.1f*T),V(.0f,.35f,2.75f),.06f,1.1f*(1+.12f*ss(.3f,.43f,T)));NEARZ=4.4f;}
   if(VAR==2){float x=-.7f+.75f*T;kid(&K1,V(x,0,4.1f-1.6f*T),3.1416f+.35f);krun(&K1,T*13,.8f);for(int s=0;s<2;s++){float g=s?1:-1;K1.e[s]=V(g*.25f,1.03f,0);K1.w[s]=V(g*.31f,1.25f+.03f*sinf(T*15),.03f);}cam(V(-.1f+HX,.55f+HY,.15f),V(x*.5f,1.35f,4),.03f*sinf(T*7),1.25f);NEARZ=.0f;}
   LI(V(0,4.8f,-1.5f),V(0,1.6f,6.5f),.5f,-.2f,VAR==1?30:80,0,0);LI(V(0,5.5f,8.7f),V(0,.2f,1.8f),.75f,.35f,VAR==1?30:85,9,1);LI(V(3.7f,.6f,4.2f),V(0,.8f,3),-2,-3,1.8f,.2f,0);amb=.24f;fogD=.025f;}
  if(SC==41){kid(&K1,V(.02f,.45f,4.05f),0);ksit(&K1);float b=ss(0,.35f,fmodf(T,.7f))*ss(.7f,.45f,fmodf(T,.7f));K1.w[1]=mix3(V(.17f,.4f,.24f),V(.09f,.57f,.17f),b);K1.e[1]=V(.24f,.33f,.08f);
@@ -308,13 +309,13 @@ static void setup_n(float T){memset(&K1,0,sizeof K1);K1.k=1;K1.pos=V(0,1e3f,0);K
   if(VAR==0)cam(V(.25f-.1f*T+HX*.1f,1.72f+HY*.1f,-1.5f+.25f*T),V(0,1.88f,0),.03f,1.75f*(1+.13f*ss(.45f,.58f,T)));else cam(V(-.35f+HX*(.3f+k),1.35f+HY*(.3f+k),-1.55f),V(0,1.68f,0),-.06f,1.35f);
   LI(V(-1.3f,2.9f,-1.9f),V(.05f,1.75f,0),.93f,.8f,13,1,1);LI(V(.62f,1.2f,-.5f),V(0,1.8f,0),-2,-3,.18f,.02f,0);amb=.06f;fogD=.045f;TM=6;}
  if(SC==49){if(VAR==0){kid(&K1,V(0,2.6f,5.25f),3.1416f);K1.kn[0].x=-.12f;K1.an[0].x=-.17f;K1.kn[1].x=.12f;K1.an[1].x=.17f;for(int s=0;s<2;s++){float g=s?1:-1;K1.e[s]=V(g*.27f,.72f,-.05f);K1.w[s]=V(g*.13f,.6f,.06f);}
-   cam(V(.35f+HX*.3f,1.45f+HY*.3f,-.1f+.5f*eo(T/1.2f)),V(0,4.1f,5.6f),.04f,1.12f*(1+.13f*ss(.05f,.18f,T)));LI(V(-.12f,2.75f,4.25f),V(0,4.0f,6.5f),.3f,-.05f,24,.8f,1);LI(V(0,2.0f,-1),V(0,1.5f,3),-2,-3,1.5f,0,0);amb=.07f;}
+   cam(V(.35f+HX*.3f,1.45f+HY*.3f,-.1f+.5f*eo(T/1.2f)),V(0,4.1f,5.6f),.04f,1.12f*(1+.12f*ss(.07f,.2f,T)+.12f*ss(1.2f,1.33f,T)));LI(V(-.12f,2.75f,4.25f),V(0,4.0f,6.5f),.3f,-.05f,24,.8f,1);LI(V(0,2.0f,-1),V(0,1.5f,3),-2,-3,1.5f,0,0);amb=.07f;}
   else{float z=4.6f-3.1f*T,y=(z-1.0f)*RISE/RUN+.36f+.03f*fabsf(sinf(T*28));kid(&K1,V(.0f,y,z),3.1416f);ksit(&K1);for(int s=0;s<2;s++){float g=s?1:-1;K1.kn[s]=V(g*.12f,.2f,.22f);K1.an[s]=V(g*.12f,.02f,.42f);K1.e[s]=V(g*.26f,.56f,0);K1.w[s]=V(g*.36f,.76f,.02f);}
    cam(V(.45f+HX*.6f,.55f+HY*.6f,-.75f),V(0,mix(2.2f,1.3f,cl(T/1.2f,0,1)),3.2f),.05f,1.3f);LI(V(0,5.4f,7.6f),V(0,1.6f,2.0f),.9f,.55f,75,7,1);LI(V(0,2.4f,-1),V(0,1.5f,3),-2,-3,5.0f,0,0);amb=.18f;}fogD=.035f;TM=14;}
  if(SC==50){if(VAR==0){NP1=.17f*cosf(T*3.4f);cam(V(.15f+HX*.3f,.85f+HY*.3f,-.05f),V(.0f,1.62f,2.1f),.03f,1.5f);LI(V(.4f,5.2f,6.0f),V(0,1.2f,1.6f),.8f,.5f,85,8,1);LI(V(-1.5f,2.2f,-.5f),V(0,1.6f,2),-2,-3,1.6f,0,0);amb=.1f;}
   if(VAR==1){NP1=-.07f-.07f*sinf(T*7);cam(V(.5f-.1f*T+HX*.12f,.42f+HY*.12f,.05f),V(-.02f,.12f,1.2f),.06f,1.6f);LI(V(0,-1.6f,1.6f),V(0,1.0f,1.3f),.7f,.3f,9,2.5f,0);LI(V(.3f,2.5f,4.3f),V(0,0,.8f),.7f,.3f,34,3,1);LI(V(-1.4f,1.5f,.2f),V(0,.1f,1),-2,-3,1.6f,0,0);amb=.12f;}
   if(VAR==2){cam(V(.2f+HX*.2f,.4f+HY*.2f,-.35f+.2f*T),V(0,.75f,3.2f),.03f,1.35f);LI(V(.2f,2.1f,4.35f),V(0,.0f,1.6f),.6f,.1f,34,3.5f,1);LI(V(0,2.2f,-.5f),V(0,.2f,2),-2,-3,2.6f,0,0);amb=.13f;}fogD=.04f;TM=14;}
- if(SC==51){NP1=cl(T/.95f,0,1);NP2=.26f*eo((T-1.0f)/.5f);float u=ss(.95f,1.6f,T);cam(add(V(-.12f+HX*.1f,1.35f,-.55f),V(-.3f*u,-.35f*u,-.32f*u)),V(0,.05f*u,.02f),.05f,1.75f);LI(V(-.75f,1.0f,.8f),V(0,.02f,0),.8f,.5f,2.6f,.25f,1);LI(V(.8f,1.4f,-.9f),V(0,0,0),-2,-3,.25f,0,0);amb=.06f;fogD=.05f;TM=5;}
+ if(SC==51){NP1=cl(T/.82f,0,1);NP2=.26f*eo((T-.86f)/.45f);float u=ss(.8f,1.4f,T);cam(add(V(-.12f+HX*.1f,1.35f,-.55f),V(-.3f*u,-.35f*u,-.32f*u)),V(0,.05f*u,.02f),.05f,1.75f);LI(V(-.75f,1.0f,.8f),V(0,.02f,0),.8f,.5f,2.6f,.25f,1);LI(V(.8f,1.4f,-.9f),V(0,0,0),-2,-3,.25f,0,0);amb=.06f;fogD=.05f;TM=5;}
  if(SC==52){float a=T/.8f;int f=T<.72f?0:T<1.42f?1:2;float t=f==0?T/.72f:f==1?(T-.72f)/.7f:(T-1.42f)/.7f;float x=f==0?mix(.2f,1.5f,eo(t)):f==1?mix(.1f,-1.5f,eo(t)):mix(-.1f,.75f,eo(t));(void)a;
   kid(&K1,V(x,f*1.9f+.08f,.45f),f==1?1.5708f:-1.5708f);K1.k=1.0f;if(t<.85f)krun(&K1,T*15,.8f);else{K1.e[1]=V(.24f,.95f,.05f);K1.w[1]=V(.2f,1.15f,.12f);}
   NLUM[0]=.55f+.45f*ss(0,.1f,T);NLUM[1]=.16f+.84f*ss(.7f,.76f,T);NLUM[2]=.16f+.84f*ss(1.4f,1.46f,T);NLUM[3]=.3f;
@@ -322,7 +323,7 @@ static void setup_n(float T){memset(&K1,0,sizeof K1);K1.k=1;K1.pos=V(0,1e3f,0);K
   cam(V(.5f-.35f*T+HX*.5f,3.5f+HY*.5f,-11.6f+.55f*T),V(-.5f,3.75f,1),.0f,1.75f);
   LI(V(-9,7,7),V(-1,1,0),-2,-3,190,0,1);LI(V(.0f,4.0f,-9),V(0,3,1),-2,-3,14,0,0);LI(V(-.3f,1.4f,.6f),V(0,0,1),-2,-3,.7f*NLUM[0],.1f,0);LI(V(-.6f,3.3f,.6f),V(0,2,1),-2,-3,.7f*NLUM[1],.1f,0);LI(V(.6f,5.2f,.6f),V(0,4,1),-2,-3,.7f*NLUM[2],.1f,0);bgG=.09f;amb=.08f;fogD=.01f;TM=40;}
  if(SC==53){if(VAR==0){NP1=ss(.05f,1.0f,T);cam(V(.1f+HX*.15f,.42f+HY*.15f,-.95f+.12f*T),V(0,.72f,2.0f),.02f,1.3f);LI(V(-1.5f,2.3f,.2f),V(0,1.0f,2),-2,-3,.5f,0,0);amb=.05f;fogD=.05f;TM=6;}
-  else{NP1=.75f*ss(.25f,.95f,T);kid(&K1,V(.62f,0,3.9f),3.1416f);cam(V(.33f+HX*.05f,1.12f+HY*.05f,.42f),V(.17f,1.03f,1.3f),.02f,1.25f);FARZ=1.7f;LI(V(.7f,2.4f,6.9f),V(.2f,1.0f,1.0f),.7f,.4f,75,5,1);LI(V(1.3f,1.7f,.6f),V(.05f,1.05f,1.0f),-2,-3,2.6f,0,0);LI(V(1.4f,2.3f,5.2f),V(.05f,1.05f,1.0f),-2,-3,6,.5f,0);amb=.2f;fogD=.04f;TM=10;}}
+  else{NP1=.75f*ss(.85f,1.5f,T);kid(&K1,V(.62f,0,3.9f),3.1416f);cam(V(.33f+HX*.05f,1.12f+HY*.05f,.42f),V(.17f,1.03f,1.3f),.02f,1.25f);FARZ=1.7f;LI(V(.7f,2.4f,6.9f),V(.2f,1.0f,1.0f),.7f,.4f,75,5,1);LI(V(1.3f,1.7f,.6f),V(.05f,1.05f,1.0f),-2,-3,2.6f,0,0);LI(V(1.4f,2.3f,5.2f),V(.05f,1.05f,1.0f),-2,-3,6,.5f,0);amb=.2f;fogD=.04f;TM=10;}}
 }
 static void flocon(float*im,float*dp,v3 c,v3 b,int n,float r,float I){for(int i=0;i<n;i++){float y=fmodf(hash(i*3+1)*2*b.y+8*b.y-T*(.55f+.5f*hash(i+9)),2*b.y)-b.y;v3 p=V(c.x+b.x*(2*hash(i*3+2)-1)+.15f*sinf(T*1.5f+i),c.y+y,c.z+b.z*(2*hash(i*3+3)-1));splat(im,dp,p,r*(.6f+.8f*hash(i+5)),I,1);}}
 static void fx_n(float*im,float*dp){if(getenv("FOG0"))return;
