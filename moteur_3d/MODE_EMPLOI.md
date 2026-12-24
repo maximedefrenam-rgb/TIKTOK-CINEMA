@@ -10,7 +10,7 @@ Rendu 3D calculé en C, sans carte graphique et sans image générée par IA. Le
 | `rendu.py` | Lance le moteur, met la couleur, écrit une vidéo ou des images fixes |
 | `couleur.py` | Fabrique le dégradé noir → couleur → presque blanc |
 | `titre.py` | Transforme un titre en lettres 3D (`title.f32`) |
-| `couverture.py` | Plan de couverture floue, puis plan de couverture nette |
+| `couverture.py` | Plan de l'affiche nette, à la fin (le mode `floue` ne sert plus depuis l'épisode 04) |
 | `exemple_prison_break/` | Vidéo de référence, plan de la prison, bruitages d'exemple |
 
 ## Démarrer
@@ -21,7 +21,6 @@ python3 titre.py "PRISON" "BREAK"             # texture du titre
 mkdir -p test
 python3 rendu.py 360 640 20 402 25 test "#e84a0a"                      # images fixes rapides
 python3 rendu.py 1080 1920 0 72 1 plan_01.mp4 "#e84a0a" "72,135"       # un plan en vidéo
-python3 couverture.py affiche.jpg floue 0.7 1080 1920 "#e84a0a" couv_floue.mp4
 python3 couverture.py affiche.jpg nette 5 1080 1920 "#e84a0a" couv_nette.mp4
 ```
 Tout se lance depuis ce dossier. Les fichiers `.f32` doivent exister, même si la scène ne s'en sert pas.

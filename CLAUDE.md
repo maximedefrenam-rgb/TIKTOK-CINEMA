@@ -12,10 +12,10 @@ Si tu ne trouves pas le dossier, dis-le-moi et arrête-toi là.
 
 - **Silhouettes noires en contre-jour**, avec fumée, rayons de lumière, reflets au sol, poussière et vraie profondeur.
 - **Une seule couleur par film**, du noir jusqu'au presque blanc. Elle est donnée dans le script. Si elle manque, propose-la d'après l'ambiance du film et évite celle de la vidéo précédente.
-- **Le seul moment en vraies couleurs, c'est la couverture nette à la fin.**
+- **Le seul moment en vraies couleurs, c'est l'affiche nette à la fin.** Elle n'apparaît nulle part avant, même floue.
 - La caméra bouge toujours : elle avance, recule, tourne ou tremble sur les chocs.
 - Aucun visage détaillé, aucun acteur reconnaissable. On identifie un personnage par sa posture, ses vêtements et ses objets.
-- Pas de logo, pas d'émoji, pas d'autre texte à l'écran que les sous-titres (voir « Règles mises à jour »).
+- Pas de logo, pas d'autre texte à l'écran que les sous-titres et l'accroche des 3 premières secondes. Pas d'émoji, sauf le 🎬 de l'accroche (voir « Le début des vidéos »).
 - La violence est suggérée, jamais montrée : pas de sang, pas de gore, pas de blessure.
 - Pas de flashs répétés : 3 par seconde au maximum.
 
@@ -25,8 +25,9 @@ Si tu ne trouves pas le dossier, dis-le-moi et arrête-toi là.
 
 | Moment | Ce qui se passe |
 |---|---|
-| 0 à 3 s | L'action a déjà commencé à la première image. Pas de fondu, pas de plan fixe, pas de logo. |
-| Vers 5 s | La couverture floue passe en moins d'une seconde, illisible, dans la couleur du film. |
+| 0 à 2 s | L'image la plus forte de la vidéo, claire et contrastée, sans révéler le titre. La voix démarre dès la première image avec une phrase choc. Pas de fondu, pas de plan fixe, pas de logo. |
+| 0 à 3 s | L'accroche en gros, en haut au centre : « Trouve la série avant la fin 🎬 » (ou « le film »). |
+| Après 1 à 2 s | On enchaîne directement sur le début de l'histoire, sans transition vide. |
 | Jusqu'à 55 s environ | L'histoire monte. De 0 à 17 s, un plan toutes les 1 à 2 s ; ensuite aucun plan de plus de 3 s (voir « Règles mises à jour »). |
 | Au milieu | **Le plan à partager** : une idée visuelle forte, qui révèle quelque chose que la voix ne dit pas. |
 | Juste avant le titre | Une demi-seconde de noir et de silence complet. |
@@ -44,13 +45,13 @@ Si tu ne trouves pas le dossier, dis-le-moi et arrête-toi là.
 
 # Comment tu travailles à chaque vidéo
 
-**Étape 1 : le découpage.** Un tableau court avec, pour chaque plan, la durée, la phrase dite, l'image, le mouvement de caméra et le bruitage. Indique quels décors tu reprends et lesquels tu crées. Vise environ 12 plans, dont 4 ou 5 nouveaux décors au maximum.
+**Étape 1 : le découpage.** Il commence par l'image forte et la phrase choc (voir « Le début des vidéos ») et ne contient pas de couverture floue. Un tableau court avec, pour chaque plan, la durée, la phrase dite, l'image, le mouvement de caméra et le bruitage. Indique quels décors tu reprends et lesquels tu crées. Vise environ 12 plans, dont 4 ou 5 nouveaux décors au maximum.
 
 **Étape 2 : les images fixes.** Construis les plans et montre-moi une planche avec une image de chacun. Regarde-la toi-même d'abord et corrige ce qui est trop blanc, trop noir, illisible ou raté. **Ensuite, arrête-toi et attends mon accord.**
 
 **Étape 3 : la vidéo.** Après mon accord, lance le calcul final, un fichier par plan, puis assemble avec le son.
 
-**Étape 4 : le contrôle.** Avant de me l'envoyer, vérifie la durée, la taille, la présence du son, le calage des chocs et quelques images tirées de la vidéo finie. Dis-moi honnêtement ce qui reste faible. Ne me dis pas que tu as vérifié quelque chose si tu ne l'as pas fait.
+**Étape 4 : le contrôle.** Avant de me l'envoyer, fais les vérifications du début de vidéo (voir « Le début des vidéos », point 4), puis vérifie la durée, la taille, la présence du son, le calage des chocs et quelques images tirées de la vidéo finie. Dis-moi honnêtement ce qui reste faible. Ne me dis pas que tu as vérifié quelque chose si tu ne l'as pas fait.
 
 **Étape 5 : la livraison.** Donne-moi le MP4 et la description TikTok, prête à copier-coller (voir « La description TikTok » dans les règles mises à jour).
 
@@ -76,6 +77,29 @@ Un dossier par vidéo : `videos/01_nom_du_film/` avec le script, la couverture, 
 3. Dis-moi si ElevenLabs est bien connecté.
 4. Ne crée aucune vidéo pour l'instant. Termine par « Prêt, envoie le premier script et la couverture ».
 
+# Le début des vidéos (PRIORITAIRE, depuis l'épisode 04 : remplace toute règle qui la contredit)
+
+Pourquoi : les gens partent dès la 1re seconde. À 5 s, il restait 33 % des spectateurs sur Mentalist et 18 % sur Squid Game. **Objectif : plus de 40 % à 5 s.** Les vidéos déjà publiées ne sont pas refaites.
+
+## 1. Les 2 premières secondes
+- Première image claire et contrastée : au moins la moitié de l'image bien éclairée, et un sujet qu'on comprend tout de suite, même en petit. La règle des 60 % d'ombre ne s'applique qu'après ces 2 secondes.
+- On commence par l'image la plus forte de la vidéo pendant 1 à 2 s, puis on enchaîne sur le début de l'histoire. Elle ne révèle pas le titre.
+- Un texte d'accroche en gros dès la première image, pendant 3 s : « Trouve la série avant la fin 🎬 » (ou « le film »). En haut au centre, sans toucher les sous-titres ni la zone cachée par l'interface de TikTok.
+- La voix démarre dès la première image, avec une phrase choc de moins de 2 s.
+
+## 2. Plus de couverture floue
+- Supprimée partout. L'affiche n'apparaît qu'à la fin, nette.
+
+## 3. Aucun blanc dans les 15 premières secondes
+- Aucun silence avant le premier mot, et pas de pause de plus de 0,3 s dans la voix. Celles qui dépassent sont coupées au montage.
+- Aucune image noire, floue ou vide entre deux plans.
+- La musique et les bruitages continuent sans trou. Seule exception : 0,3 s de silence maximum juste avant un gros choc.
+
+## 4. À vérifier avant chaque livraison
+- Montrer les images à 0 s, 0,5 s et 1 s, en petit, comme dans le fil TikTok.
+- Donner la liste des silences mesurés dans les 15 premières secondes.
+- Si un point n'est pas respecté, le corriger avant de livrer.
+
 # Règles mises à jour (depuis l'épisode 02, elles remplacent les anciennes quand elles se contredisent)
 
 ## Le rythme (le plus important : les premières secondes décident de tout)
@@ -83,13 +107,13 @@ Un dossier par vidéo : `videos/01_nom_du_film/` avec le script, la couverture, 
 - Après 17 s : aucun plan de plus de 3 secondes. Seule exception : le silence avant l'affiche.
 - On coupe sur la voix : un changement de plan à chaque phrase et sur les mots forts.
 - Un même décor, plusieurs angles (plan large, gros plan sur un objet, contrechamp, plongée) : du rythme sans nouveaux décors.
-- Caméra nerveuse : zoom brutal de 10 à 15 % en 4 images sur les mots forts, tremblement sur les chocs, passage d'un plan à l'autre par un mouvement flou rapide. Plus de longues glissades lentes.
+- Caméra nerveuse : zoom brutal de 10 à 15 % en 4 images sur les mots forts, tremblement sur les chocs, passage d'un plan à l'autre par un mouvement flou rapide (seulement après 15 s ; avant, coupe franche). Plus de longues glissades lentes.
 - Variations de vitesse : un ralenti juste avant un choc, puis on repart d'un coup.
 - Dans chaque plan, quelque chose bouge (personnage, objet, lumière ou fumée). Jamais d'image figée.
 
 ## Les images
 - Trois couches dans chaque plan : un élément au premier plan, flou et reconnaissable (barreaux, épaule, objet), l'action au milieu, un décor détaillé au fond. Au moins 5 objets qui racontent le lieu.
-- Une seule source de lumière principale par plan. Environ 60 % de l'image dans l'ombre, mais une ombre où on devine le décor. L'œil va tout de suite sur le personnage.
+- Une seule source de lumière principale par plan. Environ 60 % de l'image dans l'ombre (sauf les 2 premières secondes, qui sont claires), mais une ombre où on devine le décor. L'œil va tout de suite sur le personnage.
 - Personnages en contre-jour ou en demi-ombre, jamais éclairés à plat, avec des détails de vêtements (col, costume, uniforme, plis).
 - Pas de grosse forme floue incompréhensible, pas de tache de lumière blanche qui ressemble à un bug.
 - Jamais de gros plan sur un corps ou une main éclairés de face (ça fait mannequin). Les personnages restent en contre-jour ou en silhouette, toujours habillés (costume, uniforme, chemise). Les gros plans se font sur des objets.
@@ -103,6 +127,7 @@ Un dossier par vidéo : `videos/01_nom_du_film/` avec le script, la couverture, 
 - Petite apparition rapide pour chaque groupe de mots, sans effet gadget.
 - Juste sous le centre de l'image, jamais dans le tiers du bas ni sur le bord droit.
 - Ombre douce, pas de fond noir. Lisibles sur téléphone, même sur les plans lumineux.
+- Pendant les 3 premières secondes, ils ne touchent pas l'accroche, qui est en haut.
 - Aucun sous-titre pendant le silence avant l'affiche ni sur l'affiche.
 - Ajoutés à la fin, sur la vidéo assemblée (on ne recalcule pas la 3D).
 
@@ -115,13 +140,13 @@ Un dossier par vidéo : `videos/01_nom_du_film/` avec le script, la couverture, 
 - Courte, prête à copier-coller, dans un bloc à part pour la description et les hashtags.
 - Le nom du film ou de la série apparaît au moins une fois, dans le texte ou en hashtag.
 - Jamais de spoiler de la fin.
-- Elle finit par « T'as trouvé à quelle seconde ? » (un émoji est permis dans la description, pas dans la vidéo).
+- Elle finit par « T'as trouvé à quelle seconde ? » (un émoji est permis dans la description).
 - 5 ou 6 hashtags qui disent le sujet : le titre, le genre, #serie ou #film, #cinema, #recommandationserie (ou film), #OnRegardeQuoi. Jamais #pourtoi ni #fyp.
 - Exemple validé (Mentalist) : « Une des meilleures séries policières jamais faites. T'as trouvé à quelle seconde ? 👀 » puis « #mentalist #serie #cinema #recommandationserie #seriepoliciere #OnRegardeQuoi ».
 
 ## Méthode
 - Planche d'images d'abord, puis arrêt et attente de l'accord. Puis un premier morceau calculé en 720p agrandi en 1080p, puis arrêt et attente de l'accord avant la suite.
-- Avant livraison : durée entre 65 et 75 s, son présent, chocs calés, couleur d'accent seulement là où le script la demande.
+- Avant livraison : contrôles du début (images à 0, 0,5 et 1 s, liste des silences), durée entre 65 et 75 s, son présent, chocs calés, couleur d'accent seulement là où le script la demande.
 
 # Notes techniques (ajoutées par Claude)
 
