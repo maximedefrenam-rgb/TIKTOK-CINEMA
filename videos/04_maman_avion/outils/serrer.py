@@ -23,7 +23,7 @@ for m in re.finditer(r"[A-Za-zÀ-ÿœŒ'’\-]+",t):
     mots0.append([m.group(),s[m.start()],e[m.end()-1],m.start()])
 mot=lambda txt,n=0:[k for k in range(len(mots0)) if ' '.join(q[0] for q in mots0[k:k+len(txt.split())])==txt][n]
 # pauses voulues, reperees par les mots qui suivent
-V={mot("Mais non"):.3,mot("Vingt et une heures"):2.93,mot("Alors tu"):1.05,mot("Des pas"):1.0,mot("La poignée"):.95,mot("Sauf que"):.75,mot("Maman j'ai"):.5}
+V={mot("Mais non"):.3,mot("Vingt et une heures"):3.40,mot("Alors tu"):1.20,mot("Des pas"):1.25,mot("La poignée"):.95,mot("Sauf que"):.95,mot("Maman j'ai"):.5}
 Y=[];carte=[];T=0
 for k,(A,Bb) in enumerate(P):
     if k:

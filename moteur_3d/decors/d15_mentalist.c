@@ -114,7 +114,7 @@ static float map_salon(v3 p,int*mm){float d=1e9f;
  for(int i=0;i<3;i++){U(box(p,V(-1.2f+i*.55f,1.8f+.1f*(i&1),5.95f),V(.18f,.24f,.02f),.005f),11);}
  U(box(p,V(2.96f,1.6f,1.5f),V(.03f,.3f,.4f),.01f),11);
  U(figX(p,&WATCH,3),3);
- if(VAR>=1){v3 w=V(.4f,.86f,3.0f);HFT=.85f;U(hand(p,w,V(0,-.08f,.99f),V(0,1,0),CURL,1.1f),3);HFT=1;U(cap(p,w,V(.4f,.84f,2.8f),.042f,.046f),3);}
+ if(VAR>=1&&SC!=41){v3 w=V(.4f,.86f,3.0f);HFT=.85f;U(hand(p,w,V(0,-.08f,.99f),V(0,1,0),CURL,1.1f),3);HFT=1;U(cap(p,w,V(.4f,.84f,2.8f),.042f,.046f),3);}
  return d;}
 // ---------------- SC 17 : maison la nuit
 static float tree(v3 p,v3 c,float s){v3 q=sub(p,c);float t=cap(q,V(0,0,0),V(.1f,3.2f*s,0),.18f*s,.1f*s);

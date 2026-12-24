@@ -169,6 +169,7 @@ static float shade(v3 p,v3 r,float t,int refl){
  if(SC==13)al=alb_cellule(p,n,m,al);if(SC==14)al=alb_tribunal2(p,n,m,al);if(SC>=15)al=alb_m(p,n,m,al);
  if(m==2&&(SC==2||SC==13)){float br=mn(fabsf(rep(p.y,.21f)),fabsf(rep((fabsf(n.x)>.5f?p.z:p.x)+(((int)floorf(p.y/.21f+.5f))&1?.2f:0),.4f)));al*=.55f+.45f*ss(.004f,.014f,br);}
  if(m==1&&SC!=17&&SC!=33&&SC<40){float a=rep(p.x,.9f),b=rep(p.z,.9f);float g=mn(fabsf(a),fabsf(b));al*=.5f+.5f*ss(.004f,.015f,g);}
+ if(SC==49&&VAR==0&&m!=2&&m<30&&p.z>3.2f&&(p.y>2.0f)&&(m==3||fabsf(p.x)<.64f||(p.y<2.66f&&fabsf(p.x)<1.2f))){al=.004f;sp=0;}
  float ndv=mx(0,-dot(n,r)),c=0;float fr=powf(1-ndv,4);
  for(int i=0;i<nL;i++){v3 l=sub(L[i].p,p);float D=len(l);l=mul(l,1/D);float s=spot(&L[i],l);if(s<=0||L[i].I<=0)continue;float nl=dot(n,l);
   float a=L[i].I*s/(D*D);if(a<.0008f)continue;

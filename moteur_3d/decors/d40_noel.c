@@ -7,8 +7,8 @@
 // SC 47 rue enneigee : VAR 0 large  1 la camionnette  2 les deux cambrioleurs  3 les fenetres s'eteignent  4 la plus belle maison  5 les deux de dos devant la maison
 // SC 48 horloge : VAR 0 la minute avance  1 elle sonne   SC 49 escalier : VAR 0 debout, ombre immense  1 luge dans l'escalier
 // SC 50 pieges : VAR 0 pot de peinture  1 fer a repasser  2 boules   SC 51 plan au crayon qui devient 3D   SC 52 la maison en coupe   SC 53 porte : VAR 0 ombres  1 poignee
-typedef struct{v3 pos;float cy,sy,k;v3 hip,chest,head,kn[2],an[2],e[2],w[2];}Pup;
-static Pup K1,K2,K3;static Fig AD[8];static int ADN;static float NLUM[6],NP1,NP2,NOFF;
+typedef struct{v3 pos;float cy,sy,k;v3 hip,chest,head,kn[2],an[2],e[2],w[2];int bon;}Pup;
+static Pup K1,K2,K3;static Fig AD[8];static int ADN,ADK[8];static float NLUM[6],NP1,NP2,NOFF;
 static v3 pupL(const Pup*G,v3 p){p=mul(sub(p,G->pos),1/G->k);return V(p.x*G->cy+p.z*G->sy,p.y,-p.x*G->sy+p.z*G->cy);}
 static float pup(v3 p,const Pup*G){if(G->pos.y>100)return 1e9f;v3 l=pupL(G,p);float b=len(sub(l,G->hip))-1.0f;if(b>.3f)return b*G->k;
  v3 u=nrm(sub(G->chest,G->hip));float d=cap(l,add(G->hip,mul(u,-.03f)),G->chest,.135f,.115f);
@@ -23,8 +23,11 @@ static float pup(v3 p,const Pup*G){if(G->pos.y>100)return 1e9f;v3 l=pupL(G,p);fl
  d=smin(d,cap(l,G->chest,G->head,.045f,.045f),.03f);
  v3 q=sub(l,G->head);float h=ell(q,V(0,0,0),V(.098f,.122f,.112f));h=smin(h,ell(q,V(0,-.06f,.03f),V(.075f,.07f,.08f)),.03f);
  h=smin(h,ell(V(fabsf(q.x),q.y,q.z),V(.102f,-.01f,0),V(.014f,.032f,.022f)),.008f);
+ if(G->bon==1){float bo=mx(ell(q,V(0,.03f,-.01f),V(.124f,.125f,.13f)),-(q.y-.015f));bo=mn(bo,mx(ell(q,V(0,.03f,-.01f),V(.134f,.13f,.14f)),fabsf(q.y-.03f)-.022f));bo=mn(bo,len(sub(q,V(0,.175f,-.02f)))-.04f);h=mn(h,bo);return smin(d,h,.02f)*G->k;}
+ if(G->bon==2){float c=ell(q,V(0,.025f,-.02f),V(.115f,.115f,.122f));c=mn(c,smin(len(sub(V(fabsf(q.x),q.y,q.z),V(.135f,-.01f,-.02f)))-.04f,cap(V(fabsf(q.x),q.y,q.z),V(.145f,-.03f,-.02f),V(.16f,-.14f,-.01f),.034f,.012f),.02f));h=mn(h,c);return smin(d,h,.02f)*G->k;}
  float hr=ell(q,V(0,.045f,-.015f),V(.118f,.108f,.122f))+.008f*sinf(q.x*85)*sinf(q.z*70+q.y*50);
- for(int i=0;i<9;i++){float a=i*2.4f,r=.35f+.55f*hash(i+7);v3 n=nrm(V(cosf(a)*r,.75f,sinf(a)*r-.15f));hr=smin(hr,cap(q,add(V(0,.04f,-.01f),mul(n,.085f)),add(add(V(0,.04f,-.01f),mul(n,.15f+.035f*hash(i+31))),V(.03f*sinf(i*4.1f),0,.02f)),.026f,.004f),.02f);}
+ for(int i=0;i<15;i++){float a=i*2.4f+.5f*hash(i+3),r=.25f+1.25f*hash(i+7);v3 n=nrm(V(cosf(a)*r,.72f,sinf(a)*r-.1f)),t=nrm(crs(n,V(.25f,1,.4f)));float s=hash(i+60)>.5f?1:-1,l=.012f+.03f*hash(i+31)*hash(i+12);
+  v3 b0=add(V(0,.035f,-.012f),mul(n,.092f));hr=smin(hr,cap(q,b0,add(add(b0,mul(n,l)),mul(t,s*(.03f+.03f*hash(i+90)))),.03f,.009f),.022f);}
  return smin(d,smin(h,hr,.01f),.02f)*G->k;}
 static void kid(Pup*G,v3 pos,float yaw){memset(G,0,sizeof*G);G->pos=pos;G->cy=cosf(yaw);G->sy=sinf(yaw);G->k=1;G->hip=V(0,.58f,0);G->chest=V(0,.85f,0);G->head=V(0,1.1f,.01f);
  for(int s=0;s<2;s++){float g=s?1:-1;G->kn[s]=V(g*.085f,.32f,.02f);G->an[s]=V(g*.095f,.07f,0);G->e[s]=V(g*.2f,.69f,-.01f);G->w[s]=V(g*.22f,.51f,.05f);}}
@@ -33,6 +36,17 @@ static void krun(Pup*G,float ph,float a){for(int s=0;s<2;s++){float g=s?1:-1,q=p
 static void ksit(Pup*G){G->hip=V(0,.13f,0);G->chest=V(0,.41f,.03f);G->head=V(0,.67f,.07f);for(int s=0;s<2;s++){float g=s?1:-1;G->kn[s]=V(g*.22f,.16f,.24f);G->an[s]=V(-g*.05f,.08f,.3f);G->e[s]=V(g*.2f,.27f,.1f);G->w[s]=V(g*.1f,.24f,.27f);}}
 static void adult(v3 pos,float yaw,float k,float wa,float ph){if(ADN>7)return;Fig*G=&AD[ADN++];memset(G,0,sizeof*G);G->pos=pos;G->cy=cosf(yaw);G->sy=sinf(yaw);G->k=k;G->wa=wa;G->wp=ph;
  G->e[0]=V(-.24f,1.12f,-.04f+.1f*sinf(ph));G->w[0]=V(-.27f,.86f,.08f+.16f*sinf(ph));G->e[1]=V(.24f,1.12f,-.04f-.1f*sinf(ph));G->w[1]=V(.27f,.86f,.08f-.16f*sinf(ph));}
+// famille : manteau evase, echarpe, bonnet a pompon (1), cheveux longs (2), chapeau (3), cheveux courts (4)
+static float habit(v3 p,int i){const Fig*G=&AD[i];float d=fig(p,G);if(d>.45f)return d-.2f;v3 l=figL(G,p);int k=ADK[i];float bas=k==2?.5f:k==3?.55f:.68f;
+ {float y=cl((1.42f-l.y)/(1.42f-bas),0,1);float r=mix(.175f,k==2?.29f:.25f,y);float e=mx((sqrtf(l.x*l.x+l.z*l.z*1.7f)-r)*.75f,mx(l.y-1.44f,bas-l.y));e+=.006f*sinf(atan2f(l.z,l.x)*9)*y;d=smin(d,e,.03f);}
+ {v3 m=V(fabsf(l.x),l.y,l.z);d=smin(d,cap(m,V(.18f,1.42f,0),V(.245f,1.14f,0),.075f,.07f),.04f);}
+ d=smin(d,ell(l,V(0,1.53f,.01f),V(.115f,.06f,.115f)),.02f);d=smin(d,cap(l,V(.06f,1.5f,.1f),V(.09f,1.18f,.16f),.035f,.045f),.02f);
+ if(k==1){d=mn(d,mx(ell(l,V(0,1.74f,0),V(.108f,.125f,.12f)),1.725f-l.y));d=mn(d,mx(ell(l,V(0,1.74f,0),V(.12f,.13f,.132f)),fabsf(l.y-1.74f)-.022f));d=mn(d,len(sub(l,V(0,1.89f,0)))-.042f);}
+ if(k==2){float h=ell(l,V(0,1.735f,-.01f),V(.105f,.105f,.118f));h=smin(h,cap(l,V(0,1.68f,-.05f),V(0,1.34f,-.09f),.098f,.125f)+.006f*sinf(l.x*80),.05f);d=smin(d,h,.012f);}
+ if(k==3){d=mn(d,mx(len(V(l.x,0,l.z*.9f))-.185f,fabsf(l.y-1.755f)-.011f));d=mn(d,mx(len(V(l.x,0,l.z*.9f))-.1f+.1f*(l.y-1.76f),mx(1.75f-l.y,l.y-1.88f)));}
+ if(k==4)d=smin(d,ell(l,V(0,1.75f,-.02f),V(.1f,.09f,.112f))+.006f*sinf(l.x*70)*sinf(l.z*60),.01f);
+ return d*(G->k>0?1:1);}
+static float famille(v3 p){float d=1e9f;for(int i=0;i<ADN;i++)d=mn(d,habit(p,i));return d;}
 static float adults(v3 p,int style){float d=1e9f;for(int i=0;i<ADN;i++)d=mn(d,figX(p,&AD[i],style<0?i%4:style));return d;}
 // ---------- sapin : etages de branches, boules rouges et ampoules posees en spirale
 #define TRN 11
@@ -67,20 +81,24 @@ static float map_grand(v3 p,int*mm){float d=1e9f;U(p.y,1);U(-box(p,V(0,2.6f,3),V
  if(VAR!=1){UM(guirl(p,V(-1.6f,2.3f,.1f),V(1.6f,2.3f,.1f),.25f,12,&m_));}
  U(pup(p,&K1),3);return d;}
 // ---------- SC 41
-static float map_glace(v3 p,int*mm){float d=map_salon(p,mm);if(mm&&*mm==2&&p.y<.02f)*mm=1;U(pup(p,&K1),3);v3 c=add(K1.pos,V(0,.36f,.27f));v3 q=sub(p,c);
- U(mx(mx(ell(q,V(0,.1f,0),V(.36f,.3f,.3f)),q.y-.1f),-ell(q,V(0,.1f,0),V(.34f,.28f,.28f))),13);
- {float s=len(sub(q,V(-.14f,.16f,0)))-.13f;s=mn(s,len(sub(q,V(.13f,.17f,.02f)))-.13f);s=mn(s,len(sub(q,V(0,.27f,.03f)))-.13f);s+=.007f*sinf(q.x*60)*sinf(q.y*50+q.z*40);U(s,13);}
+static float map_glace(v3 p,int*mm){float d=map_salon(p,mm);if(mm&&*mm==2&&p.y<.02f)*mm=1;U(pup(p,&K1),3);v3 c=V(.27f,.455f,3.86f);v3 q=sub(p,c);
+ {float r=len(V(q.x,0,q.z));U(mx(mx(ell(q,V(0,.27f,0),V(.235f,.19f,.235f)),q.y-.27f),-ell(q,V(0,.275f,0),V(.222f,.177f,.222f))),36);U(smin(cap(q,V(0,.02f,0),V(0,.09f,0),.026f,.032f),mx(r-.11f,fabsf(q.y-.008f)-.008f),.03f),36);}
+ for(int i=0;i<3;i++){v3 b=i==2?V(.0f,.41f,.02f):V(i?.105f:-.105f,.31f,-.03f);v3 u=sub(q,b);float s=len(u)-.112f+.004f*sinf(u.x*90+i)*sinf(u.y*80+u.z*70);s=smin(s,sqrtf((len(V(u.x,0,u.z))-.1f)*(len(V(u.x,0,u.z))-.1f)+(u.y+.045f)*(u.y+.045f))-.024f-.006f*sinf(atan2f(u.z,u.x)*11),.02f);U(s,37+i);}
+ U(cap(q,V(.12f,.3f,.08f),V(.27f,.56f,.12f),.007f,.008f),4);U(ell(q,V(.285f,.585f,.125f),V(.02f,.038f,.012f)),4);U(cap(q,V(-.07f,.42f,.05f),V(-.17f,.6f,.08f),.014f,.014f),11);
  {v3 h=figW(&(Fig){K1.pos,K1.cy,K1.sy},add(K1.w[1],V(0,.04f,.03f)));U(cap(p,h,add(h,V(-.06f,.16f,-.02f)),.007f,.007f),4);U(ell(p,add(h,V(-.07f,.19f,-.02f)),V(.03f,.04f,.018f)),4);}
  UM(guirl(p,V(-1.1f,1.85f,5.75f),V(1.1f,1.85f,5.75f),.08f,14,&m_));UM(sapin(p,V(-2.2f,0,5.1f),1.9f,.6f,&m_));return d;}
 // ---------- SC 42 : l'entree
 static float valise(v3 p,v3 c){v3 q=sub(p,c);float d=box(q,V(0,.27f,0),V(.12f,.25f,.2f),.04f);d=mn(d,mx(fabsf(len(V(0,q.y-.55f,q.z))-.07f)-.012f,fabsf(q.x)-.015f));return d;}
-static float moufle(v3 p,v3 c,float s){v3 q=mul(sub(p,c),1/s);float d=ell(q,V(0,.03f,.03f),V(.055f,.028f,.085f));d=smin(d,ell(q,V(.06f,.028f,.0f),V(.022f,.02f,.045f)),.02f);d=smin(d,cap(q,V(0,.03f,-.05f),V(0,.03f,-.1f),.04f,.043f),.01f)+.0015f*sinf(q.z*160)*(q.z<-.04f);return d*s;}
+static float moufle(v3 p,v3 c,float s){v3 q=mul(sub(p,c),1/s);float w=SC==42?.55f:0;q=V(q.x,q.y*cosf(w)-q.z*sinf(w)+(w>0?-.045f:0),q.y*sinf(w)+q.z*cosf(w));
+ float th=fabsf(q.y-.024f);float pa=cap(V(q.x,0,q.z),V(0,0,.0f),V(0,0,.062f),.046f,.044f);float po=cap(V(q.x,0,q.z),V(.03f,0,-.012f),V(.082f,0,.04f),.021f,.019f);float m=smin(pa,po,.012f);
+ float d=smin(m,-1e3f,0)*0+len(V(mx(m+.018f,0),mx(th-.006f,0),0))-.018f;d=mx(d,m-.004f);
+ float cu=box(V(q.x,q.y,q.z),V(0,.024f,-.064f),V(.05f+.0025f*cosf(q.x*330),.026f,.026f),.012f);return mn(d,cu)*s*.85f;}
 static float map_entree(v3 p,int*mm){float d=map_couloir(p,mm);if(mm&&*mm==2&&p.y<.02f)*mm=1;
  U(box(p,V(-.05f,1.05f,7.22f),V(.55f,1.05f,.05f),0),11);U(box(p,V(-.05f,1.35f,7.18f),V(.4f,.6f,.03f),0),34);U(mx(mn(fabsf(rep(p.x+.05f,.4f))-.018f,fabsf(rep(p.y-1.35f,.4f))-.018f),box(p,V(-.05f,1.35f,7.14f),V(.42f,.62f,.02f),0)),11);
  {v3 q=sub(p,V(-.05f,1.45f,7.08f));float r=sqrtf(q.x*q.x+q.y*q.y);U(sqrtf((r-.2f)*(r-.2f)+q.z*q.z)-.05f-.015f*sinf(atan2f(q.y,q.x)*17),30);U(len(sub(q,V(0,-.21f,-.05f)))-.045f,31);}
  UM(guirl(p,V(-.66f,1.0f,2.0f),V(-.66f,3.0f,4.8f),.08f,18,&m_));UM(guirl(p,V(-1.4f,2.45f,3.0f),V(1.05f,2.45f,3.0f),.22f,10,&m_));
- if(VAR<22){U(adults(p,-1),3);U(pup(p,&K1),3);U(pup(p,&K2),3);U(pup(p,&K3),3);for(int i=0;i<ADN;i++){v3 w=figW(&AD[i],V(.3f,0,-.05f));U(valise(p,V(w.x,.16f+.02f*sinf(T*9+i),w.z)),4);}}
- else U(moufle(p,V(.12f,.0f,3.0f),1.7f),3);
+ if(VAR<22){U(famille(p),3);U(pup(p,&K1),3);U(pup(p,&K2),3);U(pup(p,&K3),3);for(int i=0;i<ADN;i++)if(i!=1){v3 w=figW(&AD[i],AD[i].w[1]);U(valise(p,V(w.x,w.y-.66f,w.z)),3);}}
+ else U(moufle(p,V(.1f,.0f,2.75f),1.9f),12);
  U(valise(p,V(.86f,0,2.6f)),VAR<22?4:99);return d;}
 // ---------- SC 43 : le grenier
 static float map_grenier(v3 P,int*mm){v3 p=P;float d=1e9f;U(p.y,1);U(mn(mn(4.6f-p.z,p.z+3.0f),(3.35f-p.y-fabsf(p.x)*.95f)*.72f),2);U(2.9f-fabsf(p.x),2);
@@ -98,7 +116,7 @@ static float map_cadre(v3 p,int*mm){float d=1e9f;U(-p.z,2);U(mx(box(p,V(0,1.5f,-
  UM(guirl(p,V(-1.0f,2.15f,-.08f),V(1.0f,2.15f,-.08f),.14f,13,&m_));U(box(p,V(0,.86f,-.16f),V(1.4f,.03f,.17f),.01f),11);
  U(box(p,V(-.82f,1.55f,-.03f),V(.13f,.18f,.02f),.0f),11);U(box(p,V(.84f,1.45f,-.03f),V(.14f,.2f,.02f),.0f),11);
  for(int i=0;i<2;i++){float x=i?.42f:-.46f;U(cap(p,V(x,.89f,-.17f),V(x,1.0f+.03f*i,-.17f),.022f,.02f),13);U(ell(p,V(x,1.055f+.03f*i,-.17f),V(.01f,.028f,.01f)),32);}
- U(moufle(p,V(.12f,.89f,-.18f),.9f),12);return d;}
+ return d;}
 // ---------- SC 45 : avion devant la lune
 static float map_avion(v3 p,int*mm){float d=1e9f;U(box(p,V(3.0f,17,150),V(400,400,1),0),36);
  {float h=p.y+7.5f+1.6f*fbm2(p.x*.12f+9+T*.25f,p.z*.12f+3)*2.4f-2.2f*vn(p.x*.05f+4,p.z*.05f+T*.05f);U(h*.55f,33);}
@@ -236,9 +254,9 @@ static float alb_n(v3 p,v3 n,int m,float al){
  if(m==2&&SC<=42&&p.y<.006f&&n.y>.8f)m=1;
  if(m==1)al=.32f*(SC==46?.4f:1)*(fabsf(rep(SC==43||SC==53?p.x:p.x,.18f))<.005f?.5f:1)*(.85f+.15f*sinf(p.z*2+floorf(p.x/.18f)*5));
  if(m==2){float s=fabsf(rep(p.x+p.z,.24f))<.06f?.88f:1;al=.5f*s;if(SC==43)al=.42f*(fabsf(rep(p.x*0+p.y,.22f))<.008f?.6f:1);if(SC==47)al=.2f*(fabsf(rep(p.y,.22f))<.015f?.6f:1);if(SC==52)al=.4f*(p.z<.02f?1.4f:s);if(SC==42||SC==44)al=.45f*s;if(SC==46)al=.4f;}
- if(m==11)al=.17f;if(m==12)al=SC==46?.13f:.3f;if(m==14)al=0;if(m==13)al=.7f;if(m==4)al=SC==45?.1f:SC==47?.3f:SC==50||SC==53?.32f:.12f;
+ if(m==11)al=SC==49&&VAR==0&&p.y>2.3f&&p.z>4&&fabsf(p.x)<.62f?.012f:.17f;if(m==12)al=SC==46?.13f:.3f;if(m==37)al=.85f;if(m==38)al=.3f;if(m==39)al=.6f;if(m==14)al=0;if(m==13)al=.7f;if(m==4)al=SC==45?.1f:SC==47?.3f:SC==50||SC==53?.32f:.12f;
  if(m==30&&SC==40&&VAR==3)al=.05f;else if(m==30)al=.13f+.13f*fabsf(sinf(p.y*95+3*sinf(p.x*43)+2*sinf(p.z*47)));if(m==31)al=.75f;if(m==33)al=.82f;if(m==35)al=.42f+.2f*(fabsf(rep(p.x+p.y,.11f))<.025f);if(m==36)al=SC==45?0:.7f;
- if(SC==46&&VAR==2&&m==13&&len(sub(p,V(1.1f,.76f,.54f)))<.17f&&p.y>.737f){float z=(p.z-.54f)/1.35f;al=.5f;if(z<-.045f)al=.75f-.35f*(fabsf(rep(p.x,.016f))<.004f);else if(fabsf(rep(z-.03f,.05f))<.009f)al=.12f;}
+ if(SC==46&&VAR==2&&m==13&&len(sub(p,V(1.1f,.76f,.54f)))<.17f&&p.y>.737f){float z=(p.z-.54f)/1.35f;al=.5f;if(z<-.05f)al=.75f-.35f*(fabsf(rep(p.x,.016f))<.004f);else if(fabsf(rep(z-.03f,.05f))<.009f)al=.12f;}
  if(SC==44&&m==36){float x=p.x,y=p.y-1.17f;static const float PX[8]={-.42f,-.31f,-.19f,-.06f,.17f,.29f,.40f,.05f},PK[8]={.52f,.6f,.42f,.66f,.62f,.44f,.55f,.34f};al=.72f-.25f*len(V(x,y-.3f,0));
   for(int i=0;i<8;i++){float t0=.12f+.15f*i;float g=i==7?1:1-ss(t0,t0+.09f,T);if(g<=0)continue;float k=PK[i]*(1+.12f*(1-g));float s=homme2(x-PX[i],y,k);al=mix(al,.03f,g*ss(.004f,-.002f,s));}}
  if(SC==48&&m==36){float x=p.x,y=p.y-1.9f,r=sqrtf(x*x+y*y),a=atan2f(x,y);al=.75f;float h=fabsf(rep(a,.5236f))*r,mi=fabsf(rep(a,.10472f))*r;if((r>.27f&&r<.335f&&h<.012f)||(r>.345f&&r<.36f&&mi<.004f)||fabsf(r-.367f)<.003f)al=.03f;}
@@ -253,7 +271,7 @@ static float emis_n(v3 p,v3 r,int m){
  if(m==34){if(SC==40)return neigeF(p.x,p.y-.45f)*1.9f;if(SC==42)return 1.35f;if(SC==43)return (VAR==1?1.4f:VAR==0?.42f:.12f)*neigeF(p.x*1.4f,p.y-.75f);if(SC==46)return .22f+.12f*sinf(p.z*2);if(SC==50)return (VAR==2?.75f:.6f)*neigeF(p.x*1.2f,p.y-.8f);if(SC==52)return .35f;if(SC==53)return .5f*neigeF(p.x,p.y-.8f);return 1;}
  if(m==36&&SC==45){float x=p.x-3,y=p.y-17,rr=len(V(x,y,0));float R=36;float c=fbm2(x*.09f+7,y*.09f+3);if(rr<R)return .95f+.45f*(c-.45f)*2*(1)-.1f*(rr/R)*(rr/R);return .06f+.4f*expf(-(rr-R)*.06f)+(hash((unsigned)(floorf(x*1.2f)*7919+floorf(y*1.2f)*10007))>.996f?.6f:0);}
  if(SC==48&&m==36)return .12f;
- if(SC==53&&m==36){float a=homme2(p.x+.16f-.02f*sinf(T*2),p.y-.75f,1.18f),b=homme2(p.x-.2f,p.y-.75f,.93f);return mix(.12f,1.0f+.25f*sinf(p.x*70)*sinf(p.y*60),ss(-.02f,.035f,mn(a,b)));}
+ if(SC==53&&m==36){float a=homme2(p.x+.16f-.02f*sinf(T*2),p.y-.75f,1.18f),b=homme2(p.x-.2f,p.y-.75f,.93f);return mix(.12f,1.0f-.35f*(p.y-1.3f),ss(-.02f,.035f,mn(a,b)));}
  if(SC==53&&VAR==0&&m==1&&p.z<2.1f){float z=2.1f-p.z;float L_=.3f+2.6f*NP1;float s=0;static const float FT[4]={-.27f,-.12f,.13f,.27f};for(int i=0;i<4;i++){float x=FT[i]*(1+z*.35f);s=mx(s,ss(.075f+z*.03f,.035f,fabsf(p.x-x))*ss(L_,L_*.8f,z));}float w=ss(.62f+z*.35f+.05f,.5f+z*.35f,fabsf(p.x));return .95f*w*expf(-z*.75f)*(1-.95f*s);}
  if(m==14){if(SC==40)return 1.6f+.8f*sinf(p.y*30-T*14+p.z*9)*sinf(p.z*25);if(SC==46)return .9f;if(SC==50)return .8f;if(SC==53)return 2.2f;
   if(SC==41&&p.z>5){float x=p.x/.76f,y=(p.y-1.12f)/.43f;float fl=(fmodf(T*9,1)<.35f)?1:0;float s=1e9f;float bx=x*1.7f+.9f,by=y+1.05f;s=homme2(bx,by,1.65f);s=mn(s,mx(fabsf(bx)-.34f,fabsf(by-1.53f)-.03f));s=mn(s,mx(fabsf(bx)-.17f,fabsf(by-1.63f)-.1f));s=mn(s,mx(fabsf(y+.02f+.05f*(x))-.045f,fabsf(x+.1f)-.4f));s=mn(s,len(V(x+.2f,(y+.16f)*.6f,0))-.07f);
@@ -270,14 +288,18 @@ static void setup_n(float T){memset(&K1,0,sizeof K1);K1.k=1;K1.pos=V(0,1e3f,0);K
   if(VAR==3){kid(&K1,V(.0f,0,2.6f),0);K1.head.z=.03f;cam(V(1.15f+HX*.3f,4.55f-.25f*T+HY*.3f,6.0f-.1f*T),V(.0f,.35f,2.75f),.06f,1.1f*(1+.12f*ss(.3f,.43f,T)));NEARZ=4.4f;}
   if(VAR==2){float x=-.7f+.75f*T;kid(&K1,V(x,0,4.1f-1.6f*T),3.1416f+.35f);krun(&K1,T*13,.8f);for(int s=0;s<2;s++){float g=s?1:-1;K1.e[s]=V(g*.25f,1.03f,0);K1.w[s]=V(g*.31f,1.25f+.03f*sinf(T*15),.03f);}cam(V(-.1f+HX,.55f+HY,.15f),V(x*.5f,1.35f,4),.03f*sinf(T*7),1.25f);NEARZ=.0f;}
   LI(V(0,4.8f,-1.5f),V(0,1.6f,6.5f),.5f,-.2f,VAR==1?30:80,0,0);LI(V(0,5.5f,8.7f),V(0,.2f,1.8f),.75f,.35f,VAR==1?30:85,9,1);LI(V(3.7f,.6f,4.2f),V(0,.8f,3),-2,-3,1.8f,.2f,0);amb=.24f;fogD=.025f;}
- if(SC==41){kid(&K1,V(.02f,.45f,4.05f),0);ksit(&K1);float b=ss(0,.35f,fmodf(T,.7f))*ss(.7f,.45f,fmodf(T,.7f));K1.w[1]=mix3(V(.17f,.4f,.24f),V(.09f,.57f,.17f),b);K1.e[1]=V(.24f,.33f,.08f);
-  if(VAR==20){float z=.0f;cam(V(.3f-.12f*T+HX*.3f,1.5f+HY*.3f,2.2f+.2f*T),V(0,1.0f,5.0f),.0f,1.45f+z);NEARZ=1.05f;}
-  else{cam(V(-.62f+.06f*T+HX*.2f,.98f+HY*.2f,3.3f),V(.1f,1.0f,5.2f),-.05f,1.55f*(1+.12f*ss(.45f,.58f,T)));}
-  float fl=(fmodf(T*9,1)<.35f)?1.35f:.85f;LI(V(0,1.2f,5.5f),V(0,1.0f,2.0f),.2f,-.5f,11*fl,1.4f*fl,1);LI(V(-2.2f,1.2f,4.7f),V(0,1,3),-2,-3,.8f,.1f,0);amb=.1f;fogD=.05f;TM=14;}
- if(SC==42){static const float PXX[6]={-.38f,.62f,.05f,.72f,-.35f,-.35f};if(VAR<22){for(int i=0;i<5;i++){float dir=i&1?-1:1;float z=3.5f+i*.78f+dir*T*.6f*(1+.3f*hash(i));adult(V(PXX[i],0,z),dir>0?0:3.1416f,.94f+.1f*hash(i+4),.45f,T*8+i*2);}
-    kid(&K1,V(-.45f+.8f*T,0,2.55f),-1.35f);krun(&K1,T*14,.8f);kid(&K2,V(.75f-.5f*T,0,3.3f),1.2f);krun(&K2,T*13+1,.8f);kid(&K3,V(.2f,0,3.8f-1.0f*T),3.14f);krun(&K3,T*13+2,.8f);}
-  if(VAR==20){cam(V(.1f+HX*.6f,.85f+HY*.6f,.75f+.35f*T),V(.05f,1.05f,5),.04f*sinf(T*6),1.35f);NEARZ=.0f;}
-  else{float u=VAR==21?eo(T/.75f):1;cam(V(.1f+HX*.4f,1.3f+HY*.4f,VAR==22?.55f+.25f*T:.55f),V(mix(-2.6f,.02f,u),mix(1.35f,1.0f,u),5),.0f,1.35f*(VAR==22?1+.12f*ss(.72f,.85f,T):1));}
+ if(SC==41){kid(&K1,V(-.3f,.45f,4.05f),-.08f);ksit(&K1);float b=ss(0,.35f,fmodf(T,.7f))*ss(.7f,.45f,fmodf(T,.7f));K1.w[1]=mix3(V(.17f,.4f,.24f),V(.09f,.57f,.17f),b);K1.e[1]=V(.24f,.33f,.08f);
+  if(VAR==20){float z=.0f;cam(V(.18f-.06f*T+HX*.3f,1.42f+HY*.3f,2.35f+.2f*T),V(.02f,.98f,4.6f),.0f,1.4f+z);NEARZ=.9f;}
+  else{cam(V(.1f-.04f*T+HX*.15f,1.16f+HY*.15f,2.75f),V(.07f,.91f,4.2f),-.04f,1.4f*(1+.12f*ss(.45f,.58f,T)));}
+  float fl=(fmodf(T*9,1)<.35f)?1.35f:.85f;LI(V(0,1.2f,5.5f),V(0,1.0f,2.0f),.2f,-.5f,11*fl,1.4f*fl,1);LI(V(1.15f,1.55f,4.55f),V(.27f,.75f,3.86f),.95f,.85f,2.6f*fl,.1f,0);LI(V(-.75f,1.75f,2.7f),V(.27f,.75f,3.86f),.975f,.93f,1.3f*fl,0,0);amb=.1f;fogD=.05f;TM=14;}
+ if(SC==42){if(VAR<22){// 5 adultes bien separes : 2 de chaque cote, 1 au fond, 2 dans l'escalier ; 2 enfants au milieu. Personne a moins de 2,3 m de la camera.
+   #define ADU(X,Y,Z,A,K,W,P,H) {adult(V(X,Y,Z),A,K,W,P);ADK[ADN-1]=H;}
+   float s0=5.0f-.7f*T;float ys=.185f*(floorf((s0-2.0f)/.25f)+1);
+   ADU(-.55f,0,3.4f+.3f*T,.1f,.98f,.28f,T*7,2);ADU(.88f,0,3.0f,2.9f-.4f*T,1.04f,.0f,0,3);ADU(-.06f,0,6.1f-.35f*T,3.1416f,.97f,.32f,T*7+2,1);
+   ADU(-1.15f,ys,s0,3.1416f,.9f,.2f,T*6,4);{float s1=3.0f-.7f*T;kid(&K3,V(-1.12f,.185f*(floorf((s1-2.0f)/.25f)+1),s1),3.1416f);K3.bon=1;krun(&K3,T*11,.4f);}
+   kid(&K1,V(.5f,0,3.2f+.6f*T),.05f);krun(&K1,T*14,.6f);K1.bon=1;}
+  if(VAR==20){cam(V(.33f-.05f*T+HX*.6f,1.0f+HY*.6f,.5f+.2f*T),V(-.22f,1.3f,4.2f),.03f*sinf(T*6),1.3f);NEARZ=.0f;}
+  else{float u=VAR==21?eo(T/.6f):1;cam(V(.1f+HX*.4f,1.3f+HY*.4f,VAR==22?.55f+.25f*T:.55f),V(mix(-2.6f,.02f,u),mix(1.35f,1.0f,u),5),.0f,1.35f*(VAR==22?1+.12f*ss(.72f,.85f,T):1));}
   LI(V(-.05f,1.35f,6.95f),V(0,.5f,1.0f),.8f,.3f,VAR==22?34:44,7,1);LI(V(.1f,2.0f,4.6f),V(0,1,5),-2,-3,VAR==22?1.6f:4.5f,.5f,0);LI(V(.2f,2.2f,1.2f),V(0,1,5),-2,-3,1.6f,0,0);amb=.24f;fogD=.035f;TM=12;}
  if(SC==43){if(VAR==0){kid(&K1,V(.0f,.52f,2.75f),3.1416f-.25f);ksit(&K1);K1.head.y+=.015f*sinf(T*2);K1.w[0]=V(-.03f,.36f,.26f);K1.w[1]=V(.03f,.36f,.26f);cam(V(.55f-.1f*T+HX*.2f,1.05f+HY*.2f,-.4f+.35f*T),V(0,1.25f,4.0f),.0f,1.45f);
    LI(V(.25f,2.0f,4.35f),V(0,.45f,2.0f),.75f,.3f,14,2.6f,1);amb=.07f;fogD=.05f;}
