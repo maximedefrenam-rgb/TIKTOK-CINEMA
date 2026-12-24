@@ -109,6 +109,7 @@ Un dossier par vidéo : `videos/01_nom_du_film/` avec le script, la couverture, 
 ## Le son et la voix
 - Musique et bruitages faits avec du code, jamais avec ElevenLabs.
 - Voix (depuis l'épisode 02) : homme de 30 à 40 ans, moins grave, claire et pleine d'émotion, épique, qui monte en intensité et appuie sur les mots forts, sans sonner faux ni trop théâtral. Voix expressive, stabilité basse. Pour choisir : 3 voix françaises de la bibliothèque, un court extrait chacune, puis attendre le choix et garder ensuite toujours cette voix.
+- **Voix choisie (depuis l'épisode 04) : Rudy - Storyteller, id `RVSvUPdGobWOTgnlXLRP`** (voix française de la bibliothèque ElevenLabs). Modèle eleven_v3, stabilité 0, similarité 0,8, vitesse 1,1, avec des consignes d'émotion entre crochets. Outil : `python3 outils/voix.py texte.txt sortie` (MP3 + temps de chaque lettre). Ne plus changer de voix sans demande. (Épisodes 02 et 03 : Raphaël, `OKpKhTrwN6S16IfQTHzZ`.)
 
 ## La description TikTok (depuis l'épisode 02)
 - Courte, prête à copier-coller, dans un bloc à part pour la description et les hashtags.
