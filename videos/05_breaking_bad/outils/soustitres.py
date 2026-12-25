@@ -102,4 +102,4 @@ while True:
         a,z=AC;r=fr[60:620];r=r*(1-z[...,None]*.6);fr[60:620]=r*(1-a[...,3:4])+a[...,2::-1]*255*a[...,3:4]
     wr.stdin.write(np.clip(fr,0,255).astype(np.uint8).tobytes());n+=1
 wr.stdin.close();wr.wait();print('ok',n,'images',len(groups),'groupes')
-for g in groups:print(round(g[0],2),round(g[1],2),' '.join(g[2]))
+for g in groups:print(round(g[0],2),round(g[1],2)," ".join(g[2]))
