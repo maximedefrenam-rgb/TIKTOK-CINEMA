@@ -2,7 +2,7 @@
 import sys,subprocess
 ENT,TPS,SOR=sys.argv[1:4]
 import re
-s=open('outils/soustitres.py').read();s=s[:s.index("rd=subprocess")].replace("src,out,FIN=sys.argv[1],sys.argv[2],float(sys.argv[3])","FIN=51.0")
+s=open('outils/soustitres.py').read();s=s[:s.index("rd=subprocess")].replace("src,out,FIN=sys.argv[1],sys.argv[2],float(sys.argv[3])","FIN=59.9")
 exec(s)
 fr=cv2.resize(cv2.imread(ENT),(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32);t=float(TPS);o=SOR
 for a0,b0,ws in groups:

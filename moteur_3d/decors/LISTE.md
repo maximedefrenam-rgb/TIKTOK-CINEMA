@@ -74,3 +74,21 @@ Le rouge (smileys, fils) se calcule à part : `RED='#d1121b' python3 rendu.py ..
 - **SC 52, maison en coupe** : 3 étages et grenier, l'enfant court, les pièges se mettent en place. ![](images/d52_coupe.jpg)
 - **SC 53, porte d'entrée** : ombres sous la porte (0), poignée en gros plan (1). ![](images/d53_porte.jpg)
 - L'enfant est une marionnette articulée (`pup`, positions des genoux, coudes, tête). Rouge `#d1121b` (variable `RED`) : boules et rubans seulement. Flou d'arrière-plan : `FARZ`.
+
+## Breaking Bad (`d60_breaking.c`, couleur `#f2b632`, vert `#3fae49` par `RED`)
+- **SC 60, desert** : désert : route de sable, camping-car, mesas, poteaux, police à l'horizon, chiffre dans le sable vu du ciel (VAR 0 à 11). ![](images/d60_desert.jpg)
+- **SC 61, lunettes** : lunettes en gros plan : gyrophares dans les verres (0, 1). ![](images/d61_lunettes.jpg)
+- **SC 62, classe** : salle de classe : prof au tableau vu du fond (0), avions en papier (1). ![](images/d62_classe.jpg)
+- **SC 63, dominos** : dominos sur un bureau : le premier tombe (0), le dernier vacille (1). ![](images/d63_dominos.jpg)
+- **SC 64, medecin** : cabinet : chiffre sur la radio (0), patient assis de dos (1), gros plan de la radio (2). ![](images/d64_medecin.jpg)
+- **SC 65, maison prof** : femme enceinte à la fenêtre (0), table couverte de factures (1), dîner vu du dehors (2). ![](images/d65_maison_prof.jpg)
+- **SC 66, porte perron** : porte qui explose (0), ombre qui frappe (1), face à face sur le perron (2 à 4). ![](images/d66_porte_perron.jpg)
+- **SC 68, voiture police** : arrière de voiture de police, grille et rue qui défile (0, 1). ![](images/d68_voiture_police.jpg)
+- **SC 69, maison eleve** : maison à étage : saut du toit (0), face à face (1), chiffre dans les phares (2), policier massif (3). ![](images/d69_maison_eleve.jpg)
+- **SC 70, telephone** : téléphone décroché qui se balance. ![](images/d70_telephone.jpg)
+- **SC 71, capot** : enveloppe qui glisse sur un capot. ![](images/d71_capot.jpg)
+- **SC 72, liasses** : liasses qui montent sur une table. ![](images/d72_liasses.jpg)
+- **SC 73, ombre chapeau** : l'ombre au mur grandit et prend un chapeau. ![](images/d73_ombre_chapeau.jpg)
+- **SC 74, porte camping car** : deux hommes attendent, vus de l'intérieur. ![](images/d74_porte_camping_car.jpg)
+- **SC 75, photo famille** : cadre de famille qui se fissure. ![](images/d75_photo_famille.jpg)
+- Personnages réutilisables : `prof` (costume, ou chemise ouverte et jambes nues), `jeune` (bonnet, sweat), `flic` (casquette, gilet, insigne), `femme`, `buste` (assis). Chiffres : `python3 moteur_3d/chiffres.py` puis `dig(n,u,v)`.

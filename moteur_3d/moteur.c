@@ -191,7 +191,7 @@ static v3 ray(float x,float y){float u=(2*x-W)/H,v=(H-2*y)/H;return nrm(add(add(
 static void cam(v3 o,v3 ta,float roll,float f){ro=o;fo=f;cw=nrm(sub(ta,o));v3 up=V(sinf(roll),cosf(roll),0);if(fabsf(cw.y)>.995f)up=V(0,0,1);cu=nrm(crs(up,cw));cv=crs(cw,cu);}
 static int proj(v3 p,float*x,float*y,float*z){v3 q=sub(p,ro);*z=dot(q,cw);if(*z<.05f)return 0;*x=(dot(q,cu)/ *z*fo*H+W)*.5f;*y=(H-dot(q,cv)/ *z*fo*H)*.5f;return 1;}
 static float TM=26;
-static float bg(v3 r){return bgG;}
+static float bg_b(v3 r);static float bg(v3 r){return SC>=60?bg_b(r):bgG;}
 static float pixel(float x,float y,float*dz){v3 r=ray(x,y);float t=march(ro,r,TM,120);*dz=t;int rk=RMK&&dz>=DPB&&dz<DPB+W*H;if(rk)RMK[dz-DPB]=0;if(t>=TM)return bg(r);
  v3 p=add(ro,mul(r,t));if(rk&&SC>=15)RMK[dz-DPB]=paint_m(p)*expf(-t*fogD*.45f);float c=shade(p,r,t,0);int m=0;map_(p,&m);
  if((m==1&&SC!=13&&SC!=16&&SC!=18&&SC!=15&&SC!=17&&SC<19)||m==7&&0){v3 n=V(0,1,0);v3 rr=V(r.x,-r.y,r.z);rr.x+=.010f*sinf(p.z*31+2*sinf(p.x*9+p.z*5))+.006f*sinf(p.x*23-p.z*57);rr.y+=.008f*sinf(p.z*43+p.x*11);rr=nrm(rr);v3 q=V(p.x,.004f,p.z);float t2=march(q,rr,TM,50);
@@ -320,6 +320,7 @@ static void frame(int f,float*im,float*dp){
 #include "decors/d30_squid.c"
 #include "decors/d32_squid2.c"
 #include "decors/d40_noel.c"
+#include "decors/d60_breaking.c"
 
 static float*ld(const char*n,int*c){FILE*f=fopen(n,"rb");if(!f){fprintf(stderr,"fichier manquant : %s\n",n);exit(1);}fseek(f,0,2);long s=ftell(f);rewind(f);float*b=malloc(s);fread(b,1,s,f);fclose(f);if(c)*c=s/4;return b;}
 int main(int c,char**v){W=atoi(v[1]);H=atoi(v[2]);int a=atoi(v[3]),b=atoi(v[4]),s=atoi(v[5]);plan=ld("plan.f32",0);rd2=ld("rd.f32",0);rp2=ld("rp.f32",0);title=ld("title.f32",0);route=ld("route.f32",0);nroute=route[0];if(c>7){PLAN=1;PSC=atoi(v[6]);VAR=atoi(v[7]);}if(getenv("TSCALE"))TSC=atof(getenv("TSCALE"));if(getenv("TOFF"))TOFF=atof(getenv("TOFF"));

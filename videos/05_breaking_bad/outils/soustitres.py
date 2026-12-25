@@ -4,9 +4,10 @@ import json,sys,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 src,out,FIN=sys.argv[1],sys.argv[2],float(sys.argv[3])
 W,H=1080,1920;FONT='/home/user/TIKTOK-CINEMA/moteur_3d/police/anton.ttf';S=100
-BL=(255,248,232);RED=(255,186,60);KEY={'oublié','noël','huit','pleine','personne','vœu','disparaissent','paradis','sautes','glace','gangsters','non','avion','paris','redresse','comprendre','camionnette','cambrioleurs','vides','belle','soir','21 heures','cacher','maison','peinture','fer','boules','plan','neige','tourne'}
-mots=[m for m in json.load(open('son/mots.json')) if m[1]<FIN]
-NUM=[(['Vingt','et','une','heures'],'21 heures'),(['vingt','et','une','heures'],'21 heures')]
+BL=(255,248,232);RED=(255,196,40);KEY={'slip','début','prof','cinq','deux','cancer','enceinte','vide','rien','flic','descente','oui','fenêtre','élèves','dénoncer','lui','choix','parles','écoutait','histoires','chanter','économies','camping-car','personne','doué','dangereux','cinquième','flingue','sirènes','dis'}
+mots=[m for m in json.load(open('son/mots.json')) if m[1]<FIN and not any(c0<=m[1]<c1 for c0,c1 in [(9.72,10.28),(17.0,17.92),(27.0,27.9),(39.6,40.55)])]
+NUM=[]
+CHIF=[(9.72,10.28),(17.0,17.92),(27.0,27.9),(39.6,40.55),(53.92,54.68)]   # chiffres a l'ecran : pas de sous-titre
 i=0;mm=[]
 while i<len(mots):
     for seq,rep_ in NUM:
@@ -52,6 +53,11 @@ for g in G:
     a=mots[g[0]][1]-.04;b=mots[g[-1]][2]+.25
     groups.append([a,b,[mots[i][0]+('*' if i in CLE else '') for i in g]])
 for k in range(len(groups)-1):groups[k][1]=min(groups[k][1],groups[k+1][0])
+for g in groups:
+    for c0,c1 in CHIF:
+        if g[0]<c1 and g[1]>c0:
+            if g[0]<c0:g[1]=min(g[1],c0)
+            else:g[0]=c1
 f1=ImageFont.truetype(FONT,S);f2=ImageFont.truetype(FONT,int(S*1.2))
 def render(words,sc,yr=.585):
     fs=[f2 if w.endswith('*') else f1 for w in words];ws=[w.strip('*').upper() for w in words]
@@ -67,13 +73,11 @@ def render(words,sc,yr=.585):
         M=cv2.getRotationMatrix2D((W/2,yb-S*.45),0,sc);a=cv2.warpAffine(a,M,(W,H));s=cv2.warpAffine(s,M,(W,H))
     return a,s
 def accroche():
-    # 0 a 3 s, en haut au centre : TROUVE LE FILM / AVANT LA FIN + sapin
-    img=Image.new('RGBA',(W,H),(0,0,0,0));sh=Image.new('L',(W,H),0);d=ImageDraw.Draw(img);q=ImageDraw.Draw(sh);f=ImageFont.truetype(FONT,128)
-    e=Image.new('RGBA',(136,128),(0,0,0,0));ImageDraw.Draw(e).text((0,0),'\U0001F384',font=ImageFont.truetype('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf',109),embedded_color=True);e=e.resize((128,120))
-    for l,(tx,y) in enumerate((('TROUVE LE FILM',215),('AVANT LA FIN',365))):
-        w=d.textlength(tx,font=f);x=(W-w-(l*150))/2
-        d.text((x,y),tx,font=f,fill=(255,255,255,255),stroke_width=7,stroke_fill=(20,12,2,255));q.text((x,y),tx,font=f,fill=255,stroke_width=12)
-        if l:img.alpha_composite(e,(int(x+w+24),y+38))
+    # 0 a 3 s, en haut au centre : le nom, puis la promesse
+    sh=Image.new('L',(W,H),0);img=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(img);q=ImageDraw.Draw(sh)
+    for tx,y,tm,c in (('BREAKING BAD',165,168,RED),('5 DÉCISIONS, 1 VIE DÉTRUITE',372,84,BL)):
+        f=ImageFont.truetype(FONT,tm);x=(W-d.textlength(tx,font=f))/2
+        d.text((x,y),tx,font=f,fill=c+(255,),stroke_width=8,stroke_fill=(20,12,2,255));q.text((x,y),tx,font=f,fill=255,stroke_width=12)
     a=np.array(img).astype(np.float32)/255;s=np.clip(cv2.GaussianBlur(np.array(sh).astype(np.float32)/255,(0,0),14)*.9,0,1);return a[60:620],s[60:620]
 AC=accroche()
 cache={}
