@@ -25,6 +25,10 @@
 38.73-39.87|Et tu lui laisses le choix :|.22
 40.25-41.24|il travaille avec toi,|.2
 41.61-42.28|ou tu parles.|.3
+a0-0.40|Toi,|.16
+a0.93-2.40|le prof que personne n'écoutait.|.25
+a3.34-4.44|Le type sans histoires.|.28
+a5.43-6.88|Tu viens de faire chanter ton ancien élève.|.3
 43.52-43.94|Quatre.|.55
 44.39-45.95|Tu lui donnes toutes tes économies.|.25
 46.40-48.19|Il revient avec un vieux camping-car.|.22
