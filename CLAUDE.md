@@ -157,8 +157,9 @@ Pourquoi : les gens partent dès la 1re seconde. À 5 s, il restait 33 % des spe
 - Le nom du film ou de la série apparaît au moins une fois, dans le texte ou en hashtag.
 - Jamais de spoiler de la fin.
 - Elle finit par « T'as trouvé à quelle seconde ? » (un émoji est permis dans la description).
-- 5 ou 6 hashtags qui disent le sujet : le titre, le genre, #serie ou #film, #cinema, #recommandationserie (ou film), #OnRegardeQuoi. Jamais #pourtoi ni #fyp.
-- Exemple validé (Mentalist) : « Une des meilleures séries policières jamais faites. T'as trouvé à quelle seconde ? 👀 » puis « #mentalist #serie #cinema #recommandationserie #seriepoliciere #OnRegardeQuoi ».
+- **Toujours un petit émoji** dans le texte, en rapport avec le film ou la série (depuis l'épisode 05).
+- **Exactement 5 hashtags, dont toujours #OnRegardeQuoi**, sans date de fin : le titre, #serie ou #film, #recommandationserie (ou film), le genre, #OnRegardeQuoi. Jamais #pourtoi ni #fyp.
+- Ancien exemple (Mentalist, 6 hashtags et ancienne question, à ne plus copier tel quel) : « Une des meilleures séries policières jamais faites. T'as trouvé à quelle seconde ? 👀 » puis « #mentalist #serie #cinema #recommandationserie #seriepoliciere #OnRegardeQuoi ».
 
 ## Méthode
 - Planche d'images d'abord, puis arrêt et attente de l'accord. Puis un premier morceau calculé en 720p agrandi en 1080p, puis arrêt et attente de l'accord avant la suite.
