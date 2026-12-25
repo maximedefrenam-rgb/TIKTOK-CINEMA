@@ -27,7 +27,7 @@ static float prof(v3 p,const Fig*G,int slip,int*mm){float d=1e9f;if(G->pos.y>100
   for(int s=0;s<2;s++){U(cap(l,V(s?.19f:-.19f,1.41f,0),G->e[s],.075f,.07f)*k,44);U(cap(l,G->e[s],mix3(G->e[s],G->w[s],.8f),.066f,.055f)*k,44);}
   v3 m=V(fabsf(l.x),l.y,l.z);U(cap(m,V(.03f,1.49f,.05f),V(.09f,1.43f,.07f),.014f,.018f)*k,44);
   U(mx(mx((sqrtf(l.x*l.x+l.z*l.z*2.2f)-.186f)*.7f,fabsf(l.y-.88f)-.1f),-1)*k,42);}
- U(tete(l,G->bow,1)*k,3);return d;}
+ U(tete(l,G->bow,1)*k,3);return G->wa>0?d*.55f:d;}
 // l'eleve : bonnet, sweat large a capuche, jean trop grand
 static float jeune(v3 p,const Fig*G){if(G->pos.y>100)return 1e9f;float d=fig(p,G);if(d>.4f)return d-.12f;float k=G->k;v3 l=figL(G,p);v3 m=V(fabsf(l.x),l.y,l.z);float e=1e9f;
  e=smin(ell(l,V(0,1.12f,0),V(.235f,.37f,.165f)),cap(m,V(0,1.4f,0),V(.17f,1.4f,0),.08f,.085f),.08f);e=smin(e,ell(l,V(0,1.5f,-.085f),V(.13f,.085f,.085f)),.03f);
@@ -292,7 +292,7 @@ static void setup_b(float T){if(!CHI)CHI=ld("chiffres.f32",0);memset(&K1,0,sizeo
  if(SC==62){if(VAR==0){pers(&PR,V(-.55f+.1f*T,0,9.1f),.12f,1);bras(&PR,1,V(.3f,1.4f,.2f),V(.27f+.05f*sinf(T*12),1.62f+.04f*cosf(T*12),.45f));cam(V(.72f-.12f*T+HX*.5f,1.62f+HY*.5f,.35f+.4f*T),V(-.12f,1.42f,9),.0f,1.55f*(1+.1f*ss(.75f,.88f,T)));NEARZ=1.7f;}
   else{pers(&PR,V(-.2f,0,9.0f),.05f,1);bras(&PR,1,V(.3f,1.4f,.2f),V(.27f+.05f*sinf(T*9),1.62f+.04f*cosf(T*9),.45f));PR.bow=.02f;cam(V(.55f+HX*.4f,1.35f+HY*.4f,4.6f+.35f*T),V(-.1f,1.42f,9),.03f,1.5f);NEARZ=1.2f;}
   LI(V(-3.5f,2.5f,6.6f),V(1,.6f,6.8f),-2,-3,15,1.6f,1);LI(V(-.6f,2.95f,9.0f),V(0,1.6f,9.97f),-2,-3,VAR?7:9,0,0);amb=.2f;fogD=.035f;TM=14;}
- if(SC==63){if(VAR==0){float t0=1.18f;for(int i=0;i<4;i++){float a=cl((T-t0-.085f*i)/.13f,0,1);BQ[i]=(i==3?1.36f:.98f)*a*a+.03f*hit(T,t0+.085f*i+.13f,18)*sinf(T*60)*(a>=1);}BQ[4]=.05f*hit(T,t0+.4f,5)*sinf((T-t0-.4f)*28)*(T>t0+.4f);B1=mix(-.24f,-.137f,eo((T-.25f)/.8f))+.012f*ss(t0-.05f,t0+.1f,T);cam(V(-.15f+.02f*T+HX*.02f,.075f+HY*.02f,-.31f),V(-.105f,.052f,.01f),.03f,1.2f*(1+.1f*ss(1.3f,1.42f,T)));}
+ if(SC==63){if(VAR==0){float t0=1.18f;for(int i=0;i<4;i++){float a=cl((T-t0-.085f*i)/.13f,0,1);BQ[i]=(i==3?1.36f:.98f)*a*a+.03f*hit(T,t0+.085f*i+.13f,18)*sinf(T*60)*(a>=1);}BQ[4]=.05f*hit(T,t0+.4f,5)*sinf((T-t0-.4f)*28)*(T>t0+.4f);B1=mix(-.24f,-.137f,eo((T-.25f)/.8f))+.012f*ss(t0-.05f,t0+.1f,T);cam(V(-.15f+.02f*T+HX*.02f,.075f+HY*.02f,-.31f),V(-.105f,.018f,.01f),.03f,1.2f*(1+.1f*ss(1.3f,1.42f,T)));}
   else{for(int i=0;i<4;i++)BQ[i]=i==3?1.36f:.98f;BQ[4]=.17f*sinf(T*8.5f)*(1-.25f*T);B1=-1;cam(V(-.01f+HX*.02f,.05f+HY*.02f,-.19f+.03f*T),V(.045f,.04f,.01f),.05f,1.35f*(1+.13f*ss(.6f,.73f,T)));}
   FARZ=.52f;LI(V(-.35f,.95f,1.3f),V(0,0,0),-2,-3,1.7f,.3f,1);LI(V(-.6f,.6f,-.5f),V(0,0,0),-2,-3,.16f,0,0);amb=.12f;fogD=.05f;TM=4;}
  if(SC==64){B1=VAR==0?mix(.15f,1,ss(.0f,.06f,T))*(T>.1f&&T<.14f?.5f:1):.8f;if(VAR==0)cam(V(HX*.5f,1.62f+HY*.5f,1.75f+.35f*eo(T/.4f)),V(0,1.68f,4),.03f,1.35f);
