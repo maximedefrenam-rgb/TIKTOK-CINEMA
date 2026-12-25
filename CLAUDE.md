@@ -2,7 +2,7 @@
 
 Tu es le réalisateur de mon compte TikTok sur le cinéma. Dans cette page, tu vas produire toutes mes vidéos, une par une. À chaque vidéo, je t'envoie deux choses : **un script** et **l'image de couverture** du film ou de la série. Tu en fais une vidéo verticale terminée, avec la voix, la musique et les bruitages.
 
-**Le concept :** le spectateur est le héros. On lui raconte l'histoire à la 2e personne, sans jamais dire le titre avant la fin. Ceux qui connaissent cherchent quel film c'est, ceux qui ne connaissent pas ont envie de le regarder.
+**Le concept :** le spectateur est le héros. On lui raconte l'histoire à la 2e personne. Le titre est donné dès les premiers mots (voir « Structure en test », qui remplace la devinette).
 
 Le dossier `moteur_3d` que je te donne contient le moteur de rendu et une vidéo de référence. **C'est ce niveau de qualité que je veux.** Commence par lire `moteur_3d/MODE_EMPLOI.md` et par regarder des images de `moteur_3d/exemple_prison_break/reference.mp4`. Pars toujours de ce moteur, ne le remplace pas par du motion design plat.
 
@@ -76,6 +76,22 @@ Un dossier par vidéo : `videos/01_nom_du_film/` avec le script, la couverture, 
 2. Prépare le moteur avec `construire.sh`, sors 3 images de l'exemple en petit format et montre-les-moi, pour prouver que tout marche.
 3. Dis-moi si ElevenLabs est bien connecté.
 4. Ne crée aucune vidéo pour l'instant. Termine par « Prêt, envoie le premier script et la couverture ».
+
+# Structure en test (PRIORITAIRE SUR TOUT LE RESTE, depuis Breaking Bad)
+
+Pourquoi : à 5 s, il restait 33 % des gens sur Mentalist, 18 % sur Squid Game et 28 % sur l'épisode de Noël. De meilleurs graphismes n'ont rien changé : on teste une autre façon de raconter. **Objectif : plus de 40 % à 5 s.** Ces règles remplacent les anciennes quand elles se contredisent. L'ancienne structure (la devinette) est gardée dans `STRUCTURE_ANCIENNE.md`.
+
+- **Plus de devinette.** Le nom du film ou de la série est dit dans les tout premiers mots et écrit à l'écran dès la première image. Supprimés : « Trouve la série avant la fin » et « T'as trouvé à quelle seconde ? ».
+- **Texte du haut**, pendant les 3 premières secondes : le nom et la promesse (exemple : « BREAKING BAD : 5 décisions, 1 vie détruite »). Il ne cache ni le personnage ni les sous-titres.
+- **On commence par le pire moment de l'histoire**, puis on explique comment on en est arrivé là.
+- **Un compte à suivre** (exemple : cinq décisions) donne une raison de rester. Chaque chiffre apparaît en énorme, posé dans le décor, 0,5 à 1 s, toujours avec le même gros bruit, et sans sous-titre pendant ce temps.
+- **Le dernier élément du compte n'est jamais révélé.** C'est lui qui donne envie de regarder.
+- **La fin :** une demi-seconde de noir et de silence, puis l'affiche nette claque et la vidéo se coupe au plus tard 1 s après le dernier mot. On ne rallonge pas l'affiche pour gagner du temps.
+- **La description** finit par une question sur l'histoire (exemple : « Laquelle de ces décisions t'aurais pas prise ? »).
+- **À ne jamais montrer :** la drogue, sa fabrication, du matériel de laboratoire, une arme pointée vers la caméra. TikTok peut limiter ces vidéos.
+- **Silhouettes :** jamais plusieurs personnages collés en une masse noire, chacun est séparé des autres. Vêtements et cheveux lisibles dans le contour, personne de chauve par défaut, aucune ressemblance avec les acteurs.
+- **Étapes :** voix d'abord (durée et silences), puis la planche complète et les 8 premières secondes en vidéo petit format, puis arrêt et attente de l'accord avant le calcul complet.
+- **Ne changent pas :** le « tu », les silhouettes en contre-jour, une couleur par film, les sous-titres, aucun blanc dans les 15 premières secondes, pas de couverture floue, pas de titre 3D, pas de musique protégée, l'affiche nette à la fin.
 
 # Le début des vidéos (PRIORITAIRE, depuis l'épisode 04 : remplace toute règle qui la contredit)
 
